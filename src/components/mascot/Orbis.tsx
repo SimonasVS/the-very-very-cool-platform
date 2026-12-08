@@ -28,7 +28,8 @@ export function Orbis({ className = "", mode = "video" }: { className?: string; 
   const onClient = useSyncExternalStore(noop, () => true, () => false);
 
   return (
-    <div className={`relative ${className}`}>
+    // An absolute className must not be paired with "relative": then inset-0 does nothing and the 3D canvas falls back to 150px tall.
+    <div className={/\b(absolute|fixed)\b/.test(className) ? className : `relative ${className}`}>
       <DeepRig half="back" on={deep} className="absolute inset-0" />
       {mode === "3d" ? (
         <Orbis3DScene className="relative h-full w-full" />

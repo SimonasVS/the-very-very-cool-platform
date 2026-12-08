@@ -482,9 +482,9 @@ function VerdictHead({
       style={{ backgroundImage: `radial-gradient(90% 70% at 0% 0%, ${hex}1f 0%, transparent 65%)` }}
     >
       <div className="grid lg:grid-cols-[1fr_320px]">
-        <div className="grid grid-cols-[132px_1fr] items-center gap-x-2 px-5 pb-7 pt-5 [grid-template-areas:'orbis_meta''word_word''line_line''conf_conf'] sm:grid-cols-[148px_1fr] sm:px-10 sm:pb-10 sm:pt-8 lg:grid-cols-[200px_1fr] lg:items-start lg:gap-x-6 lg:px-12 lg:pb-12 lg:pt-11 lg:[grid-template-areas:'meta_meta''orbis_word''orbis_line''orbis_conf']">
+        <div className="grid grid-cols-[132px_1fr] items-center gap-x-2 px-5 pb-7 pt-5 [grid-template-areas:'orbis_meta''word_word''line_line''conf_conf'] sm:grid-cols-[148px_1fr] sm:px-10 sm:pb-10 sm:pt-8 lg:grid-cols-[200px_1fr] xl:grid-cols-[260px_1fr] lg:items-start lg:gap-x-6 lg:px-12 lg:pb-12 lg:pt-11 lg:[grid-template-areas:'meta_meta''orbis_word''orbis_line''orbis_conf']">
           {/* Orbis stands beside the verdict, as he does on the run screen */}
-          <div className="relative -ml-2 -mt-2 h-[124px] [grid-area:orbis] sm:h-[150px] lg:-mb-4 lg:-ml-4 lg:mt-4 lg:h-[250px] lg:self-start print:hidden">
+          <div className="relative -ml-2 -mt-2 h-[124px] [grid-area:orbis] sm:h-[150px] lg:-ml-4 lg:mt-2 lg:h-[280px] lg:self-start xl:-ml-6 xl:h-[340px] print:hidden">
             <Orbis mode="3d" className="absolute inset-0" />
           </div>
 
@@ -501,7 +501,7 @@ function VerdictHead({
           <motion.p
             id="verdict-word"
             {...enter(0)}
-            className="mt-6 whitespace-nowrap font-head text-[clamp(60px,19vw,84px)] font-extrabold leading-[0.86] tracking-[-0.045em] [grid-area:word] sm:text-[104px] lg:mt-7 lg:text-[112px]"
+            className="mt-6 whitespace-nowrap font-head text-[clamp(60px,19vw,84px)] font-extrabold leading-[0.86] tracking-[-0.045em] [grid-area:word] sm:text-[104px] lg:mt-7 lg:text-[92px] xl:text-[112px]"
             style={{ color: hex, fontVariationSettings: '"opsz" 96, "wdth" 88' }}
           >
             {VERDICT_LABELS[verdict].label}
@@ -568,7 +568,7 @@ function ProofStrip({ total, sourced, domains }: { total: number; sourced: numbe
   const summary =
     total === 0 ? "Orbis collected no findings for this market." : sourced === 0 ? `None of the ${total} findings has a source you can open.` : `${sourced} of ${total} findings have a source you can open.`;
   return (
-    <div className="grid gap-3 border-t border-cream/10 px-5 py-4 sm:px-10 lg:grid-cols-[200px_1fr] lg:items-baseline lg:gap-x-6 lg:px-12 lg:py-5">
+    <div className="grid gap-3 border-t border-cream/10 px-5 py-4 sm:px-10 lg:grid-cols-[200px_1fr] xl:grid-cols-[260px_1fr] lg:items-baseline lg:gap-x-6 lg:px-12 lg:py-5">
       <p className="text-[14px] text-cream-3">What Orbis found</p>
       <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-6 lg:gap-y-2">
         <p className={`text-[14px] leading-snug ${sourced === 0 && total > 0 ? "text-amber" : "text-cream"}`}>{summary}</p>
