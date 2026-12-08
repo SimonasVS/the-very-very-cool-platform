@@ -3,7 +3,7 @@
 @theme {
   --font-display: var(--font-anton), "Anton", sans-serif;
   --font-script: var(--font-condiment), "Condiment", cursive;
-  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-head: var(--font-bricolage), "Bricolage Grotesque", var(--font-instrument), ui-sans-serif, sans-serif;
   --font-sans: var(--font-instrument), "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --color-navy: #010828;
   --color-navy-2: #061243;

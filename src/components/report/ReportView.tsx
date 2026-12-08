@@ -8,6 +8,7 @@ import type { MarketReport, ModuleId, Report, Risk, Verdict } from "@/lib/domain
 import { Clamp, GatePath, Meter, Radar, RISK_COLOR, RISK_SCORE, SourceRing, TestTimeline, VerdictScale, WeekStrip } from "./viz";
 import { saveEditInput } from "@/lib/client/session";
 import { MistakeCost } from "./MistakeCost";
+import { Orbis } from "../mascot/Orbis";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 // Neon belongs to the primary button only, so a go verdict reads in cream.
@@ -26,7 +27,7 @@ const domain = (u: string) => {
 function Section({ title, note, children, className = "" }: { title: string; note?: string; children: React.ReactNode; className?: string }) {
   return (
     <section className={`mt-24 border-t border-cream/10 pt-10 ${className}`}>
-      <h2 className="font-serif text-[36px] font-medium leading-[1.05] tracking-[-0.02em] sm:text-[48px]">{title}</h2>
+      <h2 className="font-head text-[36px] font-bold leading-[1] tracking-[-0.035em] sm:text-[48px]">{title}</h2>
       {note && <p className="mt-3 max-w-[640px] text-[15px] text-cream-2">{note}</p>}
       <div className="mt-10">{children}</div>
     </section>
@@ -81,7 +82,7 @@ export function ReportView({ report, changedFrom, initialMarket }: { report: Rep
   if (!mr) {
     return (
       <div className="mx-auto max-w-[720px] px-5 py-24 text-center">
-        <h1 className="font-serif text-[40px] font-medium tracking-[-0.02em]">No market finished</h1>
+        <h1 className="font-head text-[40px] font-bold tracking-[-0.035em]">No market finished</h1>
         {report.failedMarkets.map((f) => (
           <p key={f.market} className="mt-3 text-cream-2">
             {f.market}: {f.reason}
@@ -99,10 +100,12 @@ export function ReportView({ report, changedFrom, initialMarket }: { report: Rep
   const maxDays = Math.max(0, ...v.riskyAssumptions.map((r) => r.test.durationDays));
   const lensData = mr.modules.find((x) => x.moduleId === lens) ?? null;
   const sel = v.riskyAssumptions[testIdx];
+  const firstUrl = new Map<string, string>();
+  for (const e of mr.evidence) for (const x of e.sources) if (!firstUrl.has(domain(x.url))) firstUrl.set(domain(x.url), x.url);
   const domains = Object.entries(
     mr.evidence.flatMap((e) => e.sources.map((x) => domain(x.url))).reduce<Record<string, number>>((acc, d) => ((acc[d] = (acc[d] ?? 0) + 1), acc), {}),
   )
-    .map(([d, count]) => ({ domain: d, count }))
+    .map(([d, count]) => ({ domain: d, count, href: firstUrl.get(d) ?? "" }))
     .sort((x, y) => y.count - x.count);
   const spendTotal = v.mondayPlan.map((a) => a.spend.match(/[\d,.]+/)?.[0]).filter(Boolean).map((x) => Number(x!.replace(/,/g, ""))).reduce((x, y) => x + y, 0);
   const weekSpend = spendTotal > 0 ? `About ${testTotal.currency} ${spendTotal.toLocaleString("en")} to spend this week` : "No spend this week";
@@ -143,6 +146,7 @@ export function ReportView({ report, changedFrom, initialMarket }: { report: Rep
         final={final}
         changedFrom={changedFrom && changedFrom !== v.verdict && (!initialMarket || initialMarket === mr.market) ? changedFrom : undefined}
         checksHref={`/runs/${report.runId}/checks?market=${encodeURIComponent(mr.market)}`}
+        proof={{ total: mr.evidence.length, sourced: sourcedCount, domains: domains.slice(0, 3) }}
         reduce={reduce}
       />
       {report.mode === "recorded" && <p className="mt-4 text-[13px] text-cream-3">Recorded demo run, replayed at no cost.</p>}
@@ -334,9 +338,9 @@ export function ReportView({ report, changedFrom, initialMarket }: { report: Rep
       )}
 
       {/* Adoption and evidence */}
-      <section className="mt-24 grid border-t border-cream/10 lg:grid-cols-2">
+      <section id="evidence" className="mt-24 grid scroll-mt-24 border-t border-cream/10 lg:grid-cols-2">
         <div className="pt-10 lg:pr-12">
-          <h2 className="font-serif text-[36px] font-medium leading-[1.05] tracking-[-0.02em] sm:text-[48px]">Will people here adopt it?</h2>
+          <h2 className="font-head text-[36px] font-bold leading-[1] tracking-[-0.035em] sm:text-[48px]">Will people here adopt it?</h2>
           <ul className="mt-10 border-t border-cream/10">
             {Object.entries(ROGERS_LABELS).map(([k, l]) => {
               const sc = rogers[k];
@@ -367,7 +371,7 @@ export function ReportView({ report, changedFrom, initialMarket }: { report: Rep
           </ul>
         </div>
         <div className="mt-16 border-cream/10 pt-10 lg:mt-0 lg:border-l lg:pl-12">
-          <h2 className="font-serif text-[36px] font-medium leading-[1.05] tracking-[-0.02em] sm:text-[48px]">What it rests on</h2>
+          <h2 className="font-head text-[36px] font-bold leading-[1] tracking-[-0.035em] sm:text-[48px]">What it rests on</h2>
           <p className="mt-3 text-[15px] text-cream-2">
             {mr.evidence.length} findings, {sourcedCount} with a source you can open.
           </p>
@@ -455,6 +459,7 @@ function VerdictHead({
   final,
   changedFrom,
   checksHref,
+  proof,
   reduce,
 }: {
   company: string;
@@ -465,6 +470,7 @@ function VerdictHead({
   final: boolean;
   changedFrom?: Verdict;
   checksHref: string;
+  proof: { total: number; sourced: number; domains: { domain: string; count: number; href: string }[] };
   reduce: boolean;
 }) {
   const hex = VERDICT_HEX[verdict];
@@ -475,9 +481,14 @@ function VerdictHead({
       className="relative mt-2 overflow-hidden rounded-panel border lg:mt-6 border-cream/10 bg-navy-2/70 print:border-cream/30"
       style={{ backgroundImage: `radial-gradient(90% 70% at 0% 0%, ${hex}1f 0%, transparent 65%)` }}
     >
-      <div className="grid lg:grid-cols-[1fr_340px]">
-        <div className="px-5 pb-7 pt-6 sm:px-10 sm:pb-10 sm:pt-9 lg:px-12 lg:pb-12 lg:pt-11">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <div className="grid lg:grid-cols-[1fr_320px]">
+        <div className="grid grid-cols-[132px_1fr] items-center gap-x-2 px-5 pb-7 pt-5 [grid-template-areas:'orbis_meta''word_word''line_line''conf_conf'] sm:grid-cols-[148px_1fr] sm:px-10 sm:pb-10 sm:pt-8 lg:grid-cols-[200px_1fr] lg:items-start lg:gap-x-6 lg:px-12 lg:pb-12 lg:pt-11 lg:[grid-template-areas:'meta_meta''orbis_word''orbis_line''orbis_conf']">
+          {/* Orbis stands beside the verdict, as he does on the run screen */}
+          <div className="relative -ml-2 -mt-2 h-[124px] [grid-area:orbis] sm:h-[150px] lg:-mb-4 lg:-ml-4 lg:mt-4 lg:h-[250px] lg:self-start print:hidden">
+            <Orbis mode="3d" className="absolute inset-0" />
+          </div>
+
+          <div className="flex min-w-0 flex-col items-start gap-2.5 [grid-area:meta] lg:flex-row lg:items-center lg:justify-between lg:gap-3">
             <p className="min-w-0 text-[14px] text-cream">
               {company} <span className="text-cream-3">in</span> {market}
             </p>
@@ -490,37 +501,37 @@ function VerdictHead({
           <motion.p
             id="verdict-word"
             {...enter(0)}
-            className="mt-5 font-serif text-[clamp(64px,22vw,96px)] font-semibold leading-[0.9] tracking-[-0.035em] sm:mt-6 sm:text-[112px] lg:text-[128px]"
-            style={{ color: hex, fontVariationSettings: '"SOFT" 30, "opsz" 144' }}
+            className="mt-6 whitespace-nowrap font-head text-[clamp(60px,19vw,84px)] font-extrabold leading-[0.86] tracking-[-0.045em] [grid-area:word] sm:text-[104px] lg:mt-7 lg:text-[112px]"
+            style={{ color: hex, fontVariationSettings: '"opsz" 96, "wdth" 88' }}
           >
             {VERDICT_LABELS[verdict].label}
           </motion.p>
 
-          <motion.h1 {...enter(0.08)} className="mt-5 max-w-[640px] text-balance text-[18px] font-medium leading-snug text-cream sm:mt-7 sm:text-[23px]">
+          <motion.h1 {...enter(0.08)} className="mt-5 max-w-[600px] text-balance text-[18px] font-medium leading-snug text-cream [grid-area:line] sm:mt-6 sm:text-[22px]">
             {oneLiner}
           </motion.h1>
 
-          <div className="mt-6 flex items-center gap-3 text-[13px] text-cream-3 sm:mt-8">
-            <span className="flex gap-1" aria-hidden>
-              {[1, 2, 3].map((k) => (
-                <span key={k} className="h-3 w-1.5 rounded-[2px]" style={{ background: k <= CONFIDENCE_STEPS[confidence] ? hex : "rgb(239 244 255 / 0.14)" }} />
-              ))}
-            </span>
-            <span>
-              <span className="text-cream-2">{confidence.charAt(0).toUpperCase() + confidence.slice(1)} confidence</span>
-            </span>
-          </div>
-
-          {changedFrom && (
-            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-cream">
-              <span className="text-cream-3 line-through decoration-cream-3/60">{VERDICT_LABELS[changedFrom].label}</span>
-              <ArrowRight size={16} className="text-cream-3" aria-label="changed to" />
-              <span className="font-semibold" style={{ color: hex }}>
-                {VERDICT_LABELS[verdict].label}
+          <div className="[grid-area:conf]">
+            <div className="mt-6 flex items-center gap-3 text-[13px] text-cream-3 sm:mt-7">
+              <span className="flex gap-1" aria-hidden>
+                {[1, 2, 3].map((k) => (
+                  <span key={k} className="h-3 w-1.5 rounded-[2px]" style={{ background: k <= CONFIDENCE_STEPS[confidence] ? hex : "rgb(239 244 255 / 0.14)" }} />
+                ))}
               </span>
-              <span className="text-cream-2">after your local answers</span>
-            </p>
-          )}
+              <span className="text-cream-2">{confidence.charAt(0).toUpperCase() + confidence.slice(1)} confidence</span>
+            </div>
+
+            {changedFrom && (
+              <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-cream">
+                <span className="text-cream-3 line-through decoration-cream-3/60">{VERDICT_LABELS[changedFrom].label}</span>
+                <ArrowRight size={16} className="text-cream-3" aria-label="changed to" />
+                <span className="font-semibold" style={{ color: hex }}>
+                  {VERDICT_LABELS[verdict].label}
+                </span>
+                <span className="text-cream-2">after your local answers</span>
+              </p>
+            )}
+          </div>
         </div>
 
         <div className="border-t border-cream/10 px-5 pb-6 pt-5 sm:px-10 sm:pb-8 sm:pt-7 lg:border-l lg:border-t-0 lg:px-8 lg:pb-10 lg:pt-11">
@@ -528,6 +539,8 @@ function VerdictHead({
           <VerdictScale verdict={verdict} reduce={reduce} />
         </div>
       </div>
+
+      <ProofStrip {...proof} />
 
       {!final && (
         <div className="flex flex-col gap-4 border-t border-cream/10 bg-navy/40 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-10 lg:px-12 print:hidden">
@@ -547,6 +560,33 @@ function VerdictHead({
         </div>
       )}
     </header>
+  );
+}
+
+/** What Orbis found, in one line: how many findings, how many you can open, and where they come from. */
+function ProofStrip({ total, sourced, domains }: { total: number; sourced: number; domains: { domain: string; count: number; href: string }[] }) {
+  const summary =
+    total === 0 ? "Orbis collected no findings for this market." : sourced === 0 ? `None of the ${total} findings has a source you can open.` : `${sourced} of ${total} findings have a source you can open.`;
+  return (
+    <div className="grid gap-3 border-t border-cream/10 px-5 py-4 sm:px-10 lg:grid-cols-[200px_1fr] lg:items-baseline lg:gap-x-6 lg:px-12 lg:py-5">
+      <p className="text-[14px] text-cream-3">What Orbis found</p>
+      <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-6 lg:gap-y-2">
+        <p className={`text-[14px] leading-snug ${sourced === 0 && total > 0 ? "text-amber" : "text-cream"}`}>{summary}</p>
+        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-[13px]">
+          {domains.map((d) => (
+            <a key={d.domain} href={d.href} target="_blank" rel="noreferrer" className="inline-flex min-w-0 items-center gap-1.5 text-cream-2 underline decoration-cream/20 underline-offset-4 transition-colors hover:text-cream hover:decoration-cream/60">
+              <span className="max-w-[240px] truncate">{d.domain}</span>
+              <ExternalLink size={11} className="shrink-0 text-cream-3" aria-hidden />
+            </a>
+          ))}
+          {total > 0 && (
+            <a href="#evidence" className="inline-flex shrink-0 items-center gap-1 font-medium text-cream transition-colors hover:text-sky print:hidden">
+              {sourced === 0 ? "See the findings" : "All the evidence"} <ArrowRight size={13} aria-hidden />
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
