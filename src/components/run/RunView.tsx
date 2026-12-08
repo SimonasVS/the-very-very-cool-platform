@@ -178,14 +178,8 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
             <div className="mt-2 h-1 overflow-hidden rounded-full bg-cream/10">
               <motion.div className="h-full rounded-full bg-cream" animate={{ width: `${percent}%` }} transition={{ duration: 0.8, ease }} />
             </div>
-            {runId && source.kind === "live" && !done && (
-              <p className="mt-2 text-[13px] text-cream-3">
-                You can close this tab. The run carries on and is saved at{" "}
-                <Link href={`/runs/${runId}`} className="underline underline-offset-2 hover:text-cream">
-                  its own link
-                </Link>
-                .
-              </p>
+            {source.kind === "live" && !done && (
+              <p className="mt-2 text-[13px] text-cream-3">Keep this tab open. The report opens here when it is ready, in about 2 to 4 minutes per country.</p>
             )}
           </div>
 
