@@ -23,7 +23,8 @@ export function Orbis({ className = "", mode = "video" }: { className?: string; 
   const { plan } = usePlan();
   const deep = plan === "deep";
   const still = useReducedMotion();
-  const canAlphaVideo = useSyncExternalStore(noop, alphaVideoSupported, () => true);
+  // Server and first paint use the still, so Safari never flashes a black video box.
+  const canAlphaVideo = useSyncExternalStore(noop, alphaVideoSupported, () => false);
 
   return (
     <div className={`relative ${className}`}>

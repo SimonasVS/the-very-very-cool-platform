@@ -152,7 +152,19 @@ export function Clamp({ text, lines = 3, limit = 160, className = "text-[14px] l
   );
 }
 
-/** Tests as bars on a shared day axis; cost sits in its own right column. */
+/** "1 day", "42 days". */
+const dayLabel = (d: number) => `${d} ${d === 1 ? "day" : "days"}`;
+
+/**
+ * Tests as bars on a shared day axis; cost sits in its own right column.
+ *
+ * Layout: one grid shared by the header and every row (rows are subgrids), so
+ * the cost column is `auto` and sized once by its longest value. Inside the
+ * track a fixed gutter on the right is kept free of bars, so the duration
+ * label after the longest bar always has room and never reaches the cost.
+ * Axis ticks are laid out on the same inner scale, so the last tick ends where
+ * the longest bar ends, a gutter away from the "Cost" header.
+ */
 export function TestTimeline({
   tests,
   selected,
@@ -163,61 +175,73 @@ export function TestTimeline({
   onSelect: (i: number) => void;
 }) {
   const maxDays = Math.max(7, ...tests.map((t) => t.days));
-  const ticks = [0, Math.round(maxDays / 4), Math.round(maxDays / 2), Math.round((3 * maxDays) / 4), maxDays];
-  const cols = "sm:grid-cols-[minmax(0,36%)_1fr_132px]";
+  const ticks = [...new Set([0, Math.round(maxDays / 4), Math.round(maxDays / 2), Math.round((3 * maxDays) / 4), maxDays])];
+  const pct = (d: number) => `${(d / maxDays) * 100}%`;
+  // The bar scale stops this far short of the track's right edge: room for "365 days".
+  const scale = "absolute inset-y-0 left-0 right-[4.75rem]";
+  const sub = "sm:col-span-3 sm:grid sm:grid-cols-subgrid";
   return (
-    <div>
-      <div className={`hidden pb-3 text-[12px] text-cream-3 sm:grid ${cols}`}>
+    <div className="sm:grid sm:grid-cols-[minmax(0,36%)_minmax(0,1fr)_auto]">
+      <div className={`hidden pb-3 text-[12px] text-cream-3 ${sub}`}>
         <span>Test</span>
         <span className="relative h-4">
-          {ticks.map((t, k) => (
-            <span key={k} className="absolute -translate-x-1/2 tabular-nums first:translate-x-0 last:-translate-x-full" style={{ left: `${(t / maxDays) * 100}%` }}>
-              {k === 0 ? "Day 0" : t}
-            </span>
-          ))}
+          <span className={scale}>
+            {ticks.map((t, k) => (
+              <span
+                key={t}
+                className={`absolute whitespace-nowrap tabular-nums ${k === 0 ? "" : k === ticks.length - 1 ? "-translate-x-full" : "-translate-x-1/2"}`}
+                style={{ left: pct(t) }}
+              >
+                {k === 0 ? "Day 0" : t}
+              </span>
+            ))}
+          </span>
         </span>
-        <span className="text-right">Cost</span>
+        <span className="whitespace-nowrap pl-8 text-right">Cost</span>
       </div>
-      <ul className="border-t border-cream/10">
+      <ul className={`border-t border-cream/10 ${sub}`}>
         {tests.map((t, i) => {
           const on = selected === i;
           return (
-            <li key={t.id} className="border-b border-cream/10">
+            <li key={t.id} className={`border-b border-cream/10 ${sub}`}>
               <button
                 type="button"
                 onClick={() => onSelect(i)}
                 aria-pressed={on}
-                className={`group grid w-full items-center gap-3 py-4 text-left sm:gap-0 ${cols}`}
+                aria-label={`${t.name}, ${dayLabel(t.days)}, ${t.cost}`}
+                className={`group grid w-full items-center gap-3 py-4 text-left sm:col-span-3 sm:grid-cols-subgrid sm:gap-0`}
               >
-                <span className="flex items-start gap-3 pr-6">
+                <span className="flex min-w-0 items-start gap-3 sm:pr-6">
                   <span className={`mt-1 h-4 w-[3px] shrink-0 rounded-full transition-colors ${on ? "bg-cream" : "bg-transparent"}`} />
-                  <span>
+                  <span className="min-w-0">
                     <span className={`block text-[16px] font-medium leading-snug transition-colors ${on ? "text-cream" : "text-cream-2 group-hover:text-cream"}`}>{t.name}</span>
                     <span className="mt-0.5 block text-[13px] text-cream-3">{t.type}</span>
                   </span>
                 </span>
-                <span className="relative h-6">
-                  {ticks.slice(1, -1).map((tk, k) => (
-                    <span key={k} className="absolute inset-y-0 hidden w-px bg-cream/[0.06] sm:block" style={{ left: `${(tk / maxDays) * 100}%` }} />
-                  ))}
-                  <motion.span
-                    initial={{ width: 0 }}
-                    animate={{ width: `${(t.days / maxDays) * 100}%` }}
-                    transition={{ duration: 0.9, delay: 0.15 + i * 0.12, ease }}
-                    className="absolute inset-y-[6px] left-0 rounded-full"
-                    style={{ background: t.color, opacity: on ? 1 : 0.55 }}
-                  />
-                  <motion.span
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.9 + i * 0.12 }}
-                    className="absolute top-1/2 -translate-y-1/2 pl-2 text-[13px] font-medium tabular-nums text-cream"
-                    style={{ left: `${(t.days / maxDays) * 100}%` }}
-                  >
-                    {t.days} days
-                  </motion.span>
+                <span className="relative h-6 min-w-0" aria-hidden>
+                  <span className={scale}>
+                    {ticks.slice(1, -1).map((tk) => (
+                      <span key={tk} className="absolute inset-y-0 hidden w-px bg-cream/[0.06] sm:block" style={{ left: pct(tk) }} />
+                    ))}
+                    <motion.span
+                      initial={{ width: 0 }}
+                      animate={{ width: pct(t.days) }}
+                      transition={{ duration: 0.9, delay: 0.15 + i * 0.12, ease }}
+                      className="absolute inset-y-[6px] left-0 min-w-[6px] rounded-full"
+                      style={{ background: t.color, opacity: on ? 1 : 0.55 }}
+                    />
+                    <motion.span
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.9 + i * 0.12 }}
+                      className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap pl-2 text-[13px] font-medium tabular-nums transition-colors ${on ? "text-cream" : "text-cream-2"}`}
+                      style={{ left: pct(t.days) }}
+                    >
+                      {dayLabel(t.days)}
+                    </motion.span>
+                  </span>
                 </span>
-                <span className="text-[14px] tabular-nums text-cream-2 sm:text-right">{t.cost}</span>
+                <span className={`whitespace-nowrap text-[14px] tabular-nums sm:pl-8 sm:text-right ${on ? "text-cream" : "text-cream-2"}`}>{t.cost}</span>
               </button>
             </li>
           );
