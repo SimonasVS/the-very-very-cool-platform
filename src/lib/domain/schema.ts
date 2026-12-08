@@ -161,7 +161,7 @@ export const ModuleOutput = z.object({
   ),
   assumptionsAtRisk: z.array(
     z.object({
-      assumption: z.string().describe("Something the plan silently assumes, phrased as a belief, e.g. 'Australians will pay a premium for a sweet espresso drink'"),
+      assumption: z.string().describe("Something the plan silently assumes, phrased as a belief, e.g. 'Office workers here will switch from their usual lunch drink to ours'"),
       whyRisky: z.string(),
       severity: z.enum(["low", "medium", "high", "critical"]),
       evidenceIds: z.array(z.string()),
@@ -173,8 +173,10 @@ export const ModuleOutput = z.object({
       innovationType: z.enum(INNOVATION_TYPES).describe("4Ps of innovation: what kind of change this is"),
       effort: z.enum(["low", "medium", "high"]),
       expectedImpact: z.string(),
+      conflictsWithMustStaySame: z.string().describe("Which thing the company said must stay the same this fix would change, or empty"),
     }),
   ),
+  earlyWarningSignal: z.string().describe("The first observable sign, after launch, that this risk is materialising, and where to watch for it"),
   humanCheck: z.object({
     question: z.string().describe("The one judgement call a local person should make, that desk research cannot settle"),
     whoToAsk: z.string(),
@@ -189,6 +191,15 @@ export const ModuleResult = ModuleOutput.extend({
   limitations: z.array(z.string()),
 });
 export type ModuleResult = z.infer<typeof ModuleResult>;
+
+/** A module that was meant to run but failed (API error, budget stop). The run still completes. */
+export const FailedModule = z.object({
+  moduleId: z.enum(MODULE_IDS),
+  market: z.string(),
+  status: z.literal("failed"),
+  reason: z.string(),
+});
+export type FailedModule = z.infer<typeof FailedModule>;
 
 /** A module the gate refused to run. Shown greyed out, never hidden. */
 export const BlockedModule = z.object({
@@ -218,19 +229,24 @@ export const CheapTest = z.object({
   name: z.string(),
   prototypeType: z.enum(PROTOTYPE_TYPES).describe("Houde & Hill: which question the prototype answers. role = does it fit their life; look_and_feel = does the experience land; implementation = can we deliver it at this cost; integration = all together (a pilot)"),
   whyThisType: z.string(),
+  decisionItInforms: z.string().describe("The decision this test settles, e.g. 'open stores 2 to 5 or not'"),
   description: z.string().describe("What exactly to build and run, concrete enough to start Monday"),
+  sampleAndLocation: z.string().describe("Where and with how many people, e.g. '300 passers-by at one CBD pop-up'"),
   durationDays: z.number(),
   costEstimate: z.object({ min: z.number(), max: z.number(), currency: z.string() }).describe("Rough estimate, not a quote"),
-  successMetric: z.string().describe("Measurable, with a number"),
+  successMetric: z.string().describe("Measured on behaviour (pre-orders, repeat visits, paid trials), not stated intent, with a number"),
+  localBenchmark: z.string().describe("What a local alternative achieves on the same metric, if known, so the result has a yardstick"),
   killCriterion: z.string().describe("The result that means stop or change course, with a number"),
-  genZSignal: z.string().describe("How to read young customers' online verdict during the test, or empty if not relevant"),
+  genZSignal: z.string().describe("How to count young customers' online verdict during the test (posts, sentiment ratio within 7 to 14 days), or empty if not relevant"),
 });
 export type CheapTest = z.infer<typeof CheapTest>;
 
 export const VerdictOutput = z.object({
-  verdict: z.enum(VERDICTS),
-  oneLiner: z.string().describe("Max 25 words. Plain language. Why this verdict."),
-  confidence: z.enum(["low", "medium", "high"]),
+  critique: z.object({
+    missed: z.array(z.string()).describe("Risks the modules missed or underplayed"),
+    overstated: z.array(z.string()).describe("Module claims that are weaker than they look"),
+    founderBeliefChallenge: z.string().describe("Direct challenge to the founder's 'why it will work' and to what they said must stay the same"),
+  }),
   rogers: z.object({
     relativeAdvantage: RogersScore,
     compatibility: RogersScore,
@@ -270,6 +286,12 @@ export const VerdictOutput = z.object({
     )
     .describe("Exactly 3 judgement calls for a person with local knowledge"),
   cleanModules: z.array(z.enum(MODULE_IDS)).describe("Modules with no material risk"),
+  maxCommitmentNow: z.string().describe("The most the company should commit before the first tests pass, e.g. 'one pop-up, no leases'"),
+  nextGate: z.string().describe("What must be true, measured by which tests, before committing more"),
+  verdict: z.enum(VERDICTS),
+  killScope: z.enum(["none", "this_plan", "this_market"]).describe("For kill: is it the plan or scale that should die, or the market itself? 'none' otherwise"),
+  oneLiner: z.string().describe("Max 25 words. Plain language. Why this verdict."),
+  confidence: z.enum(["low", "medium", "high"]),
 });
 export type VerdictOutput = z.infer<typeof VerdictOutput>;
 
@@ -289,6 +311,7 @@ export const MarketReport = z.object({
   evidence: z.array(Evidence),
   modules: z.array(ModuleResult),
   blocked: z.array(BlockedModule),
+  failed: z.array(FailedModule).default([]),
   draftVerdict: VerdictOutput,
   finalVerdict: VerdictOutput.nullable(),
   judgements: z.array(HumanJudgement),
@@ -312,17 +335,23 @@ export const Report = z.object({
   profile: CompanyProfile,
   provenance: ProvenanceMap,
   markets: z.array(MarketReport),
+  /** Markets whose analysis could not finish, with the reason. */
+  failedMarkets: z.array(z.object({ market: z.string(), reason: z.string() })).default([]),
   cost: RunCost,
 });
 export type Report = z.infer<typeof Report>;
 
 /** Events streamed to the browser while a run is in progress. */
 export type RunEvent =
+  | { type: "run_started"; runId: string; markets: string[]; modulesPlanned: ModuleId[]; totalSteps: number }
   | { type: "stage"; market?: string; stage: "research" | "modules" | "verdict" | "judgement"; message: string }
-  | { type: "finding"; market: string; claim: string; source?: { url: string; title: string | null } }
-  | { type: "module"; market: string; moduleId: ModuleId; headline: string; riskLevel: Risk; status: "complete" | "limited" }
+  | { type: "progress"; step: number; totalSteps: number; percent: number }
+  | { type: "finding"; market: string; claim: string; topic: string; verified: boolean; source?: { url: string; title: string | null; domain: string } }
+  | { type: "module_start"; market: string; moduleId: ModuleId }
+  | { type: "module"; market: string; moduleId: ModuleId; headline: string; riskLevel: Risk; status: "complete" | "limited"; topAssumption: string | null }
+  | { type: "module_failed"; market: string; moduleId: ModuleId; reason: string }
   | { type: "blocked"; market: string; moduleId: ModuleId; missing: string[] }
   | { type: "verdict"; market: string; verdict: Verdict; oneLiner: string; final: boolean }
   | { type: "cost"; usd: number }
-  | { type: "done"; runId: string }
-  | { type: "error"; message: string };
+  | { type: "done"; runId: string; report: Report }
+  | { type: "error"; message: string; code: "insufficient_input" | "budget_exceeded" | "market_failed" | "unknown"; retryable: boolean; market?: string };

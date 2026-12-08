@@ -7,7 +7,7 @@ describe("input sufficiency gate", () => {
   it("blocks an empty profile and names every hard minimum", () => {
     const g = evaluateGate(CompanyProfile.parse({ company: {}, product: {}, pricing: {}, scale: {}, entry: {}, customers: {}, operations: {}, financials: {} }));
     expect(g.canRun).toBe(false);
-    expect(g.missingHardMinimum).toHaveLength(4);
+    expect(g.missingHardMinimum).toHaveLength(5);
     expect(g.strength).toBe(0);
   });
 

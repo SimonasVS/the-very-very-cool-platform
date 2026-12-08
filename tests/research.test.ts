@@ -16,7 +16,7 @@ describe("toEvidence", () => {
       "Australia",
     );
     expect(ev).toHaveLength(3);
-    expect(ev[0]).toMatchObject({ id: "aus-1", topic: "Cultural fit and habits", verified: true, claim: "Melbourne has a dense independent espresso cafe culture." });
+    expect(ev[0]).toMatchObject({ id: "m1-1", topic: "Cultural fit and habits", verified: true, claim: "Melbourne has a dense independent espresso cafe culture." });
     expect(ev[1]).toMatchObject({ verified: false, sources: [] });
     expect(ev[2]).toMatchObject({ topic: "Prices and willingness to pay", verified: true });
     expect(ev[2].sources).toHaveLength(1);

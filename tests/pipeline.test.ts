@@ -8,17 +8,17 @@ import { fullProfile, moduleOut, verdictOut } from "./helpers";
 
 function cassette(extra: Record<string, unknown> = {}) {
   const calls: Record<string, unknown> = {
-    "research:Japan": [
+    "m1:research": [
       { text: "## Cultural fit and habits\n- ", citations: [] },
       { text: "Bottled tea is sold in every convenience store", citations: [{ url: "https://ex.com/1", title: "Ex", quote: "q" }] },
       { text: "\n- ", citations: [] },
       { text: "Green tea dominates the shelf", citations: [{ url: "https://ex.com/2", title: "Ex2", quote: "q2" }] },
     ],
-    "verdict:Japan": verdictOut("test_first"),
-    "verdict:Japan:final": verdictOut("adapt"),
+    "m1:verdict": verdictOut("test_first"),
+    "m1:verdict:final": verdictOut("adapt"),
     ...extra,
   };
-  for (const m of MODULE_IDS) calls[`module:Japan:${m}`] = moduleOut(m === "price_wtp" ? "high" : "low");
+  for (const m of MODULE_IDS) calls[`m1:module:${m}`] = moduleOut(m === "price_wtp" ? "high" : "low");
   return { recordedAt: "", model: "test", calls };
 }
 
@@ -34,14 +34,14 @@ describe("runAnalysis (replayed)", () => {
       mode: "recorded",
     });
     const m = report.markets[0];
-    expect(m.evidence.map((e) => e.id)).toEqual(["jap-1", "jap-2"]);
+    expect(m.evidence.map((e) => e.id)).toEqual(["m1-1", "m1-2"]);
     expect(m.modules.map((x) => x.moduleId)).toEqual([...MODULE_IDS]);
-    expect(m.modules[0].findings[0].evidenceIds).toEqual(["jap-1"]);
-    expect(m.draftVerdict.riskyAssumptions[0].evidenceIds).toEqual(["jap-2"]);
+    expect(m.modules[0].findings[0].evidenceIds).toEqual(["m1-1"]);
+    expect(m.draftVerdict.riskyAssumptions[0].evidenceIds).toEqual(["m1-2"]);
     expect(m.finalVerdict).toBeNull();
 
     const types = events.map((e) => e.type);
-    expect(types[0]).toBe("stage");
+    expect(types[0]).toBe("run_started");
     expect(types.filter((t) => t === "finding")).toHaveLength(2);
     expect(types.filter((t) => t === "module")).toHaveLength(6);
     expect(types.indexOf("verdict")).toBeGreaterThan(types.lastIndexOf("module"));

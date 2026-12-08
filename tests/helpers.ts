@@ -22,17 +22,16 @@ export const moduleOut = (risk: ModuleOutput["riskLevel"] = "medium"): ModuleOut
   headline: "Test headline",
   riskLevel: risk,
   cageDistance: "medium",
-  findings: [{ statement: "A finding", evidenceIds: ["jap-1", "made-up-99"], basis: "evidence", confidence: "medium" }],
-  assumptionsAtRisk: [{ assumption: "People will pay", whyRisky: "Prices are lower", severity: "high", evidenceIds: ["jap-2"] }],
-  fixes: [{ action: "Reposition as a premium gift", innovationType: "position", effort: "low", expectedImpact: "Higher price acceptance" }],
+  findings: [{ statement: "A finding", evidenceIds: ["m1-1", "made-up-99"], basis: "evidence", confidence: "medium" }],
+  assumptionsAtRisk: [{ assumption: "People will pay", whyRisky: "Prices are lower", severity: "high", evidenceIds: ["m1-2"] }],
+  fixes: [{ action: "Reposition as a premium gift", innovationType: "position", effort: "low", expectedImpact: "Higher price acceptance", conflictsWithMustStaySame: "" }],
+  earlyWarningSignal: "Repeat purchases fall in week 3",
   humanCheck: { question: "Is cold tea a lunch habit?", whoToAsk: "A Tokyo convenience store buyer" },
 });
 
-const rs = { score: 3, rationale: "r", evidenceIds: ["jap-1"] };
+const rs = { score: 3, rationale: "r", evidenceIds: ["m1-1"] };
 export const verdictOut = (verdict: VerdictOutput["verdict"] = "test_first"): VerdictOutput => ({
-  verdict,
-  oneLiner: "One liner",
-  confidence: "medium",
+  critique: { missed: [], overstated: [], founderBeliefChallenge: "c" },
   rogers: { relativeAdvantage: rs, compatibility: rs, complexity: rs, trialability: rs, observability: rs },
   riskyAssumptions: [
     {
@@ -40,12 +39,15 @@ export const verdictOut = (verdict: VerdictOutput["verdict"] = "test_first"): Ve
       sourceModule: "price_wtp",
       severity: "high",
       evidenceState: "unverified",
-      evidenceIds: ["jap-2", "ghost"],
+      evidenceIds: ["m1-2", "ghost"],
       test: {
         name: "Fake door",
         prototypeType: "role",
         whyThisType: "Tests fit",
+        decisionItInforms: "Enter or not",
         description: "Landing page",
+        sampleAndLocation: "500 visitors, Tokyo",
+        localBenchmark: "",
         durationDays: 14,
         costEstimate: { min: 100, max: 500, currency: "EUR" },
         successMetric: "5% sign up",
@@ -58,4 +60,10 @@ export const verdictOut = (verdict: VerdictOutput["verdict"] = "test_first"): Ve
   killReasons: [],
   humanChecks: ["h1", "h2", "h3"].map((id) => ({ id, question: `Q ${id}`, whyAICannotJudge: "w", whoToAsk: "x", relatedAssumption: "People will pay" })),
   cleanModules: [],
+  maxCommitmentNow: "One distributor trial",
+  nextGate: "Test 1 passes",
+  verdict,
+  killScope: "none",
+  oneLiner: "One liner",
+  confidence: "medium",
 });

@@ -37,7 +37,7 @@ export const CHECKS = {
 } satisfies Record<string, Check>;
 
 /** Without these, nothing runs. Kept to the minimum a useful analysis needs. */
-export const HARD_MINIMUM: Check[] = [CHECKS.productDescription, CHECKS.targetMarket, CHECKS.price, CHECKS.entryMode];
+export const HARD_MINIMUM: Check[] = [CHECKS.productDescription, CHECKS.targetMarket, CHECKS.price, CHECKS.scale, CHECKS.entryMode];
 
 type ModuleNeeds = {
   required: Check[];
@@ -93,6 +93,8 @@ export type ModuleGate = {
   moduleId: ModuleId;
   status: "full" | "limited" | "blocked";
   missingRequired: string[];
+  /** Field paths of everything missing for this module (required and helpful), so the UI can jump to them. */
+  missingFields: string[];
   /** Human-readable "add X to Y" lines. */
   limitations: string[];
 };
@@ -100,19 +102,23 @@ export type ModuleGate = {
 export type GateResult = {
   canRun: boolean;
   missingHardMinimum: string[];
+  /** Field paths for missingHardMinimum, same order. */
+  missingHardMinimumFields: string[];
   /** 0-100: share of everything the modules could use. A guide, not a grade. */
   strength: number;
   modules: ModuleGate[];
 };
 
 export function evaluateGate(p: CompanyProfile): GateResult {
-  const missingHardMinimum = HARD_MINIMUM.filter((c) => !c.has(p)).map((c) => c.label);
+  const missingHard = HARD_MINIMUM.filter((c) => !c.has(p));
+  const missingHardMinimum = missingHard.map((c) => c.label);
 
   let total = 0;
   let have = 0;
   const modules = MODULE_IDS.map((moduleId): ModuleGate => {
     const needs = MODULE_NEEDS[moduleId];
-    const missingRequired = needs.required.filter((c) => !c.has(p)).map((c) => c.label);
+    const missingRequiredChecks = needs.required.filter((c) => !c.has(p));
+    const missingRequired = missingRequiredChecks.map((c) => c.label);
     const missingHelpful = needs.helpful.filter((h) => !h.check.has(p));
     total += needs.required.length + needs.helpful.length;
     have += needs.required.length - missingRequired.length + needs.helpful.length - missingHelpful.length;
@@ -122,12 +128,14 @@ export function evaluateGate(p: CompanyProfile): GateResult {
       status === "blocked"
         ? [`Add ${missingRequired.join(" and ").toLowerCase()} to run this part.`]
         : missingHelpful.map((h) => `Add ${h.check.label.toLowerCase()} to ${h.unlocks}.`);
-    return { moduleId, status, missingRequired, limitations };
+    const missingFields = [...missingRequiredChecks.map((c) => c.key), ...missingHelpful.map((h) => h.check.key)];
+    return { moduleId, status, missingRequired, missingFields, limitations };
   });
 
   return {
     canRun: missingHardMinimum.length === 0,
     missingHardMinimum,
+    missingHardMinimumFields: missingHard.map((c) => c.key),
     strength: total === 0 ? 0 : Math.round((have / total) * 100),
     modules,
   };

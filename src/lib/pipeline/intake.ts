@@ -13,17 +13,42 @@ const ExtractionOutput = z.object({
   profile: CompanyProfile,
   fromFiles: z.array(z.string()).describe("Dot paths of fields filled from the uploaded files, e.g. 'pricing.unitCost'"),
   inferred: z.array(z.string()).describe("Dot paths of fields you guessed rather than read; keep this honest"),
-  followUps: z.array(z.string()).describe("Up to 3 short questions that would most improve the analysis"),
+  followUps: z
+    .array(
+      z.object({
+        fieldPath: z.string().describe("Dot path of the profile field the answer fills, e.g. 'pricing.unitCost'"),
+        question: z.string().describe("Short, plain question"),
+        inputType: z.enum(["text", "number", "money", "single_choice", "multi_choice"]),
+        options: z.array(z.string()).describe("Choices for single_choice or multi_choice, else empty"),
+        why: z.string().describe("One line: what this unlocks in the analysis"),
+      }),
+    )
+    .describe("Up to 3 questions that would most improve the analysis"),
 });
+
+export type FollowUp = z.infer<typeof ExtractionOutput>["followUps"][number];
 
 export type UploadedFile = { name: string; mediaType: string; base64: string };
 
 export type IntakeResult = {
   profile: CompanyProfile;
   provenance: ProvenanceMap;
-  followUps: string[];
+  followUps: FollowUp[];
   skippedFiles: { name: string; reason: string }[];
 };
+
+const MAX_TEXT_CHARS = 200_000;
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
+/** Detect an image's real type from its first bytes; the browser's label can be wrong. */
+export function sniffImage(base64: string): (typeof IMAGE_TYPES)[number] | null {
+  const b = Buffer.from(base64.slice(0, 24), "base64");
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return "image/png";
+  if (b[0] === 0xff && b[1] === 0xd8) return "image/jpeg";
+  if (b.subarray(0, 4).toString("ascii") === "RIFF" && b.subarray(8, 12).toString("ascii") === "WEBP") return "image/webp";
+  if (b.subarray(0, 3).toString("ascii") === "GIF") return "image/gif";
+  return null;
+}
 
 const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"] as const;
 const TEXT_TYPES = ["text/plain", "text/csv", "text/markdown", "application/json"];
@@ -33,10 +58,18 @@ export function filesToContext(files: UploadedFile[]): { blocks: ContextBlock[];
   const skipped: { name: string; reason: string }[] = [];
   for (const f of files) {
     if (f.mediaType === "application/pdf") blocks.push({ kind: "pdf", base64: f.base64, name: f.name });
-    else if ((IMAGE_TYPES as readonly string[]).includes(f.mediaType))
-      blocks.push({ kind: "image", base64: f.base64, mediaType: f.mediaType as (typeof IMAGE_TYPES)[number], name: f.name });
+    else if ((IMAGE_TYPES as readonly string[]).includes(f.mediaType)) {
+      const real = sniffImage(f.base64);
+      if (!real) skipped.push({ name: f.name, reason: "This image could not be read." });
+      else if ((f.base64.length * 3) / 4 > MAX_IMAGE_BYTES) skipped.push({ name: f.name, reason: "Images must be under 5 MB." });
+      else blocks.push({ kind: "image", base64: f.base64, mediaType: real, name: f.name });
+    }
     else if (TEXT_TYPES.includes(f.mediaType) || /\.(csv|txt|md|json)$/i.test(f.name))
-      blocks.push({ kind: "text", text: `# File: ${f.name}\n${Buffer.from(f.base64, "base64").toString("utf8").slice(0, 200_000)}` });
+    {
+      const text = Buffer.from(f.base64, "base64").toString("utf8");
+      blocks.push({ kind: "text", text: `# File: ${f.name}\n${text.slice(0, MAX_TEXT_CHARS)}` });
+      if (text.length > MAX_TEXT_CHARS) skipped.push({ name: f.name, reason: `Only the first ${MAX_TEXT_CHARS.toLocaleString("en")} characters were read.` });
+    }
     else skipped.push({ name: f.name, reason: "Unsupported file type. Use PDF, CSV, TXT or an image (export spreadsheets as CSV)." });
   }
   return { blocks, skipped };

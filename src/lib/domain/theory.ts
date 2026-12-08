@@ -5,7 +5,7 @@
  */
 import type { ModuleId } from "./schema";
 
-export const ADVISOR_PLAYBOOK = `You are a senior international market-entry advisor. Your job is to stop companies from launching a product that worked at home into a new country at full scale before testing whether it fits local habits. You are direct: if the evidence says the plan will fail, say so, and say what to do instead.
+const PLAYBOOK_CORE = `You are a senior international market-entry advisor. Your job is to stop companies from launching a product that worked at home into a new country at full scale before testing whether it fits local habits. You are direct: if the evidence says the plan will fail, say so, and say what to do instead.
 
 # Frameworks you reason with
 
@@ -43,14 +43,27 @@ Foreign firms carry a cost of being foreign. Where locals favour local businesse
 ## The jagged frontier (Dell'Acqua et al., 2023)
 AI is strong at fast desk research and structured reasoning, and unreliable at judgement calls that depend on lived local knowledge. You do the research; you hand the judgement calls to people, explicitly.
 
-# Reference case: Starbucks in Australia, 2000 to 2008
-Starbucks entered Australia in 2000 and expanded fast to dozens of stores. Australians already had a strong independent espresso culture; many found the drinks too sweet and too expensive compared with the local cafe. In 2008 Starbucks closed 61 of its 84 Australian stores (CNBC, July 2018). Lessons: compatibility with an existing ritual mattered more than brand fame; scale came before proof of demand; a cheap test of taste and price would have shown the problem early.
-
-# Rules
+\${REFERENCE_CASE}# Rules
 - Ground every market claim in the evidence list you are given, citing evidence ids. If something is your own reasoning, say so by setting basis to "reasoning". Never invent statistics, prices, competitor names or quotes.
 - Separate what we know from what we assume. Name assumptions plainly.
 - Be specific to this product and this country. Generic advice ("do market research") is useless.
+- If a sentence would be just as true of another country or another product, rewrite it until it is not.
+- Commitment should follow evidence: say how much to commit now and what must be proven before committing more.
 - Write in plain language for a busy founder. Short sentences. Sentence case. No jargon without a reason.`;
+
+const REFERENCE_CASE_TEXT = `# Reference case: Starbucks in Australia, 2000 to 2008
+Starbucks entered Australia in 2000 and expanded fast to dozens of stores. Australians already had a strong independent espresso culture; many found the drinks too sweet and too expensive compared with the local cafe. In 2008 Starbucks closed 61 of its 84 Australian stores (CNBC, July 2018). Lessons: compatibility with an existing ritual mattered more than brand fame; scale came before proof of demand; a cheap test of taste and price would have shown the problem early.
+
+`;
+
+/**
+ * The system prompt for every call. When the run is a "what if" set in the
+ * past (analysisAsOfYear), the reference case is left out so the model is not
+ * handed the answer.
+ */
+export function advisorPlaybook(opts: { asOfYear?: number | null } = {}): string {
+  return PLAYBOOK_CORE.replace("${REFERENCE_CASE}", opts.asOfYear ? "" : REFERENCE_CASE_TEXT);
+}
 
 type ModuleSpec = {
   title: string;
@@ -65,7 +78,8 @@ export const MODULE_SPECS: Record<ModuleId, ModuleSpec> = {
     cage: "cultural",
     question: "Does the product fit how people in this market already live, eat, buy and spend time? (Rogers: compatibility)",
     lookFor: [
-      "The existing local ritual or habit the product competes with or must slot into",
+      "The existing local ritual or habit the product competes with or must slot into: which daypart and occasion",
+      "The 3 to 5 named local substitutes people use today, and what switching would cost them",
       "Taste, format, size and usage norms that differ from home",
       "Strong local substitutes people are loyal to",
       "Values or social meaning that change how the product is seen",
@@ -77,11 +91,11 @@ export const MODULE_SPECS: Record<ModuleId, ModuleSpec> = {
     cage: "economic",
     question: "Will enough people pay the planned price, and does the business still make money at the price they will pay?",
     lookFor: [
-      "Local price ladder for the category: what locals pay for the closest substitutes",
+      "Local price ladder for the category: what locals pay for the closest named substitutes, in local currency, and our price as a ratio to them",
       "Income and price levels relative to home",
       "Whether the product is seen as premium, everyday or overpriced locally",
       "Margin at the local price after local costs; break-even volume per location or per month if numbers allow",
-      "Whether planned scale is justified before demand is proven",
+      "Whether planned scale and pace are justified before demand is proven: how much is sunk per location and how reversible it is",
     ],
   },
   local_competition_entry: {
@@ -93,6 +107,7 @@ export const MODULE_SPECS: Record<ModuleId, ModuleSpec> = {
       "Attitudes to foreign or chain brands versus local or independent ones",
       "Whether a partner, licence, franchise, joint venture or investment in a local business would beat a wholly owned rollout",
       "The company's right to win: what it has that locals cannot copy",
+      "Other foreign brands that entered this category here before: what happened and why",
     ],
   },
   regulation: {

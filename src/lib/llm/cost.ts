@@ -33,7 +33,23 @@ export class BudgetExceededError extends Error {
 export class CostTracker {
   readonly cost: RunCost = { inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, webSearches: 0, usd: 0 };
 
+  private reserved = 0;
+
   constructor(private readonly limitUsd: number) {}
+
+  /**
+   * Hold back an estimated cost before a call starts, so parallel calls cannot
+   * all pass the check at $0 and overshoot together. Release after the call.
+   */
+  reserve(estimateUsd: number): () => void {
+    if (this.cost.usd + this.reserved + estimateUsd > this.limitUsd) throw new BudgetExceededError(this.cost.usd, this.limitUsd);
+    this.reserved += estimateUsd;
+    let released = false;
+    return () => {
+      if (!released) this.reserved -= estimateUsd;
+      released = true;
+    };
+  }
 
   add(model: string, u: UsageLike) {
     const p = PRICES[model] ?? PRICES["claude-opus-5-5"];

@@ -15,7 +15,7 @@ import {
   type ModuleResult,
   VerdictOutput,
 } from "../domain/schema";
-import { ADVISOR_PLAYBOOK, MODULE_SPECS } from "../domain/theory";
+import { advisorPlaybook, MODULE_SPECS } from "../domain/theory";
 import type { ContextBlock, LLM } from "../llm/types";
 
 export function sharedContext(p: CompanyProfile, market: string, evidence: Evidence[], extra: ContextBlock[] = []): ContextBlock[] {
@@ -43,7 +43,7 @@ Look for:
 ${s.lookFor.map((l) => `- ${l}`).join("\n")}
 
 ${limitations.length ? `The user did not provide everything. Work with what you have, lower your confidence where it matters, and do not invent the missing numbers:\n${limitations.map((l) => `- ${l}`).join("\n")}\n` : ""}
-Return 2 to 5 findings, the assumptions in the plan that this analysis puts at risk (0 to 3), 1 to 3 fixes (each labelled with its 4Ps innovation type), and one human check: the judgement call that desk research cannot settle and a local person can.
+Return 2 to 5 findings, the assumptions in the plan that this analysis puts at risk (0 to 3), 1 to 3 fixes (each labelled with its 4Ps innovation type, and flag any that would change something the company said must stay the same), the early warning signal to watch after launch, and one human check: the judgement call that desk research cannot settle and a local person can.
 If this area shows no material risk, say so with riskLevel "none" or "low" and keep it short.`;
 }
 
@@ -53,14 +53,15 @@ export async function runModule(
   moduleId: ModuleId,
   market: string,
   limitations: string[],
+  opts: { asOfYear: number | null; label: string },
 ): Promise<ModuleResult> {
   const out = await llm.structured({
-    system: ADVISOR_PLAYBOOK,
+    system: advisorPlaybook({ asOfYear: opts.asOfYear }),
     context: ctx,
     task: moduleTask(moduleId, limitations),
     schema: ModuleOutput,
     effort: "medium",
-    label: `module:${market}:${moduleId}`,
+    label: opts.label,
   });
   return { ...out, moduleId, market, status: limitations.length ? "limited" : "complete", limitations };
 }
@@ -96,18 +97,25 @@ export function verdictTask(modules: ModuleResult[], gate: GateResult, judgement
 ${JSON.stringify(moduleSummary, null, 2)}
 ${blocked.length ? `\n# Modules that could not run (missing input)\n${blocked.join("\n")}\n` : ""}${judgementBlock}
 # Decide
-Verdict, defined by the state of the evidence:
-- go: no critical or high risk found; launch as planned, but still watch the risks.
-- adapt: we already know what must change; name the changes in adaptations.
-- test_first: at least one critical assumption is unverified; run the cheap tests before committing to scale.
-- kill: a critical risk is confirmed by evidence and no affordable fix exists; say why in killReasons.
+First write your critique: what the modules missed, what they overstated, and a direct challenge to the founder's "why it will work" and to what they said must stay the same.
 
 Then:
 1. Score the five Rogers attributes for this product in this market (1 to 5, cite evidence ids).
-2. Pick the 3 riskiest assumptions across all modules, most dangerous first. For each, design ONE cheap test a small team could start next week. Choose the Houde and Hill prototype type by the question the test answers, and prefer role and look and feel tests before implementation or integration pilots. Give a cost range in the target market's currency, a duration, a success metric with a number, and a kill criterion with a number. Where young customers matter, say how to read their online verdict during the test.
+2. Pick the 3 riskiest assumptions across all modules, most dangerous first. For each, design ONE cheap test a small team could start next week:
+   - Choose the Houde and Hill prototype type by the question the test answers. Prefer role and look and feel tests before implementation or integration pilots.
+   - Measure behaviour (pre-orders, paid trials, repeat visits), not stated intent. Name the sample and the place.
+   - Give a cost range in the target market's currency that is a small fraction of the launch budget, a duration, a success metric with a number, a kill criterion with a number, and a local benchmark where one exists.
+   - Where young customers matter, say how to count their online verdict during the test (posts and sentiment ratio within 7 to 14 days).
 3. List adaptations (4Ps type each) if any are already clear.
-4. Write exactly 3 human checks with ids "h1", "h2", "h3": the judgement calls a person with local knowledge must make, each tied to a risky assumption.
-5. List modules with no material risk in cleanModules.`;
+4. Write exactly 3 human checks with ids "h1", "h2", "h3": the judgement calls a person with local knowledge must make, each tied to one risky assumption.
+5. List modules with no material risk in cleanModules.
+6. Say the most the company should commit now, before the tests pass, and the next gate: what must be proven before committing more.
+7. Only then decide the verdict, by the state of the evidence, in this order of precedence:
+   - kill: a critical risk is confirmed by evidence and no affordable fix exists. Say whether the plan or scale should die (this_plan) or the market itself (this_market), and why in killReasons.
+   - test_first: at least one critical or high assumption is still unverified; run the cheap tests before committing to scale.
+   - adapt: the risks are known and the changes that fix them are clear; name them in adaptations.
+   - go: no critical or high risk; launch as planned, but still watch the early warning signals.
+   Set confidence lower when much of the evidence is unverified or modules were limited or missing.`;
 }
 
 export async function runVerdict(
@@ -115,18 +123,42 @@ export async function runVerdict(
   ctx: ContextBlock[],
   modules: ModuleResult[],
   gate: GateResult,
-  market: string,
-  judgements: HumanJudgement[] = [],
-  draft?: VerdictOutput,
+  judgements: HumanJudgement[],
+  draft: VerdictOutput | undefined,
+  opts: { asOfYear: number | null; label: string },
 ): Promise<VerdictOutput> {
-  return llm.structured({
-    system: ADVISOR_PLAYBOOK,
+  const out = await llm.structured({
+    system: advisorPlaybook({ asOfYear: opts.asOfYear }),
     context: ctx,
     task: verdictTask(modules, gate, judgements, draft),
     schema: VerdictOutput,
     effort: "high",
-    label: `verdict:${market}${draft ? ":final" : ""}`,
+    label: opts.label,
   });
+  return normaliseVerdict(out);
+}
+
+/**
+ * Make the verdict safe for the UI and consistent with its own evidence:
+ * exactly three human checks with ids h1 to h3, at most three risky
+ * assumptions, and never "go" while a critical or high assumption is unverified.
+ */
+export function normaliseVerdict(v: VerdictOutput): VerdictOutput {
+  const humanChecks = v.humanChecks.slice(0, 3).map((h, i) => ({ ...h, id: `h${i + 1}` }));
+  while (humanChecks.length < 3) {
+    const a = v.riskyAssumptions[humanChecks.length];
+    humanChecks.push({
+      id: `h${humanChecks.length + 1}`,
+      question: a ? `Does this hold locally: ${a.assumption}?` : "Is there anything a local would see that this analysis missed?",
+      whyAICannotJudge: "Desk research cannot replace lived local knowledge.",
+      whoToAsk: "Someone who lives in and buys in this market",
+      relatedAssumption: a?.assumption ?? "",
+    });
+  }
+  const riskyAssumptions = v.riskyAssumptions.slice(0, 3);
+  const unverifiedSerious = riskyAssumptions.some((a) => a.evidenceState === "unverified" && a.severity !== "medium");
+  const verdict = v.verdict === "go" && unverifiedSerious ? "test_first" : v.verdict;
+  return { ...v, humanChecks, riskyAssumptions, verdict, killScope: verdict === "kill" ? (v.killScope === "none" ? "this_plan" : v.killScope) : "none" };
 }
 
 /** Drop evidence ids the model invented: every cited id must exist. */

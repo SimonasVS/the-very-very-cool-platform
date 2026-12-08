@@ -10,13 +10,13 @@ import type { Cassette } from "./llm/recorded";
 export const DEMO_CASES = {
   "starbucks-au-2000": {
     title: "A US coffee chain enters Australia, 2000",
-    note: "Illustrative input based on the public Starbucks Australia story. Prices and scale are rounded illustrations, not company figures.",
+    note: "Illustrative input written as the plan might have looked in 2000. Prices and scale are rounded illustrations, not company figures.",
     profile: CompanyProfile.parse({
       company: { name: "Starbucks", homeCountry: "United States", industry: "Coffee shops", yearsOperating: 29 },
       product: {
         name: "Starbucks coffeehouse",
-        description: "Branded coffeehouse chain serving espresso drinks, many sweetened and flavoured (frappuccinos, syrup lattes), in large cup sizes, with a 'third place' store experience.",
-        coreValue: "Consistent, customisable sweet coffee drinks and a comfortable place to sit between home and work.",
+        description: "Premium coffeehouse chain: handcrafted espresso beverages, a broad menu of flavoured and blended drinks, several cup sizes, and the same store design and experience in every location.",
+        coreValue: "A consistent, premium coffee experience and a comfortable 'third place' between home and work.",
         form: "mixed",
       },
       targetMarkets: [{ country: "Australia", cities: ["Sydney", "Melbourne"] }],
@@ -27,7 +27,7 @@ export const DEMO_CASES = {
         unitCost: null,
         grossMarginPct: null,
       },
-      scale: { plannedLocations: 80, plannedUnitsYear1: null, launchBudget: null, timelineMonths: 96 },
+      scale: { plannedLocations: 50, plannedUnitsYear1: null, launchBudget: null, timelineMonths: 60 },
       entry: { mode: "wholly_owned", mustStaySame: ["product_recipe_or_spec", "brand_name", "store_or_channel_format"] },
       customers: {
         homeSegment: "Urban office workers and students",
@@ -36,12 +36,27 @@ export const DEMO_CASES = {
       },
       operations: { supplyChain: "Central roasting in the US, standardised menu and equipment", importsKeyInputs: true },
       financials: { annualRevenueHome: null, notes: "" },
-      whyItWillWork: "The brand is a global success; Australians love coffee, so a premium coffee brand should do well.",
+      whyItWillWork: "The format has worked in every new market so far; Australian cities have a large coffee-drinking urban workforce.",
     }),
   },
 } as const;
 
 export type DemoCaseId = keyof typeof DEMO_CASES;
+
+export const isDemoCase = (id: string): id is DemoCaseId => Object.hasOwn(DEMO_CASES, id);
+
+/** Find which demo case a recorded report came from. */
+export function demoCaseForProfile(p: CompanyProfile): DemoCaseId | null {
+  const key = JSON.stringify(p);
+  return (Object.keys(DEMO_CASES) as DemoCaseId[]).find((id) => JSON.stringify(DEMO_CASES[id].profile) === key) ?? null;
+}
+
+/** The answers used when recording the demo's final verdict. */
+export const DEMO_JUDGEMENTS = [
+  { checkId: "h1", answer: "agree" as const, note: "" },
+  { checkId: "h2", answer: "agree" as const, note: "" },
+  { checkId: "h3", answer: "unsure" as const, note: "" },
+];
 
 export const demoProvenance = (p: CompanyProfile): ProvenanceMap =>
   Object.fromEntries(Object.keys(flatten(p)).map((k) => [k, "user" as const]));
@@ -59,7 +74,8 @@ export function cassettePath(id: DemoCaseId) {
 
 export async function loadCassette(id: DemoCaseId): Promise<Cassette | null> {
   try {
-    return JSON.parse(await fs.readFile(cassettePath(id), "utf8")) as Cassette;
+    const c = JSON.parse(await fs.readFile(cassettePath(id), "utf8"));
+    return c && typeof c === "object" && c.calls && typeof c.calls === "object" ? (c as Cassette) : null;
   } catch {
     return null;
   }

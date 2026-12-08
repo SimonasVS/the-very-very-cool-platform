@@ -6,6 +6,9 @@ export type CitedText = {
   citations: { url: string; title: string | null; quote: string }[];
 };
 
+/** Marks a break between text pieces (a search or a resumed turn happened in between). */
+export const BOUNDARY: CitedText = { text: "\u241E", citations: [] };
+
 export type ContextBlock =
   | { kind: "text"; text: string }
   | { kind: "pdf"; base64: string; name: string }
