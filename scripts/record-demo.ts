@@ -9,13 +9,16 @@
  */
 import { promises as fs } from "node:fs";
 import { DEMO_CASES, DEMO_JUDGEMENTS, cassettePath, demoProvenance, isDemoCase } from "../src/lib/demo";
-import { DEFAULT_MODEL, liveLLM, recordSpend, runSpendLimit } from "../src/lib/llm";
+import { DEFAULT_MODEL, hasLiveCredentials, liveLLM, recordSpend, runSpendLimit } from "../src/lib/llm";
 import { RecordingLLM } from "../src/lib/llm/recorded";
 import { applyJudgements, runAnalysis } from "../src/lib/pipeline/run";
 
 async function main() {
   const id = process.argv[2] ?? "";
   if (!isDemoCase(id)) throw new Error(`Unknown case. Choose one of: ${Object.keys(DEMO_CASES).join(", ")}`);
+  if (!hasLiveCredentials()) {
+    throw new Error("No API key found. Put ANTHROPIC_API_KEY=... in .env.local in the project folder, then run this again.");
+  }
   const demo = DEMO_CASES[id];
   const { llm: live, tracker } = liveLLM(runSpendLimit());
   const llm = new RecordingLLM(live, DEFAULT_MODEL);
@@ -25,6 +28,10 @@ async function main() {
     let report = await runAnalysis({ llm, tracker, profile: demo.profile, provenance: demoProvenance(demo.profile), emit: log, mode: "live" });
     for (const m of report.markets) {
       report = await applyJudgements({ llm, tracker, report, market: m.market, judgements: DEMO_JUDGEMENTS, emit: log });
+    }
+    const broken = report.failedMarkets.length > 0 || report.markets.some((m) => m.failed.length > 0);
+    if (broken) {
+      throw new Error("The run was not complete, so the recording was not saved. See the errors above.");
     }
     await fs.mkdir("fixtures", { recursive: true });
     await fs.writeFile(cassettePath(id), JSON.stringify(llm.cassette, null, 2));
