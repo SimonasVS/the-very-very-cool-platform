@@ -4,7 +4,7 @@ import { Nav } from "@/components/Nav";
 import { ChecksFlow } from "@/components/report/ChecksFlow";
 import { loadReport } from "@/lib/store";
 
-export const metadata = { title: "Local checks · LaunchLab" };
+export const metadata = { title: "Local checks · Pre-Game" };
 
 async function Body({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ market?: string }> }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);

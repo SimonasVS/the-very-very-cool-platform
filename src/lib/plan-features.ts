@@ -10,7 +10,7 @@ export const PLAN_COPY: Record<Plan, { question: string; lede: string; withVat: 
     withVat: "180.29€ with 21% VAT",
     features: [
       { name: "Mistake finder", detail: "where your product may clash with local habits" },
-      { name: "Cost of each mistake", detail: "estimated money at risk for your business", soon: true },
+      { name: "Cost of each mistake", detail: "estimated money at risk for your business" },
       { name: "Will work, will not work", detail: "a list with reasons", soon: true },
       { name: "Ask the chat", detail: "about your business and your results", soon: true },
       { name: "Competitor snapshot", detail: "in the new country", soon: true },
@@ -18,6 +18,7 @@ export const PLAN_COPY: Record<Plan, { question: string; lede: string; withVat: 
       { name: "What-if", detail: "change price or channel and compare", soon: true },
       { name: "Cheapest test", detail: "to run first" },
       { name: "A clear verdict", detail: "go, adapt, test first or stop" },
+      { name: "5 re-tests", detail: "with a before and after comparison", soon: true },
       { name: "1 hour of human checking", detail: "before you get the report" },
       { name: "PDF report", detail: "to download" },
     ],

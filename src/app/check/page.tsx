@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { CheckFlow } from "@/components/check/CheckFlow";
 import { Nav } from "@/components/Nav";
 
-export const metadata = { title: "Check what Orbis understood · LaunchLab" };
+export const metadata = { title: "Check what Orbis understood · Pre-Game" };
 
 export default function CheckPage() {
   return (

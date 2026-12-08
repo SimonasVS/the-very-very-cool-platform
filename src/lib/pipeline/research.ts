@@ -135,7 +135,7 @@ export function hindsightTerms(p: CompanyProfile): string[] {
   const words = [p.company.name, p.product.name]
     .join(" ")
     .split(/[^\p{L}\p{N}]+/u)
-    .filter((w) => w.length > 3 && !/^(inc|corp|corporation|company|limited|ltd|group|coffee|coffeehouse|holdings)$/i.test(w));
+    .filter((w) => w.length > 3 && !/^(inc|corp|corporation|company|limited|ltd|group|coffee|coffeehouse|holdings|home|store|stores|shop|shops|market|retail|supercenter|superstore|warehouse|improvement|discount)$/i.test(w));
   return [...new Set(words)];
 }
 

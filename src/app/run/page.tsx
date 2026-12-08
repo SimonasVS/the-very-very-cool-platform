@@ -1,7 +1,7 @@
 import { Nav } from "@/components/Nav";
 import { RunView } from "@/components/run/RunView";
 
-export const metadata = { title: "Orbis is checking · LaunchLab" };
+export const metadata = { title: "Orbis is checking · Pre-Game" };
 
 export default function RunPage() {
   return (

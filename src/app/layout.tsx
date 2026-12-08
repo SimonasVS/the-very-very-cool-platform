@@ -8,7 +8,7 @@ const condiment = Condiment({ variable: "--font-condiment", weight: "400", subse
 const sans = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "LaunchLab: will your product fit there?",
+  title: "Pre-Game: win before you play",
   description: "An AI analyst that tests whether your product fits a new country's habits, and plans the cheap tests to run before you launch.",
 };
 

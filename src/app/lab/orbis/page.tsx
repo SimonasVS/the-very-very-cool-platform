@@ -1,7 +1,7 @@
 import { Orbis } from "@/components/mascot/Orbis";
 import { Nav } from "@/components/Nav";
 
-export const metadata = { title: "Orbis, video and 3D · LaunchLab" };
+export const metadata = { title: "Orbis, video and 3D · Pre-Game" };
 
 /** Side-by-side preview to choose between the cut-out video and the 3D model. */
 export default function OrbisLab() {

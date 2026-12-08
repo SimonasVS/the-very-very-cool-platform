@@ -12,7 +12,7 @@ export function Nav() {
   return (
     <header className="relative z-30 mx-auto flex w-full max-w-[1600px] items-center justify-between gap-6 px-5 pt-6 sm:px-8 lg:px-12">
       <Link href="/" className="font-display text-xl tracking-wide">
-        Launch<span className="text-neon">Lab</span>
+        Pre-<span className="text-neon">Game</span>
       </Link>
       <nav className="absolute left-1/2 hidden -translate-x-1/2 xl:block">
         <ul className="flex items-center gap-8">

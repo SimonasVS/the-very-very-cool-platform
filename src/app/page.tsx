@@ -14,7 +14,7 @@ export default function Home() {
       <DemoTeaser />
       <Pricing />
       <footer className="mx-auto w-full max-w-[1600px] px-5 pb-12 pt-6 text-xs text-cream/40 sm:px-8 lg:px-12">
-        LaunchLab · built at CoFoundry by Team Tema Hack
+        Pre-Game · built at CoFoundry by Team Tema Hack
       </footer>
     </main>
   );

@@ -5,7 +5,7 @@ import { ReportView } from "@/components/report/ReportView";
 import { VERDICTS, type Verdict } from "@/lib/domain/schema";
 import { loadReport } from "@/lib/store";
 
-export const metadata = { title: "Your plan · LaunchLab" };
+export const metadata = { title: "Your plan · Pre-Game" };
 
 async function Body({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ from?: string; market?: string }> }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);

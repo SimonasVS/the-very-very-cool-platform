@@ -26,10 +26,10 @@ export function Orbis({ className = "", mode = "video" }: { className?: string; 
       {mode === "3d" ? (
         <Orbis3DScene className="relative h-full w-full" />
       ) : canAlphaVideo ? (
-        <video className="relative h-full w-full object-contain" src="/orbis/orbis.webm" poster="/orbis/orbis-still.png" autoPlay loop muted playsInline aria-label="Orbis, the LaunchLab analyst" />
+        <video className="relative h-full w-full object-contain" src="/orbis/orbis.webm" poster="/orbis/orbis-still.png" autoPlay loop muted playsInline aria-label="Orbis, the Pre-Game analyst" />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="relative h-full w-full object-contain" src="/orbis/orbis-still.png" alt="Orbis, the LaunchLab analyst" />
+        <img className="relative h-full w-full object-contain" src="/orbis/orbis-still.png" alt="Orbis, the Pre-Game analyst" />
       )}
       <DeepRig half="front" on={deep} className="pointer-events-none absolute inset-0" />
       {/* Soft floor shadow */}
