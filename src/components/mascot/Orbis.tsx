@@ -11,7 +11,7 @@ import { useSyncExternalStore } from "react";
 import { usePlan } from "../plan";
 
 const noop = () => () => {};
-/** Every browser but Safari plays transparent WebM. */
+/** Every browser but Safari plays transparent WebM. Safari gets the animated WebP instead. */
 const alphaVideoSupported = () => {
   const ua = navigator.userAgent;
   return !(/Safari\//.test(ua) && !/Chrome\/|Chromium\/|Edg\//.test(ua));
@@ -25,6 +25,7 @@ export function Orbis({ className = "", mode = "video" }: { className?: string; 
   const still = useReducedMotion();
   // Server and first paint use the still, so Safari never flashes a black video box.
   const canAlphaVideo = useSyncExternalStore(noop, alphaVideoSupported, () => false);
+  const onClient = useSyncExternalStore(noop, () => true, () => false);
 
   return (
     <div className={`relative ${className}`}>
@@ -35,7 +36,12 @@ export function Orbis({ className = "", mode = "video" }: { className?: string; 
         <video className="relative h-full w-full object-contain" src="/orbis/orbis.webm" poster="/orbis/orbis-still.png" autoPlay loop muted playsInline aria-label="Orbis, the Pre-Game analyst" />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="relative h-full w-full object-contain" src="/orbis/orbis-still.png" alt="Orbis, the Pre-Game analyst" />
+        <img
+          className="relative h-full w-full object-contain"
+          // Safari cannot play transparent WebM, but it does animate transparent WebP.
+          src={onClient && !still ? "/orbis/orbis-anim.webp" : "/orbis/orbis-still.png"}
+          alt="Orbis, the Pre-Game analyst"
+        />
       )}
       <DeepRig half="front" on={deep} className="pointer-events-none absolute inset-0" />
       {/* Soft floor shadow */}
