@@ -1,0 +1,61 @@
+import { CompanyProfile } from "../src/lib/domain/schema";
+import type { ModuleOutput, VerdictOutput } from "../src/lib/domain/schema";
+
+/** A complete profile: every hard minimum and helpful field present. Test data only. */
+export const fullProfile = () =>
+  CompanyProfile.parse({
+    company: { name: "Acme Tea", homeCountry: "Lithuania", industry: "Beverages", yearsOperating: 5 },
+    product: { name: "Cold brew tea", description: "Bottled cold brew tea", coreValue: "Low sugar refreshment", form: "physical" },
+    targetMarkets: [{ country: "Japan", cities: ["Tokyo"] }],
+    pricing: {
+      homePrice: { amount: 2, currency: "EUR", unit: "per bottle" },
+      plannedLocalPrice: { amount: 300, currency: "JPY", unit: "per bottle" },
+      unitCost: { amount: 0.6, currency: "EUR", unit: "per bottle" },
+    },
+    scale: { plannedUnitsYear1: 100000, launchBudget: { amount: 50000, currency: "EUR", unit: "total" } },
+    entry: { mode: "export_distributor", mustStaySame: ["brand_name"] },
+    customers: { homeSegment: "Office workers", targetSegment: "Young office workers", homeUsageHabit: "Lunch drink" },
+    operations: { supplyChain: "Bottled in Vilnius", importsKeyInputs: false },
+  });
+
+export const moduleOut = (risk: ModuleOutput["riskLevel"] = "medium"): ModuleOutput => ({
+  headline: "Test headline",
+  riskLevel: risk,
+  cageDistance: "medium",
+  findings: [{ statement: "A finding", evidenceIds: ["jap-1", "made-up-99"], basis: "evidence", confidence: "medium" }],
+  assumptionsAtRisk: [{ assumption: "People will pay", whyRisky: "Prices are lower", severity: "high", evidenceIds: ["jap-2"] }],
+  fixes: [{ action: "Reposition as a premium gift", innovationType: "position", effort: "low", expectedImpact: "Higher price acceptance" }],
+  humanCheck: { question: "Is cold tea a lunch habit?", whoToAsk: "A Tokyo convenience store buyer" },
+});
+
+const rs = { score: 3, rationale: "r", evidenceIds: ["jap-1"] };
+export const verdictOut = (verdict: VerdictOutput["verdict"] = "test_first"): VerdictOutput => ({
+  verdict,
+  oneLiner: "One liner",
+  confidence: "medium",
+  rogers: { relativeAdvantage: rs, compatibility: rs, complexity: rs, trialability: rs, observability: rs },
+  riskyAssumptions: [
+    {
+      assumption: "People will pay",
+      sourceModule: "price_wtp",
+      severity: "high",
+      evidenceState: "unverified",
+      evidenceIds: ["jap-2", "ghost"],
+      test: {
+        name: "Fake door",
+        prototypeType: "role",
+        whyThisType: "Tests fit",
+        description: "Landing page",
+        durationDays: 14,
+        costEstimate: { min: 100, max: 500, currency: "EUR" },
+        successMetric: "5% sign up",
+        killCriterion: "Under 1% sign up",
+        genZSignal: "",
+      },
+    },
+  ],
+  adaptations: [],
+  killReasons: [],
+  humanChecks: ["h1", "h2", "h3"].map((id) => ({ id, question: `Q ${id}`, whyAICannotJudge: "w", whoToAsk: "x", relatedAssumption: "People will pay" })),
+  cleanModules: [],
+});
