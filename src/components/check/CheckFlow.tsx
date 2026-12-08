@@ -19,8 +19,9 @@ import { Chips, Field, fieldId, MarketsInput, MoneyInput, MultiChips, NumberInpu
 const ease = [0.16, 1, 0.3, 1] as const;
 const MAX_MARKETS = 3;
 
-type Kind = "text" | "area" | "number" | "money" | "entryMode" | "mustStaySame" | "form" | "markets";
-type Def = { path: string; label: string; kind: Kind; hint?: string; placeholder?: string; unit?: string; suffix?: string };
+type Kind = "text" | "area" | "number" | "money" | "entryMode" | "mustStaySame" | "form" | "markets" | "choice" | "multi";
+type Def = { path: string; label: string; kind: Kind; hint?: string; placeholder?: string; unit?: string; suffix?: string; options?: string[] };
+type Step = { id: string; question: string; why: string; fields: Def[]; required: boolean };
 type Section = { id: string; title: string; blurb: string; fields: Def[] };
 
 const SECTIONS: Section[] = [
@@ -100,6 +101,63 @@ const NEED_NAME: Record<string, string> = {
 };
 const sectionOf = (path: string) => SECTIONS.find((s) => s.fields.some((f) => f.path === path || path.startsWith(`${f.path}.`)))?.id;
 
+const HARD_STEPS: Record<string, Omit<Step, "id" | "required">> = {
+  "product.description": { question: "What do you sell?", why: "A sentence or two is enough.", fields: [{ path: "product.description", label: "Your product", kind: "area" }] },
+  targetMarkets: { question: "Where do you want to launch?", why: "Up to three countries. Orbis compares them side by side.", fields: [{ path: "targetMarkets", label: "Countries", kind: "markets" }] },
+  "pricing.homePrice": {
+    question: "What do you charge?",
+    why: "Your price at home, or the price you plan to charge there. One is enough.",
+    fields: [
+      { path: "pricing.homePrice", label: "Price at home", kind: "money", unit: "per cup, per box…" },
+      { path: "pricing.plannedLocalPrice", label: "Or the planned local price", kind: "money", unit: "per cup, per box…" },
+    ],
+  },
+  scale: {
+    question: "How big is the first step?",
+    why: "Locations, or a launch budget. Orbis sizes the tests to it.",
+    fields: [
+      { path: "scale.plannedLocations", label: "Planned locations", kind: "number" },
+      { path: "scale.launchBudget", label: "Or a launch budget", kind: "money", unit: "total" },
+    ],
+  },
+  "entry.mode": { question: "How do you plan to enter?", why: "It decides who carries the risk and which tests make sense.", fields: [{ path: "entry.mode", label: "Entry mode", kind: "entryMode" }] },
+};
+
+function followUpDef(f: FollowUp): Def {
+  const base = { path: f.fieldPath, label: "Your answer" };
+  if (f.fieldPath === "entry.mode") return { ...base, kind: "entryMode" };
+  if (f.fieldPath === "entry.mustStaySame") return { ...base, kind: "mustStaySame" };
+  if (f.fieldPath === "product.form") return { ...base, kind: "form" };
+  switch (f.inputType) {
+    case "single_choice":
+      return { ...base, kind: "choice", options: f.options };
+    case "multi_choice":
+      return { ...base, kind: "multi", options: f.options };
+    case "money":
+      return { ...base, kind: "money", unit: "total" };
+    case "number":
+      return { ...base, kind: "number" };
+    default:
+      return { ...base, kind: "area" };
+  }
+}
+
+function buildSteps(r: IntakeResult): Step[] {
+  const g = evaluateGate(r.profile, r.provenance);
+  const fu = new Map(r.followUps.map((f) => [f.fieldPath, f]));
+  const steps: Step[] = g.missingHardMinimumFields.map((key) => {
+    const f = fu.get(jumpTarget(key));
+    if (f) fu.delete(f.fieldPath);
+    const h = HARD_STEPS[key] ?? { question: NEED_NAME[key] ?? key, why: "", fields: [{ path: jumpTarget(key), label: NEED_NAME[key] ?? key, kind: "text" as Kind }] };
+    return { id: key, required: true, question: f?.question ?? h.question, why: f?.why ?? h.why, fields: h.fields };
+  });
+  for (const f of fu.values()) {
+    const v = getPath(r.profile, f.fieldPath);
+    if (isEmpty(v) || r.provenance[f.fieldPath] === "inferred") steps.push({ id: f.fieldPath, required: false, question: f.question, why: f.why, fields: [followUpDef(f)] });
+  }
+  return steps;
+}
+
 function isEmpty(v: unknown) {
   return v === null || v === undefined || v === "" || (Array.isArray(v) && (v.length === 0 || v.every((m) => typeof m === "object" && m && !(m as { country?: string }).country)));
 }
@@ -119,6 +177,10 @@ export function CheckFlow() {
   const [flash, setFlash] = useState<string | null>(null);
   const [code, setCode] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const [steps, setSteps] = useState<Step[]>([]);
+  const [at, setAt] = useState(0);
+  const [dir, setDir] = useState(1);
+  const [editing, setEditing] = useState<{ title: string; fields: Def[] } | null>(null);
 
   useEffect(() => {
     const apply = (r: IntakeResult, sample: boolean) => {
@@ -126,6 +188,8 @@ export function CheckFlow() {
       setProv(r.provenance);
       setFollowUps(r.followUps);
       setSkipped(r.skippedFiles);
+      setSteps(buildSteps(r));
+      setAt(0);
       setLoad({ state: "ready", sample });
       const g = evaluateGate(r.profile, r.provenance);
       const needs = new Set([...g.missingHardMinimumFields.map(jumpTarget)].map(sectionOf).filter(Boolean) as string[]);
@@ -204,6 +268,10 @@ export function CheckFlow() {
         return <Chips options={PRODUCT_FORMS} value={(v as never) ?? null} onChange={(x) => set(d.path, x)} labels={OPTION_LABELS.productForm} />;
       case "mustStaySame":
         return <MultiChips options={MUST_STAY_SAME} value={(v as never[]) ?? []} onChange={(x) => set(d.path, x)} labels={OPTION_LABELS.mustStaySame} />;
+      case "choice":
+        return <Chips options={d.options ?? []} value={(v as string) ?? null} onChange={(x) => set(d.path, x)} labels={{}} />;
+      case "multi":
+        return <MultiChips options={d.options ?? []} value={(v as string[]) ?? []} onChange={(x) => set(d.path, x)} labels={{}} />;
       case "markets":
         return <MarketsInput value={(v as never[]) ?? []} onChange={(x) => set(d.path, x)} max={MAX_MARKETS} />;
     }
@@ -254,134 +322,205 @@ export function CheckFlow() {
     );
   }
 
-  const openFollowUps = followUps.filter((f) => isEmpty(getPath(profile, f.fieldPath)) || prov[f.fieldPath] === "inferred");
-  const needs = gate.missingHardMinimumFields.map((key) => {
-    const has = !isEmpty(getPath(profile, jumpTarget(key)));
-    return { key, name: NEED_NAME[key] ?? key, guess: has };
-  });
-  const followUpPaths = new Set(openFollowUps.map((f) => f.fieldPath));
-  const requiredRows = needs.filter((n) => !followUpPaths.has(jumpTarget(n.key)));
-  const todo = requiredRows.length + openFollowUps.length;
+  const inStep = at < steps.length;
+  const step = steps[at];
+  const stepDone = (st: Step) => st.fields.some((d) => !isEmpty(getPath(profile, d.path)) && prov[d.path] !== "inferred" && sourceOf(d.path) !== "inferred");
+  const go = (n: number) => {
+    setDir(n > at ? 1 : -1);
+    setAt(n);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const next = () => {
+    if (step) step.fields.forEach((d) => !isEmpty(getPath(profile, d.path)) && confirm(d.path));
+    go(at + 1);
+  };
 
   return (
-    <div className="mx-auto w-full max-w-[1400px] px-5 pb-28 pt-6 sm:px-8 lg:px-12">
-      {load.sample && (
-        <p className="mb-6 inline-flex rounded-full border border-sky/40 px-3 py-1 text-xs text-sky">Sample business, nothing was sent to the AI</p>
-      )}
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14">
-        <div>
-          <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="font-display text-[44px] leading-[1] sm:text-[64px]">
-            Here is what Orbis understood
-          </motion.h1>
-          <p className="mt-4 max-w-[560px] text-[15px] leading-relaxed text-cream/65">
-            Check the guesses, fill what is still needed, and run it when you are happy. Everything you change here is free; only the run uses the AI.
-          </p>
+    <div className="mx-auto w-full max-w-[1200px] px-5 pb-28 pt-2 sm:px-8 lg:px-12">
+      {load.sample && <p className="mb-4 inline-flex rounded-full border border-sky/40 px-3 py-1 text-xs text-sky">Sample business, nothing was sent to the AI</p>}
 
-          {skipped.length > 0 && (
-            <div className="mt-6 rounded-card border border-coral/30 px-4 py-3 text-sm text-cream/75">
-              {skipped.map((s) => (
-                <p key={s.name}>
-                  <span className="text-coral">Could not read {s.name}.</span> {s.reason}
-                </p>
-              ))}
+      {/* Step rail */}
+      {steps.length > 0 && (
+        <nav aria-label="Progress" className="mb-10 flex items-center gap-2">
+          {steps.map((st, i) => (
+            <button
+              key={st.id}
+              type="button"
+              disabled={i > at}
+              onClick={() => go(i)}
+              aria-current={i === at ? "step" : undefined}
+              aria-label={`Question ${i + 1}`}
+              className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i < at ? "bg-neon" : i === at ? "bg-cream" : "bg-cream/12"}`}
+            />
+          ))}
+          <button
+            type="button"
+            disabled={at < steps.length && steps.slice(at).some((st) => st.required && !stepDone(st))}
+            onClick={() => go(steps.length)}
+            aria-current={!inStep ? "step" : undefined}
+            className={`ml-2 shrink-0 text-[12px] transition-colors disabled:cursor-default ${!inStep ? "text-neon" : "text-cream/45 hover:text-cream"}`}
+          >
+            Review
+          </button>
+        </nav>
+      )}
+
+      <AnimatePresence mode="wait" custom={dir}>
+        {inStep ? (
+          <motion.form
+            key={step.id}
+            custom={dir}
+            initial={{ opacity: 0, x: dir * 60 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: dir * -60 }}
+            transition={{ duration: 0.45, ease }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!step.required || step.fields.some((d) => !isEmpty(getPath(profile, d.path)))) next();
+            }}
+            className="mx-auto grid max-w-[1000px] items-center gap-10 lg:grid-cols-[260px_1fr]"
+          >
+            <div className="relative mx-auto h-[220px] w-[200px] lg:h-[340px] lg:w-[260px]">
+              <Orbis className="absolute inset-0" />
+            </div>
+            <div>
+              <p className="text-[12px] text-cream/45">
+                Question {at + 1} of {steps.length}
+                {step.required ? <span className="text-amber"> · needed to run</span> : <span> · optional, makes the answer sharper</span>}
+              </p>
+              <h1 className="mt-3 font-display text-[36px] leading-[1.05] sm:text-[48px]">{step.question}</h1>
+              {step.why && <p className="mt-3 max-w-[520px] text-[14px] leading-relaxed text-cream/55">{step.why}</p>}
+              {step.fields.some((d) => sourceOf(d.path) === "inferred") && (
+                <p className="mt-4 text-[13px] text-amber">Orbis filled in a guess below. Change it, or continue if it is right.</p>
+              )}
+              <div className="mt-7 space-y-6">
+                {step.fields.map((d) => (
+                  <div key={d.path}>
+                    {step.fields.length > 1 && <p className="mb-2 text-[13px] text-cream/70">{d.label}</p>}
+                    {input(d)}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-9 flex items-center gap-5">
+                <button
+                  type="submit"
+                  disabled={step.required && !step.fields.some((d) => !isEmpty(getPath(profile, d.path)))}
+                  className="group flex items-center gap-2 rounded-full bg-neon px-7 py-3.5 text-[15px] font-semibold text-navy shadow-[0_0_30px_rgba(111,255,0,0.3)] transition-all hover:shadow-[0_0_44px_rgba(111,255,0,0.55)] disabled:cursor-not-allowed disabled:bg-cream/12 disabled:text-cream/40 disabled:shadow-none"
+                >
+                  {step.fields.some((d) => sourceOf(d.path) === "inferred") ? "Yes, continue" : "Continue"}
+                  <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+                </button>
+                {!step.required && (
+                  <button type="button" onClick={() => go(at + 1)} className="text-[14px] text-cream/55 transition-colors hover:text-cream">
+                    Skip
+                  </button>
+                )}
+                {at > 0 && (
+                  <button type="button" onClick={() => go(at - 1)} className="ml-auto flex items-center gap-1.5 text-[14px] text-cream/45 transition-colors hover:text-cream">
+                    <ArrowLeft size={15} /> Back
+                  </button>
+                )}
+              </div>
+            </div>
+          </motion.form>
+        ) : (
+          <motion.div key="review" initial={{ opacity: 0, x: dir * 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }} transition={{ duration: 0.45, ease }}>
+            <Review />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Edit drawer */}
+      <AnimatePresence>
+        {editing && (
+          <>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 bg-navy/70 backdrop-blur-sm" onClick={() => setEditing(null)} />
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={editing.title}
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.5, ease }}
+              className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[560px] flex-col border-l border-cream/10 bg-navy-2"
+            >
+              <div className="flex items-center justify-between border-b border-cream/10 px-7 py-5">
+                <h2 className="font-display text-2xl">{editing.title}</h2>
+                <button type="button" onClick={() => setEditing(null)} className="rounded-full bg-neon px-5 py-2 text-sm font-semibold text-navy">
+                  Done
+                </button>
+              </div>
+              <div className="flex-1 space-y-7 overflow-y-auto px-7 py-7">
+                {editing.fields.map((d) => (
+                  <Field key={d.path} path={d.path} label={d.label} hint={d.hint} source={sourceOf(d.path)} missing={hardMissing.has(d.path)} onConfirm={() => confirm(d.path)}>
+                    {input(d)}
+                  </Field>
+                ))}
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+
+  function Review() {
+    const sharpen = gate.modules
+      .filter((m) => m.status !== "full" && m.missingFields[0])
+      .map((m) => ({ moduleId: m.moduleId, path: jumpTarget(m.missingFields[0]), line: m.limitations[0] }))
+      .filter((x, i, a) => a.findIndex((y) => y.path === x.path) === i)
+      .slice(0, 3);
+    const defFor = (path: string): Def => SECTIONS.flatMap((s) => s.fields).find((d) => d.path === path) ?? { path, label: path, kind: "text" };
+    return (
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-14">
+        <div>
+          <h1 className="font-display text-[40px] leading-[1] sm:text-[56px]">Here is what Orbis understood</h1>
+          <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-cream/60">Check it reads right. Tap any part to change it. Nothing here uses the AI; only the run does.</p>
+          <ul className="mt-8 divide-y divide-cream/8 overflow-hidden rounded-panel border border-cream/10 bg-navy-2/60">
+            {SECTIONS.map((s) => {
+              const filled = s.fields.filter((d) => !isEmpty(getPath(profile, d.path)));
+              const guess = s.fields.some((d) => sourceOf(d.path) === "inferred");
+              const needs = s.fields.some((d) => hardMissing.has(d.path));
+              return (
+                <li key={s.id}>
+                  <button type="button" onClick={() => setEditing({ title: s.title, fields: s.fields })} className="group grid w-full gap-1 px-6 py-5 text-left transition-colors hover:bg-white/[0.03] sm:grid-cols-[200px_1fr_auto] sm:gap-6">
+                    <span className="font-display text-lg leading-tight">{s.title}</span>
+                    <span className="min-w-0 text-[14px] leading-relaxed text-cream/75">
+                      {filled.length === 0 ? <span className="text-cream/35">Not added</span> : filled.slice(0, 3).map((d) => <span key={d.path} className="block truncate">{summary(d)}</span>)}
+                      {filled.length > 3 && <span className="text-[12px] text-cream/40">and {filled.length - 3} more</span>}
+                    </span>
+                    <span className="flex items-center gap-3 text-[12px]">
+                      {needs ? <span className="text-amber">Needed</span> : guess ? <span className="text-amber">Check our guess</span> : null}
+                      <span className="text-cream/45 transition-colors group-hover:text-neon">Edit</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          {sharpen.length > 0 && (
+            <div className="mt-10">
+              <h2 className="font-display text-2xl">Make the answer sharper</h2>
+              <p className="mt-1 text-[13px] text-cream/50">Optional. Each one unlocks more of the analysis.</p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                {sharpen.map((x) => (
+                  <button
+                    key={x.path}
+                    type="button"
+                    onClick={() => setEditing({ title: defFor(x.path).label, fields: [defFor(x.path)] })}
+                    className="rounded-card border border-cream/10 bg-navy-2/50 p-4 text-left transition-colors hover:border-neon/50"
+                  >
+                    <span className="block text-[11px] text-cream/45">{MODULE_LABELS[x.moduleId].label}</span>
+                    <span className="mt-1 block text-[14px] leading-snug">{x.line}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           )}
-
-          {/* Still needed */}
-          <section aria-labelledby="needed" className="mt-10">
-            <h2 id="needed" className="flex items-baseline gap-3 font-display text-2xl">
-              {todo > 0 ? "Still needed" : "Nothing missing"}
-              {todo > 0 && <span className="font-sans text-sm text-amber">{todo}</span>}
-            </h2>
-            <div className="mt-4 space-y-3">
-              {requiredRows.map((n) => (
-                <button
-                  key={n.key}
-                  type="button"
-                  onClick={() => jump(n.key)}
-                  className="group flex w-full items-center justify-between gap-4 rounded-card border border-amber/30 bg-amber/[0.05] px-5 py-4 text-left transition-colors hover:border-amber/70"
-                >
-                  <span>
-                    <span className="block text-[11px] text-amber">{n.guess ? "Required to run, confirm our guess" : "Required to run"}</span>
-                    <span className="text-[15px]">{n.name}</span>
-                  </span>
-                  <ArrowRight size={16} className="text-amber transition-transform group-hover:translate-x-1" />
-                </button>
-              ))}
-              <AnimatePresence initial={false}>
-                {openFollowUps.map((f) => (
-                  <motion.div
-                    key={f.fieldPath}
-                    layout
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, height: 0, marginTop: 0, paddingTop: 0, paddingBottom: 0 }}
-                    className="overflow-hidden rounded-card border border-cream/10 bg-navy-2/70 px-5 py-5"
-                  >
-                    {needs.some((n) => jumpTarget(n.key) === f.fieldPath) && <p className="mb-1 text-[11px] text-amber">Required to run</p>}
-                    <p className="text-[15px] leading-snug">{f.question}</p>
-                    <p className="mb-3 mt-1 text-[12px] text-cream/45">{f.why}</p>
-                    <FollowUpInput f={f} value={getPath(profile, f.fieldPath)} onChange={(v) => set(f.fieldPath, v)} onConfirm={() => confirm(f.fieldPath)} inferred={prov[f.fieldPath] === "inferred"} />
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </div>
-          </section>
-
-          {/* Profile */}
-          <section aria-labelledby="profile" className="mt-14">
-            <h2 id="profile" className="font-display text-2xl">Your business</h2>
-            <div className="mt-4 space-y-3">
-              {SECTIONS.map((s) => {
-                const isOpen = open.has(s.id);
-                const filledCount = s.fields.filter((f) => !isEmpty(getPath(profile, f.path))).length;
-                const guesses = s.fields.filter((f) => sourceOf(f.path) === "inferred").length;
-                const needs = s.fields.some((f) => hardMissing.has(f.path));
-                return (
-                  <div key={s.id} className={`rounded-panel border bg-navy-2/60 transition-colors ${needs ? "border-amber/35" : "border-cream/10"}`}>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpen((o) => (o.has(s.id) ? (o.delete(s.id), new Set(o)) : new Set(o).add(s.id)))}
-                      className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
-                    >
-                      <span>
-                        <span className="block font-display text-xl">{s.title}</span>
-                        <span className="text-[13px] text-cream/50">{s.blurb}</span>
-                      </span>
-                      <span className="flex shrink-0 items-center gap-4 text-[12px]">
-                        {guesses > 0 && <span className="text-amber">{guesses} to check</span>}
-                        <span className="text-cream/45">
-                          {filledCount} of {s.fields.length}
-                        </span>
-                        <ChevronDown size={18} className={`text-cream/50 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
-                      </span>
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease }} className="overflow-hidden">
-                          <div className="grid gap-x-8 gap-y-7 border-t border-cream/8 px-6 pb-7 pt-6 md:grid-cols-2">
-                            {s.fields.map((d) => (
-                              <div key={d.path} className={d.kind === "area" || d.kind === "markets" || d.kind === "entryMode" || d.kind === "mustStaySame" || d.kind === "money" ? "md:col-span-2" : ""}>
-                                <div className={flash === d.path ? "rounded-card ring-2 ring-neon/70 ring-offset-4 ring-offset-navy-2 transition-shadow" : ""}>
-                                  <Field path={d.path} label={d.label} hint={d.hint} source={sourceOf(d.path)} missing={hardMissing.has(d.path)} onConfirm={() => confirm(d.path)}>
-                                    {input(d)}
-                                  </Field>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
         </div>
 
-        {/* Analysis checklist */}
         <aside className="lg:sticky lg:top-6 lg:self-start">
           <div className="rounded-panel border border-cream/10 bg-navy-2/80 p-6 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.8)]">
             <div className="flex items-center gap-4">
@@ -390,36 +529,18 @@ export function CheckFlow() {
               </div>
               <div>
                 <p className="text-[12px] text-cream/50">{PLANS[plan].name}</p>
-                <p className="font-display text-2xl leading-tight">
-                  {full} of 6 full{limited > 0 ? `, ${limited} limited` : ""}
-                </p>
+                <p className="font-display text-2xl leading-tight">{gate.canRun ? "Ready to run" : "Almost ready"}</p>
               </div>
             </div>
-            <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-cream/10">
-              <motion.div className="h-full rounded-full bg-neon" animate={{ width: `${gate.strength}%` }} transition={{ duration: 0.6, ease }} />
-            </div>
-            <p className="mt-2 text-[11px] text-cream/40">{gate.strength}% of what the analysis can use</p>
-
-            <ul className="mt-6 divide-y divide-cream/8">
-              {gate.modules.map((m) => {
-                const label = MODULE_LABELS[m.moduleId].label;
-                return (
-                  <li key={m.moduleId} className="py-3">
-                    <button type="button" disabled={m.status === "full"} onClick={() => m.missingFields[0] && jump(m.missingFields[0])} className="flex w-full items-start gap-3 text-left disabled:cursor-default">
-                      {m.status === "full" ? <CircleCheck size={18} className="mt-0.5 shrink-0 text-neon" /> : m.status === "limited" ? <CircleDashed size={18} className="mt-0.5 shrink-0 text-amber" /> : <Lock size={18} className="mt-0.5 shrink-0 text-cream/40" />}
-                      <span className="min-w-0">
-                        <span className="flex items-baseline gap-2 text-[14px]">
-                          {label}
-                          <span className={`text-[11px] ${m.status === "full" ? "text-neon/80" : m.status === "limited" ? "text-amber" : "text-cream/40"}`}>{m.status === "full" ? "Full" : m.status === "limited" ? "Limited" : "Locked"}</span>
-                        </span>
-                        {m.status !== "full" && <span className="mt-0.5 block text-[12px] leading-snug text-cream/50">{m.limitations[0]}</span>}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
+            <ul className="mt-5 space-y-2.5">
+              {gate.modules.map((m) => (
+                <li key={m.moduleId} className="flex items-center gap-3 text-[14px]">
+                  {m.status === "full" ? <CircleCheck size={17} className="text-neon" /> : m.status === "limited" ? <CircleDashed size={17} className="text-amber" /> : <Lock size={17} className="text-cream/40" />}
+                  <span className={m.status === "blocked" ? "text-cream/45" : ""}>{MODULE_LABELS[m.moduleId].label}</span>
+                  <span className={`ml-auto text-[11px] ${m.status === "full" ? "text-neon/80" : m.status === "limited" ? "text-amber" : "text-cream/40"}`}>{m.status === "full" ? "Full" : m.status === "limited" ? "Limited" : "Locked"}</span>
+                </li>
+              ))}
             </ul>
-
             <button
               type="button"
               onClick={run}
@@ -429,60 +550,43 @@ export function CheckFlow() {
               Run the {PLANS[plan].name.toLowerCase()}
               <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </button>
-            {!gate.canRun ? (
-              <p className="mt-3 flex gap-2 text-[12px] leading-snug text-cream/55">
-                <TriangleAlert size={14} className="mt-0.5 shrink-0 text-amber" />
-                <span>
-                  To run it, add{" "}
-                  {needs.map((n, i) => (
-                    <span key={n.key}>
-                      {i > 0 && (i === needs.length - 1 ? " and " : ", ")}
-                      <button type="button" onClick={() => jump(n.key)} className="underline decoration-amber/60 underline-offset-2 hover:text-cream">
-                        {n.name.toLowerCase()}{n.guess ? " (confirm our guess)" : ""}
-                      </button>
-                    </span>
-                  ))}
-                  .
+            <p className="mt-3 text-[12px] leading-snug text-cream/50">
+              {!gate.canRun ? (
+                <span className="flex gap-2">
+                  <TriangleAlert size={14} className="mt-0.5 shrink-0 text-amber" /> Still needed: {gate.missingHardMinimumFields.map((k) => NEED_NAME[k]?.toLowerCase() ?? k).join(", ")}.
                 </span>
-              </p>
-            ) : limited > 0 ? (
-              <p className="mt-3 text-[12px] leading-snug text-cream/50">
-                {limited} {limited === 1 ? "part" : "parts"} will be limited. You can run it now, or fill the gaps first for a sharper answer.
-              </p>
-            ) : (
-              <p className="mt-3 text-[12px] text-cream/50">Everything Orbis needs is here. About 2 to 4 minutes per country.</p>
-            )}
+              ) : (
+                "About 2 to 4 minutes per country. You can watch Orbis work."
+              )}
+            </p>
           </div>
         </aside>
       </div>
-    </div>
-  );
+    );
+  }
+
+  function summary(d: Def): string {
+    const v = getPath(profile, d.path) as never;
+    const money = (x: { amount: number; currency: string; unit: string }) => `${x.amount.toLocaleString("en")} ${x.currency}${x.unit ? ` ${x.unit}` : ""}`;
+    const val = (() => {
+      switch (d.kind) {
+        case "money":
+          return money(v);
+        case "markets":
+          return (v as { country: string; cities: string[] }[]).map((m) => (m.cities.length ? `${m.country} (${m.cities.join(", ")})` : m.country)).join(", ");
+        case "entryMode":
+          return OPTION_LABELS.entryMode[v] ?? v;
+        case "form":
+          return OPTION_LABELS.productForm[v] ?? v;
+        case "mustStaySame":
+          return (v as string[]).map((x) => OPTION_LABELS.mustStaySame[x] ?? x).join(", ");
+        case "number":
+          return `${v}${d.suffix ? ` ${d.suffix}` : ""}`;
+        default:
+          return String(v);
+      }
+    })();
+    return `${d.label}: ${val}`;
+  }
 }
 
-function FollowUpInput({ f, value, onChange, onConfirm, inferred }: { f: FollowUp; value: unknown; onChange: (v: unknown) => void; onConfirm: () => void; inferred: boolean }) {
-  const labels = { ...OPTION_LABELS.entryMode, ...OPTION_LABELS.mustStaySame, ...OPTION_LABELS.productForm } as Record<string, string>;
-  const body = (() => {
-    switch (f.inputType) {
-      case "single_choice":
-        return <Chips options={f.options} value={(value as string) ?? null} onChange={onChange} labels={labels} />;
-      case "multi_choice":
-        return <MultiChips options={f.options} value={(value as string[]) ?? []} onChange={onChange} labels={labels} />;
-      case "money":
-        return <MoneyInput value={(value as never) ?? null} onChange={onChange} unitPlaceholder="total" />;
-      case "number":
-        return <NumberInput value={(value as number) ?? null} onChange={onChange} />;
-      default:
-        return <TextInput area value={(value as string) ?? ""} onChange={onChange} />;
-    }
-  })();
-  return (
-    <div>
-      {body}
-      {inferred && !!value && (
-        <button type="button" onClick={onConfirm} className="mt-3 text-[12px] text-amber underline underline-offset-2 hover:text-cream">
-          Yes, that is right
-        </button>
-      )}
-    </div>
-  );
-}
