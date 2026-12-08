@@ -37,7 +37,7 @@ function Rig({ half, on }: { half: "front" | "back"; on: boolean }) {
     if (ring.current) ring.current.rotation.y = t * 0.5;
     if (lattice.current) {
       lattice.current.rotation.set(t * 0.35, t * 0.8, 0);
-      lattice.current.position.y = 1.55 + Math.sin(t * 2) * 0.05;
+      lattice.current.position.y = 1.38 + Math.sin(t * 2) * 0.05;
     }
     Object.values(mats).forEach((m) => (m.opacity = (m === mats.track ? 0.55 : 1) * s));
   });
@@ -55,7 +55,7 @@ function Rig({ half, on }: { half: "front" | "back"; on: boolean }) {
         ))}
       </group>
       {half === "front" && (
-        <mesh ref={lattice} material={mats.wire} position={[0, 1.55, 0]}>
+        <mesh ref={lattice} material={mats.wire} position={[0, 1.38, 0]}>
           <icosahedronGeometry args={[0.22, 1]} />
         </mesh>
       )}

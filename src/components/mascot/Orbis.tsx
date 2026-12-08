@@ -9,8 +9,9 @@ import { useEffect, useState } from "react";
 import { usePlan } from "../plan";
 
 const DeepRig = dynamic(() => import("./DeepRig"), { ssr: false });
+const Orbis3DScene = dynamic(() => import("./Orbis3DScene"), { ssr: false });
 
-export function Orbis({ className = "" }: { className?: string }) {
+export function Orbis({ className = "", mode = "video" }: { className?: string; mode?: "video" | "3d" }) {
   const { plan } = usePlan();
   const deep = plan === "deep";
   const [canAlphaVideo, setCanAlphaVideo] = useState(true);
@@ -21,13 +22,10 @@ export function Orbis({ className = "" }: { className?: string }) {
 
   return (
     <div className={`relative ${className}`}>
-      {/* Launch plan aura */}
-      <div
-        className="hidden"
-        style={{ background: "radial-gradient(circle, rgba(111,255,0,0.28), rgba(90,184,255,0.18) 45%, transparent 70%)" }}
-      />
       <DeepRig half="back" on={deep} className="absolute inset-0" />
-      {canAlphaVideo ? (
+      {mode === "3d" ? (
+        <Orbis3DScene className="relative h-full w-full" />
+      ) : canAlphaVideo ? (
         <video className="relative h-full w-full object-contain" src="/orbis/orbis.webm" poster="/orbis/orbis-still.png" autoPlay loop muted playsInline aria-label="Orbis, the LaunchLab analyst" />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
