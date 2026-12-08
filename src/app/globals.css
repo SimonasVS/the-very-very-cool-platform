@@ -3,7 +3,7 @@
 @theme {
   --font-display: var(--font-anton), "Anton", sans-serif;
   --font-script: var(--font-condiment), "Condiment", cursive;
-  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+  --font-sans: var(--font-instrument), "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --color-navy: #010828;
   --color-navy-2: #061243;
   --color-cream: #eff4ff;
@@ -29,7 +29,8 @@ body {
 }
 
 body {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   min-height: 100dvh;
 }

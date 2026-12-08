@@ -107,7 +107,7 @@ export function Radar({
             dominantBaseline="middle"
             onClick={() => onSelect?.(a.id)}
             className={onSelect ? "cursor-pointer" : ""}
-            style={{ font: "12px var(--font-mono)", fill: selected === a.id ? C.cream : a.value === null ? "rgba(124,134,166,0.5)" : C.muted }}
+            style={{ font: "12px var(--font-sans)", fill: selected === a.id ? C.cream : a.value === null ? "rgba(124,134,166,0.5)" : C.muted }}
           >
             {a.label}
           </text>
@@ -271,7 +271,7 @@ export function SourceRing({ sourced, total, domains }: { sourced: number; total
         <text x="60" y="58" textAnchor="middle" className="rotate-90" style={{ transformOrigin: "60px 60px", font: "600 26px var(--font-display)", fill: C.cream }}>
           {sourced}
         </text>
-        <text x="60" y="78" textAnchor="middle" className="rotate-90" style={{ transformOrigin: "60px 60px", font: "11px var(--font-mono)", fill: C.muted }}>
+        <text x="60" y="78" textAnchor="middle" className="rotate-90" style={{ transformOrigin: "60px 60px", font: "11px var(--font-sans)", fill: C.muted }}>
           of {total} sourced
         </text>
       </svg>
