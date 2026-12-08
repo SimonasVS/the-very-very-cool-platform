@@ -167,7 +167,7 @@ Built for the CoFoundry hackathon, challenge I4: *"A product the new country doe
 
 ## 🧑‍🚀 Meet Orbis
 
-<img src="public/orbis/orbis-still.png" alt="Orbis, a fuzzy-helmeted astronaut mascot" width="120" align="right">
+<img src="docs/readme/orbis.png" alt="Orbis, a fuzzy-helmeted astronaut mascot" width="120" align="right">
 
 Orbis is the analyst you talk to. It asks the questions, reads the research and hands you the verdict. On the Launch plan it gets a 3D data ring, because it is doing more work.
 
