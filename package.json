@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "record-demo": "tsx scripts/record-demo.ts"
+    "record-demo": "tsx --env-file-if-exists=.env.local scripts/record-demo.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
