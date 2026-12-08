@@ -141,15 +141,7 @@ export function StartHero() {
 
       <div className="relative h-[460px] sm:h-[560px] lg:h-[720px]">
         <Orbis className="absolute inset-x-0 bottom-0 top-[6%]" />
-          <motion.span
-          initial={{ opacity: 0, rotate: -12, scale: 0.8 }}
-          animate={{ opacity: 0.95, rotate: -6, scale: 1 }}
-          transition={{ duration: 0.9, ease, delay: 0.5 }}
-          className="pointer-events-none absolute bottom-[30%] -left-[2%] z-10 hidden whitespace-nowrap font-script text-[48px] text-neon sm:block lg:text-[56px]"
-        >
-          ask Orbis
-        </motion.span>
-        <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait">
           <motion.div
             key={line}
             initial={{ opacity: 0, y: 8, scale: 0.96 }}
