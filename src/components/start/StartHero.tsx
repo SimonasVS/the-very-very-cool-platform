@@ -30,7 +30,8 @@ const VERDICT_TONE = { go: "text-cream", adapt: "text-amber", test_first: "text-
 
 /**
  * The verdict Orbis gave the recorded Starbucks run, shown as the scale it is
- * picked from: four stops, the marker on the real one.
+ * picked from: four stops, the marker on the real one. Sits under the CTAs as
+ * the proof, on the same left edge as the headline.
  */
 function VerdictScale({ verdict, delay, reduce }: { verdict: DemoPreview["verdict"]; delay: number; reduce: boolean }) {
   const label = VERDICTS.find((v) => v.key === verdict)?.label ?? verdict;
@@ -39,27 +40,34 @@ function VerdictScale({ verdict, delay, reduce }: { verdict: DemoPreview["verdic
       initial={reduce ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease, delay }}
-      className="relative z-20 mt-8 w-full sm:max-w-[400px] lg:absolute lg:bottom-[24%] lg:left-0 lg:mt-0 lg:w-[280px] xl:w-[300px]"
+      className="relative z-10 w-full"
     >
       <Link
         href={SAMPLE_HREF}
         aria-label={`Sample report: Starbucks entering Australia in 2000. Verdict: ${label}. Starbucks closed 61 of its 84 stores in 2008. Open the report`}
-        className="group block rounded-btn outline-offset-8"
+        className="group block rounded-card border border-cream/10 bg-navy-2/60 p-5 outline-offset-4 transition-colors hover:border-cream/20 sm:p-6"
       >
-        <p className="text-[14px] text-cream-3">Orbis on Starbucks, Australia 2000</p>
-        <ol className="mt-4 grid grid-cols-4 gap-1" aria-hidden>
-          {VERDICTS.map((v) => {
-            const on = v.key === verdict;
-            return (
-              <li key={v.key} className="flex flex-col gap-2">
-                <span className={`h-2.5 rounded-tag ${on ? VERDICT_FILL[v.key] : "bg-cream/12"}`} />
-                <span className={`whitespace-nowrap text-[14px] ${on ? `font-medium ${VERDICT_TONE[v.key]}` : "text-cream-3"}`}>{v.label}</span>
-              </li>
-            );
-          })}
-        </ol>
-        <p className="mt-5 text-balance text-[16px] leading-snug text-cream">Starbucks closed 61 of its 84 stores in 2008</p>
-        <span className="mt-3 inline-flex items-center gap-1.5 text-[14px] text-cream-2 transition-colors group-hover:text-cream">
+        <div className="flex items-baseline justify-between gap-4">
+          <p className="text-[14px] text-cream-3">Orbis on Starbucks, Australia 2000</p>
+          <span className="hidden shrink-0 items-center gap-1.5 text-[14px] text-cream-2 transition-colors group-hover:text-cream sm:inline-flex">
+            Open the sample report <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+          </span>
+        </div>
+        <div className="mt-5 grid gap-5 sm:grid-cols-[1.3fr_1fr] sm:items-end sm:gap-8">
+          <ol className="grid grid-cols-4 gap-x-2" aria-hidden>
+            {VERDICTS.map((v) => {
+              const on = v.key === verdict;
+              return (
+                <li key={v.key} className="flex flex-col gap-2">
+                  <span className={`h-2.5 rounded-tag ${on ? VERDICT_FILL[v.key] : "bg-cream/12"}`} />
+                  <span className={`whitespace-nowrap text-[14px] ${on ? `font-medium ${VERDICT_TONE[v.key]}` : "text-cream-3"}`}>{v.label}</span>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="text-balance border-cream/10 text-[16px] leading-snug text-cream sm:border-l sm:pl-8">Starbucks closed 61 of its 84 stores in 2008</p>
+        </div>
+        <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] text-cream-2 transition-colors group-hover:text-cream sm:hidden">
           Open the sample report <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
         </span>
       </Link>
@@ -100,10 +108,12 @@ export function StartHero({ demo }: { demo: DemoPreview | null }) {
       : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease, delay } };
 
   return (
-    <section className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-8 px-5 pb-16 pt-8 sm:px-8 lg:min-h-[calc(100dvh-88px)] lg:grid-cols-[1fr_1.02fr] lg:items-center lg:gap-x-12 lg:px-12 lg:pb-12 lg:pt-4">
-      {/* Left: the promise and the two actions, nothing stacked under them */}
-      <div className="relative z-10 max-w-[640px]">
-        <motion.h1 {...fade(0.05)} className="font-display text-[48px] leading-[1.02] sm:text-[64px] xl:text-[72px]">
+    // 12-column grid. Text and proof share columns 1 to 6, so the headline, the
+    // CTAs and the proof card hang off one left edge; Orbis owns 8 to 12 and
+    // bleeds into the page margin. Column 7 is the air between them.
+    <section className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-y-8 px-5 pb-16 pt-6 sm:px-8 lg:min-h-[min(calc(100dvh-88px),880px)] lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:content-center lg:gap-x-8 lg:gap-y-12 lg:px-12 lg:py-10">
+      <div className="relative z-10 lg:col-span-6 lg:row-start-1 lg:self-end">
+        <motion.h1 {...fade(0.05)} className="font-display text-[48px] leading-[1.02] sm:text-[64px] min-[1360px]:text-[72px]">
           Know if your product <br className="hidden sm:block" />
           fits a new country
         </motion.h1>
@@ -226,27 +236,34 @@ export function StartHero({ demo }: { demo: DemoPreview | null }) {
         </div>
       </div>
 
-      {/* Right: Orbis up front, presenting the verdict from the real sample report */}
-      <div className="relative flex flex-col lg:block lg:h-[min(760px,calc(100dvh-120px))] lg:min-h-[620px]">
-        <div className="relative ml-auto h-[320px] w-[72%] sm:h-[440px] sm:w-[60%] lg:absolute lg:right-[-9%] lg:top-0 lg:h-[94%] lg:w-[70%]">
+      {/* Orbis, the hero visual. The bubble is pinned to his helmet: positions are
+          fractions of his box, which keeps the cutout's aspect ratio. */}
+      <div className="relative -my-4 lg:my-0 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
+        <div className="relative ml-auto aspect-[454/516] w-[64%] max-w-[300px] sm:w-[46%] sm:max-w-none lg:-mr-12 lg:w-[calc(100%+48px)]">
           <Orbis className="h-full w-full" />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={line}
+              initial={reduce ? false : { opacity: 0, x: 8 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={reduce ? undefined : { opacity: 0, x: 6 }}
+              transition={{ duration: 0.35, ease }}
+              className="absolute right-[72%] top-[15%] z-10 w-max max-w-[min(168px,calc(100vw-80px))] rounded-card border border-cream/12 bg-navy-2 px-4 py-3 text-[14px] leading-snug text-cream shadow-[0_12px_32px_-12px_rgb(0_0_0/0.6)] sm:max-w-[236px] sm:py-3.5"
+              aria-live="polite"
+            >
+              {line}
+              {/* Tail, pointing at his helmet */}
+              <span aria-hidden className="absolute -right-[7px] top-[22px] size-3 rotate-45 border-r border-t border-cream/12 bg-navy-2" />
+            </motion.div>
+          </AnimatePresence>
         </div>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={line}
-            initial={reduce ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.35, ease }}
-            className="absolute left-0 top-[4%] z-10 max-w-[150px] rounded-card rounded-br-tag border border-cream/10 bg-navy-2 p-4 text-[14px] leading-snug text-cream sm:max-w-[240px] lg:left-[8%] lg:top-[14%]"
-            aria-live="polite"
-          >
-            {line}
-          </motion.div>
-        </AnimatePresence>
-
-        {demo && <VerdictScale verdict={demo.verdict} delay={0.4} reduce={!!reduce} />}
       </div>
+
+      {demo && (
+        <div className="lg:col-span-6 lg:row-start-2 lg:self-start">
+          <VerdictScale verdict={demo.verdict} delay={0.4} reduce={!!reduce} />
+        </div>
+      )}
     </section>
   );
 }
