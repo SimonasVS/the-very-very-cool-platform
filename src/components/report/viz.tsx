@@ -9,18 +9,18 @@ import { VERDICT_LABELS } from "@/lib/domain/labels";
 import type { Verdict } from "@/lib/domain/schema";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const C = { neon: "#6fff00", amber: "#ffb547", coral: "#ff5d73", sky: "#5ab8ff", cream: "#eff4ff", muted: "#7c86a6", line: "rgba(239,244,255,0.10)" };
+const C = { neon: "#6fff00", amber: "#ffb547", coral: "#ff5d73", sky: "#5ab8ff", cream: "#eff4ff", cream2: "#aab3cc", muted: "#7c86a6", line: "rgba(239,244,255,0.10)", faint: "rgba(239,244,255,0.05)" };
 export const RISK_SCORE: Record<string, number> = { none: 0, low: 1, medium: 2, high: 3, critical: 4 };
 export const RISK_COLOR: Record<string, string> = { none: C.muted, low: C.muted, medium: C.sky, high: C.amber, critical: C.coral };
 const VERDICT_ORDER: Verdict[] = ["go", "adapt", "test_first", "kill"];
 const VERDICT_COLOR: Record<Verdict, string> = { go: C.neon, adapt: C.sky, test_first: C.amber, kill: C.coral };
 
-/** Go to kill as one track, with the verdict lit. */
+/** Go to kill as one track, with the verdict lit and a marker under it. */
 export function VerdictScale({ verdict }: { verdict: Verdict }) {
   const i = VERDICT_ORDER.indexOf(verdict);
   return (
     <div className="w-full max-w-[520px]" aria-label={`Verdict: ${VERDICT_LABELS[verdict].label}`}>
-      <div className="relative grid grid-cols-4 gap-1.5">
+      <div className="grid grid-cols-4 gap-1">
         {VERDICT_ORDER.map((v, k) => (
           <motion.span
             key={v}
@@ -28,13 +28,13 @@ export function VerdictScale({ verdict }: { verdict: Verdict }) {
             animate={{ scaleX: 1 }}
             transition={{ delay: 0.1 + k * 0.08, duration: 0.5, ease }}
             style={{ background: k === i ? VERDICT_COLOR[v] : C.line, transformOrigin: "left" }}
-            className="h-2 rounded-full"
+            className={`rounded-full ${k === i ? "h-1.5" : "mt-px h-1"}`}
           />
         ))}
       </div>
-      <div className="mt-2 grid grid-cols-4 gap-1.5 text-[12px]">
+      <div className="mt-3 grid grid-cols-4 gap-1 text-[13px]">
         {VERDICT_ORDER.map((v, k) => (
-          <span key={v} style={{ color: k === i ? VERDICT_COLOR[v] : C.muted }}>
+          <span key={v} className={k === i ? "font-semibold" : ""} style={{ color: k === i ? C.cream : C.muted }}>
             {VERDICT_LABELS[v].label}
           </span>
         ))}
@@ -72,11 +72,11 @@ export function Radar({
   return (
     <svg viewBox={`0 0 ${size} ${size}`} overflow="visible" className="h-auto w-full max-w-[420px]" role="img" aria-label="Risk by area">
       {[1, 2, 3, 4].map((g) => (
-        <polygon key={g} points={ring(g / 4)} fill="none" stroke={C.line} strokeWidth={1} />
+        <polygon key={g} points={ring(g / 4)} fill="none" stroke={g === 4 ? C.line : C.faint} strokeWidth={1} />
       ))}
-      {axes.map((_, k) => {
+      {axes.map((a, k) => {
         const [x, y] = pt(k, 1);
-        return <line key={k} x1={cx} y1={cy} x2={x} y2={y} stroke={C.line} />;
+        return <line key={k} x1={cx} y1={cy} x2={x} y2={y} stroke={selected === a.id ? "rgba(239,244,255,0.28)" : C.faint} />;
       })}
       <motion.polygon
         points={shape}
@@ -85,19 +85,26 @@ export function Radar({
         transition={{ duration: 0.9, ease }}
         style={{ transformOrigin: `${cx}px ${cy}px` }}
         fill={color}
-        fillOpacity={0.16}
+        fillOpacity={0.12}
         stroke={color}
-        strokeWidth={2}
+        strokeWidth={1.5}
         strokeLinejoin="round"
       />
       {axes.map((a, k) => {
         if (a.value === null) return null;
         const [x, y] = pt(k, Math.max(0.06, a.value / max));
-        return <motion.circle key={a.id} cx={x} cy={y} r={selected === a.id ? 7 : 5} fill={a.color ?? color} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.4 + k * 0.06 }} />;
+        const on = selected === a.id;
+        return (
+          <g key={a.id}>
+            {on && <circle cx={x} cy={y} r={11} fill="none" stroke={a.color ?? color} strokeOpacity={0.5} />}
+            <motion.circle cx={x} cy={y} r={on ? 6 : 4.5} fill={a.color ?? color} stroke="#010828" strokeWidth={2} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.4 + k * 0.06 }} />
+          </g>
+        );
       })}
       {axes.map((a, k) => {
         const [x, y] = pt(k, 1.22);
         const anchor = Math.abs(x - cx) < 4 ? "middle" : x > cx ? "start" : "end";
+        const on = selected === a.id;
         return (
           <text
             key={a.id}
@@ -107,7 +114,7 @@ export function Radar({
             dominantBaseline="middle"
             onClick={() => onSelect?.(a.id)}
             className={onSelect ? "cursor-pointer" : ""}
-            style={{ font: "12px var(--font-sans)", fill: selected === a.id ? C.cream : a.value === null ? "rgba(124,134,166,0.5)" : C.muted }}
+            style={{ font: `${on ? 600 : 400} 13px var(--font-sans)`, fill: on ? C.cream : a.value === null ? "rgba(124,134,166,0.5)" : C.cream2 }}
           >
             {a.label}
           </text>
@@ -117,18 +124,35 @@ export function Radar({
   );
 }
 
-/** Five-cell meter, for 1 to 5 scores and risk levels. */
+/** Segmented meter, for 1 to 5 scores and risk levels. */
 export function Meter({ value, max = 5, color }: { value: number; max?: number; color: string }) {
   return (
-    <span className="flex gap-1" aria-label={`${value} of ${max}`}>
+    <span className="flex gap-[3px]" role="img" aria-label={`${value} of ${max}`}>
       {Array.from({ length: max }, (_, k) => (
-        <motion.span key={k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: k * 0.05 }} className="h-2 w-5 rounded-[2px]" style={{ background: k < value ? color : C.line }} />
+        <motion.span key={k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: k * 0.05 }} className="h-1.5 w-4 rounded-full" style={{ background: k < value ? color : C.line }} />
       ))}
     </span>
   );
 }
 
-/** Tests as bars on a day axis; cost shown at the end of each bar. */
+/** Long text clamped to a few lines, with a quiet toggle to read the rest. */
+export function Clamp({ text, lines = 3, limit = 160, className = "text-[14px] leading-relaxed text-cream-2" }: { text: string; lines?: 2 | 3 | 4 | 5; limit?: number; className?: string }) {
+  const [open, setOpen] = useState(false);
+  const long = text.length > limit;
+  const clamp = { 2: "line-clamp-2", 3: "line-clamp-3", 4: "line-clamp-4", 5: "line-clamp-5" }[lines];
+  return (
+    <div>
+      <p className={`${className} ${long && !open ? clamp : ""}`}>{text}</p>
+      {long && (
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="mt-1.5 text-[13px] font-medium text-cream-3 transition-colors hover:text-cream print:hidden">
+          {open ? "Show less" : "Read all"}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Tests as bars on a shared day axis; cost sits in its own right column. */
 export function TestTimeline({
   tests,
   selected,
@@ -140,116 +164,138 @@ export function TestTimeline({
 }) {
   const maxDays = Math.max(7, ...tests.map((t) => t.days));
   const ticks = [0, Math.round(maxDays / 4), Math.round(maxDays / 2), Math.round((3 * maxDays) / 4), maxDays];
+  const cols = "sm:grid-cols-[minmax(0,36%)_1fr_132px]";
   return (
     <div>
-      <div className="relative ml-0 hidden sm:ml-[34%] sm:mr-[150px] sm:block">
-        <div className="flex justify-between text-[11px] text-cream-3">
-          {ticks.map((t) => (
-            <span key={t}>day {t}</span>
+      <div className={`hidden pb-3 text-[12px] text-cream-3 sm:grid ${cols}`}>
+        <span>Test</span>
+        <span className="relative h-4">
+          {ticks.map((t, k) => (
+            <span key={k} className="absolute -translate-x-1/2 tabular-nums first:translate-x-0 last:-translate-x-full" style={{ left: `${(t / maxDays) * 100}%` }}>
+              {k === 0 ? "Day 0" : t}
+            </span>
           ))}
-        </div>
+        </span>
+        <span className="text-right">Cost</span>
       </div>
-      <ul className="mt-3 space-y-2">
-        {tests.map((t, i) => (
-          <li key={t.id}>
-            <button
-              type="button"
-              onClick={() => onSelect(i)}
-              aria-pressed={selected === i}
-              className={`grid w-full items-center gap-2 rounded-btn px-3 py-3 text-left transition-colors sm:grid-cols-[34%_1fr_150px] sm:gap-0 ${selected === i ? "bg-white/[0.05]" : "hover:bg-white/[0.025]"}`}
-            >
-              <span className="pr-4">
-                <span className="block text-[11px] text-cream-3">{t.type}</span>
-                <span className="block text-[14px] leading-snug text-cream">{t.name}</span>
-              </span>
-              <span className="relative h-9">
-                <span className="absolute inset-y-[15px] left-0 right-0 rounded-full bg-cream/5" />
-                <motion.span
-                  initial={{ width: 0 }}
-                  animate={{ width: `${(t.days / maxDays) * 100}%` }}
-                  transition={{ duration: 0.9, delay: 0.15 + i * 0.12, ease }}
-                  className="absolute inset-y-[9px] left-0 flex items-center justify-end rounded-[6px] pr-2"
-                  style={{ background: t.color }}
-                >
-                  <span className="whitespace-nowrap text-[11px] font-medium text-navy">{t.days}d</span>
-                </motion.span>
-              </span>
-              <span className="text-[12px] text-cream-2 sm:pl-4 sm:text-right">{t.cost}</span>
-            </button>
-          </li>
-        ))}
+      <ul className="border-t border-cream/10">
+        {tests.map((t, i) => {
+          const on = selected === i;
+          return (
+            <li key={t.id} className="border-b border-cream/10">
+              <button
+                type="button"
+                onClick={() => onSelect(i)}
+                aria-pressed={on}
+                className={`group grid w-full items-center gap-3 py-4 text-left sm:gap-0 ${cols}`}
+              >
+                <span className="flex items-start gap-3 pr-6">
+                  <span className={`mt-1 h-4 w-[3px] shrink-0 rounded-full transition-colors ${on ? "bg-cream" : "bg-transparent"}`} />
+                  <span>
+                    <span className={`block text-[16px] font-medium leading-snug transition-colors ${on ? "text-cream" : "text-cream-2 group-hover:text-cream"}`}>{t.name}</span>
+                    <span className="mt-0.5 block text-[13px] text-cream-3">{t.type}</span>
+                  </span>
+                </span>
+                <span className="relative h-6">
+                  {ticks.slice(1, -1).map((tk, k) => (
+                    <span key={k} className="absolute inset-y-0 hidden w-px bg-cream/[0.06] sm:block" style={{ left: `${(tk / maxDays) * 100}%` }} />
+                  ))}
+                  <motion.span
+                    initial={{ width: 0 }}
+                    animate={{ width: `${(t.days / maxDays) * 100}%` }}
+                    transition={{ duration: 0.9, delay: 0.15 + i * 0.12, ease }}
+                    className="absolute inset-y-[6px] left-0 rounded-full"
+                    style={{ background: t.color, opacity: on ? 1 : 0.55 }}
+                  />
+                  <motion.span
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.9 + i * 0.12 }}
+                    className="absolute top-1/2 -translate-y-1/2 pl-2 text-[13px] font-medium tabular-nums text-cream"
+                    style={{ left: `${(t.days / maxDays) * 100}%` }}
+                  >
+                    {t.days} days
+                  </motion.span>
+                </span>
+                <span className="text-[14px] tabular-nums text-cream-2 sm:text-right">{t.cost}</span>
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
 }
 
-/** Now, tests, gate, scale: the four moves, left to right. */
+/** Now, tests, gate, scale: four stops on one line, left to right. */
 export function GatePath({ now, tests, gate }: { now: string; tests: string; gate: string }) {
   const steps = [
-    { k: "Now", t: now, c: C.neon },
-    { k: "Run the tests", t: tests, c: C.sky },
-    { k: "Gate", t: gate, c: C.amber },
-    { k: "Then scale", t: "Only if the gate is met. Otherwise change the plan or stop.", c: C.muted },
+    { k: "Commit now", t: now },
+    { k: "Run the tests", t: tests },
+    { k: "Pass the gate", t: gate },
+    { k: "Then scale", t: "Only if the gate is met. Otherwise change the plan or stop." },
   ];
   return (
-    <ol className="grid gap-6 md:grid-cols-4 md:gap-0">
-      {steps.map((s, i) => (
-        <motion.li key={s.k} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12, duration: 0.5, ease }} className="relative md:pr-6">
-          <div className="flex items-center gap-3">
-            <span className="relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 bg-navy" style={{ borderColor: s.c }}>
-              <span className="h-2 w-2 rounded-full" style={{ background: s.c }} />
-            </span>
-            {i < steps.length - 1 && <span className="hidden h-px flex-1 md:block" style={{ background: `linear-gradient(90deg, ${s.c}, ${steps[i + 1].c})`, opacity: 0.5 }} />}
-          </div>
-          <p className="mt-3 text-[13px] font-medium" style={{ color: s.c === C.muted ? C.cream : s.c }}>
-            {s.k}
-          </p>
-          <Clamp text={s.t} />
-        </motion.li>
-      ))}
-    </ol>
-  );
-}
-
-function Clamp({ text }: { text: string }) {
-  const [open, setOpen] = useState(false);
-  const long = text.length > 220;
-  return (
-    <div className="mt-1">
-      <p className={`text-[13px] leading-relaxed text-cream-2 ${long && !open ? "line-clamp-5" : ""}`}>{text}</p>
-      {long && (
-        <button type="button" onClick={() => setOpen(!open)} className="mt-1 text-[12px] text-cream-3 underline underline-offset-2 hover:text-cream">
-          {open ? "Less" : "Read all"}
-        </button>
-      )}
+    <div className="relative">
+      <motion.span
+        aria-hidden
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, ease }}
+        className="absolute left-0 right-0 top-[7px] hidden h-px origin-left bg-cream/15 md:block"
+      />
+      <ol className="grid gap-8 md:grid-cols-4 md:gap-0">
+        {steps.map((s, i) => (
+          <motion.li key={s.k} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 + i * 0.12, duration: 0.5, ease }} className="relative md:pr-8">
+            <span
+              className={`relative z-10 block h-[15px] w-[15px] rounded-full border-[1.5px] ${i === 0 ? "border-cream bg-cream" : i === 3 ? "border-dashed border-cream-3 bg-navy" : "border-cream-2 bg-navy"}`}
+            />
+            <p className="mt-5 text-[13px] tabular-nums text-cream-3">{i + 1}</p>
+            <p className="mt-0.5 text-[18px] font-semibold leading-snug text-cream">{s.k}</p>
+            <div className="mt-2">
+              <Clamp text={s.t} lines={4} limit={140} />
+            </div>
+          </motion.li>
+        ))}
+      </ol>
     </div>
   );
 }
 
-/** Seven days, actions placed on their due day. */
+/** Seven days as columns on a hairline grid, actions placed on their due day. */
 export function WeekStrip({ items }: { items: { action: string; owner: string; day: number; spend: string }[] }) {
+  const [open, setOpen] = useState<string | null>(null);
   return (
-    <div className="grid grid-cols-7 gap-1.5">
+    <div className="grid grid-cols-7 border-t border-cream/10">
       {Array.from({ length: 7 }, (_, d) => {
         const due = items.filter((it) => Math.min(7, Math.max(1, it.day)) === d + 1);
         return (
-          <div key={d} className="flex min-h-[180px] flex-col gap-1.5 rounded-btn bg-navy-2/50 p-2">
-            <span className="px-1 text-[11px] text-cream-3">Day {d + 1}</span>
-            {due.map((it, k) => (
-              <motion.div
-                key={it.action}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 + k * 0.08 + d * 0.04 }}
-                className="rounded-[6px] border border-cream/10 bg-navy p-2"
-                title={it.action}
-              >
-                <p className="line-clamp-4 text-[11px] leading-snug text-cream">{it.action}</p>
-                <p className="mt-1.5 text-[10px] text-cream-3">{it.owner}</p>
-                {it.spend !== "none" && <p className="mt-0.5 text-[10px] text-amber">{it.spend.split(" for ")[0]}</p>}
-              </motion.div>
-            ))}
+          <div key={d} className={`flex min-h-[200px] flex-col px-3 pb-4 pt-3 ${d > 0 ? "border-l border-cream/10" : "pl-0"}`}>
+            <span className={`text-[13px] tabular-nums ${due.length ? "font-semibold text-cream" : "text-cream-3"}`}>Day {d + 1}</span>
+            <div className="mt-4 flex flex-col gap-5">
+              {due.map((it, k) => {
+                const on = open === it.action;
+                return (
+                  <motion.button
+                    type="button"
+                    key={it.action}
+                    onClick={() => setOpen(on ? null : it.action)}
+                    aria-expanded={on}
+                    initial={{ opacity: 0, y: 8 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.1 + k * 0.08 + d * 0.04 }}
+                    className="text-left"
+                    title={on ? undefined : it.action}
+                  >
+                    <span className={`block text-[13px] leading-snug text-cream ${on ? "" : "line-clamp-3"}`}>{it.action}</span>
+                    <span className="mt-1.5 block text-[12px] text-cream-3">{it.owner}</span>
+                    {it.spend !== "none" && <span className="mt-0.5 block text-[12px] font-medium tabular-nums text-cream-2">{it.spend.split(" for ")[0]}</span>}
+                  </motion.button>
+                );
+              })}
+            </div>
           </div>
         );
       })}
@@ -257,29 +303,32 @@ export function WeekStrip({ items }: { items: { action: string; owner: string; d
   );
 }
 
-/** Sourced share as a ring, with the top domains beside it. */
+/** Sourced share as a ring, with the top domains beside it as a small bar list. */
 export function SourceRing({ sourced, total, domains }: { sourced: number; total: number; domains: { domain: string; count: number }[] }) {
-  const r = 44;
+  const r = 50;
   const len = 2 * Math.PI * r;
   const share = total ? sourced / total : 0;
   const top = Math.max(1, ...domains.map((d) => d.count));
   return (
-    <div className="flex flex-wrap items-center gap-8">
-      <svg viewBox="0 0 120 120" className="h-[132px] w-[132px] -rotate-90" role="img" aria-label={`${sourced} of ${total} findings have a source`}>
-        <circle cx="60" cy="60" r={r} fill="none" stroke={C.line} strokeWidth="10" />
-        <motion.circle cx="60" cy="60" r={r} fill="none" stroke={C.sky} strokeWidth="10" strokeLinecap="round" strokeDasharray={len} initial={{ strokeDashoffset: len }} whileInView={{ strokeDashoffset: len * (1 - share) }} viewport={{ once: true }} transition={{ duration: 1.1, ease }} />
-        <text x="60" y="58" textAnchor="middle" className="rotate-90" style={{ transformOrigin: "60px 60px", font: "600 26px var(--font-display)", fill: C.cream }}>
-          {sourced}
-        </text>
-        <text x="60" y="78" textAnchor="middle" className="rotate-90" style={{ transformOrigin: "60px 60px", font: "11px var(--font-sans)", fill: C.muted }}>
-          of {total} sourced
-        </text>
-      </svg>
-      <ul className="min-w-[220px] flex-1 space-y-2">
+    <div className="flex flex-wrap items-center gap-10">
+      <div className="relative h-[140px] w-[140px] shrink-0">
+        <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" role="img" aria-label={`${sourced} of ${total} findings have a source`}>
+          <circle cx="60" cy="60" r={r} fill="none" stroke={C.line} strokeWidth="6" />
+          <motion.circle cx="60" cy="60" r={r} fill="none" stroke={C.sky} strokeWidth="6" strokeLinecap="round" strokeDasharray={len} initial={{ strokeDashoffset: len }} whileInView={{ strokeDashoffset: len * (1 - share) }} viewport={{ once: true }} transition={{ duration: 1.1, ease }} />
+        </svg>
+        <span className="absolute inset-0 grid place-content-center text-center">
+          <span className="text-[32px] font-semibold leading-none tabular-nums text-cream">{sourced}</span>
+          <span className="mt-1 text-[12px] text-cream-3">of {total} sourced</span>
+        </span>
+      </div>
+      <ul className="min-w-[220px] flex-1">
         {domains.slice(0, 6).map((d, i) => (
-          <li key={d.domain} className="grid grid-cols-[1fr_80px] items-center gap-3 text-[12px]">
+          <li key={d.domain} className="grid grid-cols-[minmax(0,1fr)_96px_20px] items-center gap-3 border-b border-cream/[0.06] py-2 text-[13px] last:border-0">
             <span className="truncate text-cream-2">{d.domain}</span>
-            <motion.span initial={{ width: 0 }} whileInView={{ width: `${(d.count / top) * 100}%` }} viewport={{ once: true }} transition={{ delay: i * 0.06, duration: 0.6 }} className="h-1.5 rounded-full bg-sky/70" />
+            <span className="h-1 rounded-full bg-cream/[0.06]">
+              <motion.span initial={{ width: 0 }} whileInView={{ width: `${(d.count / top) * 100}%` }} viewport={{ once: true }} transition={{ delay: i * 0.06, duration: 0.6 }} className="block h-1 rounded-full bg-sky" />
+            </span>
+            <span className="text-right tabular-nums text-cream-3">{d.count}</span>
           </li>
         ))}
       </ul>

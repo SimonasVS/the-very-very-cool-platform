@@ -1,5 +1,5 @@
 "use client";
-import { ArrowLeft, ArrowRight, CircleCheck, CircleDashed, Lock, Pencil, Plus, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lock, Pencil, Plus, TriangleAlert } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -290,8 +290,8 @@ export function CheckFlow() {
                     setAttempt((a) => a + 1);
                   }}
                 >
-                  <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Access code" className="flex-1 rounded-btn border border-cream/15 bg-navy/60 px-4 py-2.5 text-sm focus:border-neon/60 focus:outline-none" />
-                  <button className="rounded-btn btn-primary px-5 text-sm font-semibold text-navy">Continue</button>
+                  <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Access code" className="h-12 flex-1 rounded-btn border border-cream/10 bg-navy-2 px-4 text-[16px] placeholder:text-cream-3/70 transition-[border-color,box-shadow] hover:border-cream/20 focus:border-cream/45 focus:shadow-[0_0_0_3px_rgb(239_244_255/0.08)] focus:outline-none" />
+                  <button className="h-12 rounded-btn btn-primary px-5 text-[15px] font-semibold text-navy">Continue</button>
                 </form>
               )}
               <div className="mt-8 flex flex-wrap gap-3 text-sm">
@@ -325,7 +325,11 @@ export function CheckFlow() {
 
   return (
     <div className="mx-auto w-full max-w-[1200px] px-5 pb-28 pt-2 sm:px-8 lg:px-12">
-      {load.sample && <p className="mb-4 inline-flex rounded-btn border border-sky/40 px-3 py-1 text-xs text-sky">Sample business, nothing was sent to the AI</p>}
+      {load.sample && (
+        <p className="mb-5 flex items-center gap-2 text-[13px] text-cream-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-sky" aria-hidden /> Sample business, nothing was sent to the AI
+        </p>
+      )}
 
       {/* Step rail */}
       {steps.length > 0 && (
@@ -346,7 +350,7 @@ export function CheckFlow() {
             disabled={at < steps.length && steps.slice(at).some((st) => st.required && !stepDone(st))}
             onClick={() => go(steps.length)}
             aria-current={!inStep ? "step" : undefined}
-            className={`ml-2 shrink-0 text-[12px] transition-colors disabled:cursor-default ${!inStep ? "text-cream" : "text-cream-3 hover:text-cream"}`}
+            className={`ml-2 shrink-0 text-[13px] transition-colors disabled:cursor-default ${!inStep ? "font-medium text-cream" : "text-cream-3 hover:text-cream"}`}
           >
             Review
           </button>
@@ -372,40 +376,45 @@ export function CheckFlow() {
               <Orbis mode="3d" className="absolute inset-0" />
             </div>
             <div>
-              <p className="text-[12px] text-cream/45">
-                Question {at + 1} of {steps.length}
-                {step.required ? <span className="text-amber"> · needed to run</span> : <span> · optional, makes the answer sharper</span>}
+              <p className="flex flex-wrap items-center gap-x-2 text-[13px] text-cream-3">
+                <span>
+                  Question {at + 1} of {steps.length}
+                </span>
+                <span aria-hidden>·</span>
+                {step.required ? <span className="text-amber">Needed to run</span> : <span>Optional, makes the answer sharper</span>}
               </p>
-              <h1 className="mt-3 max-w-[640px] font-display text-[32px] leading-[1.08] sm:text-[40px]">{step.question}</h1>
-              {step.why && <p className="mt-3 max-w-[520px] text-[14px] leading-relaxed text-cream/55">{step.why}</p>}
+              <h1 className="mt-4 max-w-[640px] font-display text-[40px] leading-[1.04] sm:text-[52px]">{step.question}</h1>
+              {step.why && <p className="mt-4 max-w-[540px] text-[16px] leading-relaxed text-cream-2">{step.why}</p>}
               {step.fields.some((d) => sourceOf(d.path) === "inferred") && (
-                <p className="mt-4 text-[13px] text-amber">Orbis filled in a guess below. Change it, or continue if it is right.</p>
+                <p className="mt-5 flex items-center gap-2 text-[14px] text-amber">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden /> Orbis filled in a guess below. Change it, or continue if it is right.
+                </p>
               )}
-              <div className="mt-7 space-y-6">
+              <div className="mt-8 max-w-[620px] space-y-7">
                 {step.fields.map((d) => (
                   <div key={d.path}>
-                    {step.fields.length > 1 && <p className="mb-2 text-[13px] text-cream/70">{d.label}</p>}
+                    {step.fields.length > 1 && <p className="mb-2.5 text-[15px] font-medium text-cream">{d.label}</p>}
                     {input(d)}
                   </div>
                 ))}
               </div>
-              <div className="mt-9 flex items-center gap-4">
+              <div className="mt-10 flex items-center gap-3">
                 {at > 0 && (
-                  <button type="button" onClick={() => go(at - 1)} className="flex rounded-btn border border-cream/12 px-4 py-3.5 items-center gap-1.5 text-[14px] text-cream/45 transition-colors hover:text-cream">
-                    <ArrowLeft size={15} /> Back
+                  <button type="button" onClick={() => go(at - 1)} className="flex h-12 items-center gap-2 rounded-btn px-4 text-[15px] text-cream-2 transition-colors hover:bg-cream/[0.04] hover:text-cream">
+                    <ArrowLeft size={16} /> Back
                   </button>
                 )}
                 <button
                   type="submit"
                   disabled={step.required && !step.fields.some((d) => !isEmpty(getPath(profile, d.path)))}
-                  className="group flex items-center gap-2 rounded-btn btn-primary px-7 py-3.5 text-[15px] font-semibold text-navy transition-colors hover: disabled:cursor-not-allowed disabled:bg-cream/12 disabled:text-cream/40"
+                  className="group flex h-12 items-center gap-2 rounded-btn btn-primary px-6 text-[15px] font-semibold text-navy disabled:cursor-not-allowed disabled:bg-cream/10 disabled:text-cream-3 disabled:shadow-none"
                 >
                   {step.fields.some((d) => sourceOf(d.path) === "inferred") ? "Yes, continue" : "Continue"}
                   <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
                 </button>
                 {!step.required && (
-                  <button type="button" onClick={() => go(at + 1)} className="text-[14px] text-cream/55 transition-colors hover:text-cream">
-                    Skip
+                  <button type="button" onClick={() => go(at + 1)} className="h-12 px-3 text-[15px] text-cream-3 transition-colors hover:text-cream">
+                    Skip for now
                   </button>
                 )}
               </div>
@@ -438,26 +447,28 @@ export function CheckFlow() {
   function row(d: Def) {
     const editing = editingPath === d.path;
     const src = sourceOf(d.path);
+    const multiline = d.kind === "area";
     return (
       <li key={d.path} id={fieldId(d.path)} className="scroll-mt-28">
         {editing ? (
           <div
-            className="bg-navy/50 px-6 py-5"
+            className="-mx-5 my-3 rounded-card border border-cream/15 bg-navy-2 p-5"
             onKeyDown={(e) => {
               if (e.key === "Escape") endEdit(false);
               if (e.key === "Enter" && !(e.target instanceof HTMLTextAreaElement)) endEdit(true);
             }}
           >
-            <p className="mb-3 text-[13px] text-cream-2">{d.label}</p>
+            <p className="mb-3 text-[15px] font-medium text-cream">{d.label}</p>
             {input(d)}
-            {d.hint && <p className="mt-2 text-[12px] text-cream-3">{d.hint}</p>}
-            <div className="mt-4 flex gap-2">
-              <button type="button" onClick={() => endEdit(true)} className="rounded-btn btn-primary px-4 py-2 text-[13px] font-semibold">
+            {d.hint && <p className="mt-2.5 text-[13px] text-cream-3">{d.hint}</p>}
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <button type="button" onClick={() => endEdit(true)} className="h-10 rounded-btn btn-primary px-5 text-[14px] font-semibold">
                 Save
               </button>
-              <button type="button" onClick={() => endEdit(false)} className="rounded-btn px-4 py-2 text-[13px] text-cream-2 hover:text-cream">
+              <button type="button" onClick={() => endEdit(false)} className="h-10 rounded-btn px-4 text-[14px] text-cream-2 transition-colors hover:bg-cream/[0.04] hover:text-cream">
                 Cancel
               </button>
+              <span className="ml-auto hidden text-[13px] text-cream-3 sm:block">{multiline ? "Esc to cancel" : "Enter to save, Esc to cancel"}</span>
             </div>
           </div>
         ) : (
@@ -465,17 +476,19 @@ export function CheckFlow() {
             type="button"
             onClick={() => startEdit(d.path)}
             disabled={!!editingPath}
-            className="group grid w-full grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 px-6 py-4 text-left transition-colors hover:bg-white/[0.025] disabled:hover:bg-transparent sm:grid-cols-[210px_1fr_auto]"
+            className="group -mx-4 grid w-[calc(100%+2rem)] grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 px-4 py-4 text-left transition-colors hover:bg-cream/[0.025] focus-visible:bg-cream/[0.04] focus-visible:outline-none disabled:cursor-default disabled:hover:bg-transparent sm:grid-cols-[200px_1fr_auto]"
           >
-            <span className="text-[13px] text-cream-3">{d.label}</span>
-            <span className="order-3 col-span-2 text-[15px] leading-relaxed text-cream sm:order-none sm:col-span-1">{value(d)}</span>
-            <span className="flex items-center gap-3 text-[12px]">
+            <span className="text-[14px] text-cream-3">{d.label}</span>
+            <span className="order-3 col-span-2 text-[16px] leading-relaxed text-cream sm:order-none sm:col-span-1">{value(d)}</span>
+            <span className="flex items-center gap-4 text-[13px]">
               {src === "inferred" && (
                 <span className="flex items-center gap-1.5 text-amber">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber" /> Orbis guessed
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden /> Orbis guessed
                 </span>
               )}
-              <Pencil size={14} className="text-cream-3 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden />
+              <span className="flex items-center gap-1.5 text-cream-2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-disabled:opacity-0" aria-hidden>
+                <Pencil size={13} /> Edit
+              </span>
             </span>
           </button>
         )}
@@ -490,93 +503,153 @@ export function CheckFlow() {
       .filter((x, i, a) => a.findIndex((y) => y.path === x.path) === i)
       .slice(0, 3);
     const defFor = (path: string): Def => SECTIONS.flatMap((s) => s.fields).find((d) => d.path === path) ?? { path, label: path, kind: "text" };
+    const count = { full: 0, limited: 0, blocked: 0 };
+    gate.modules.forEach((m) => count[m.status]++);
+    const total = gate.modules.length;
     return (
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-14">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-20">
         <div>
           <h1 className="font-display text-[40px] leading-[1] sm:text-[56px]">Here is what Orbis understood</h1>
-          <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-cream-2">Check it reads right. Click any answer to change it.</p>
-          <div className="mt-8 space-y-4">
+          <p className="mt-4 max-w-[520px] text-[16px] leading-relaxed text-cream-2">Check it reads right. Click any answer to change it.</p>
+          <div className="mt-14 space-y-14">
             {SECTIONS.map((sec) => {
               const shown = sec.fields.filter((d) => !isEmpty(getPath(profile, d.path)) || editingPath === d.path);
               const addable = sec.fields.filter((d) => isEmpty(getPath(profile, d.path)) && editingPath !== d.path);
               return (
-                <section key={sec.id} aria-labelledby={`sec-${sec.id}`} className="overflow-hidden rounded-card border border-cream/8 bg-navy-2/60">
-                  <h2 id={`sec-${sec.id}`} className="px-6 pb-1 pt-5 text-[14px] font-medium text-cream">
+                <section key={sec.id} aria-labelledby={`sec-${sec.id}`}>
+                  <h2 id={`sec-${sec.id}`} className="text-[20px] font-semibold leading-tight text-cream">
                     {sec.title}
                   </h2>
-                  {shown.length > 0 && <ul className="divide-y divide-cream/6">{shown.map(row)}</ul>}
-                  {addable.length > 0 && (
-                    <div className="flex flex-wrap gap-x-4 gap-y-2 px-6 pb-5 pt-3">
-                      {addable.map((d) => (
-                        <button
-                          key={d.path}
-                          type="button"
-                          disabled={!!editingPath}
-                          onClick={() => startEdit(d.path)}
-                          className={`flex items-center gap-1 text-[13px] transition-colors disabled:opacity-40 ${hardMissing.has(d.path) ? "text-amber" : "text-cream-3 hover:text-cream"}`}
-                        >
-                          <Plus size={13} /> {d.label.replace(/^Or (your |the |a )?/i, "")}
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                  <p className="mt-1 text-[14px] text-cream-3">{sec.blurb}</p>
+                  <div className="mt-4 border-t border-cream/12">
+                    {shown.length > 0 && <ul className="divide-y divide-cream/8">{shown.map(row)}</ul>}
+                    {addable.length > 0 && (
+                      <div className={`flex flex-wrap gap-x-6 gap-y-2 pt-4 ${shown.length > 0 ? "border-t border-cream/8" : ""}`}>
+                        {addable.map((d) => (
+                          <button
+                            key={d.path}
+                            type="button"
+                            disabled={!!editingPath}
+                            onClick={() => startEdit(d.path)}
+                            className={`flex items-center gap-1.5 py-1 text-[14px] transition-colors disabled:opacity-40 ${hardMissing.has(d.path) ? "text-amber" : "text-cream-3 hover:text-cream"}`}
+                          >
+                            <Plus size={14} /> {d.label.replace(/^Or (your |the |a )?/i, "").replace(/^./, (c) => c.toUpperCase())}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </section>
               );
             })}
-          </div>
 
-          {sharpen.length > 0 && (
-            <div className="mt-10">
-              <h2 className="font-display text-2xl">Make the answer sharper</h2>
-              <p className="mt-1 text-[13px] text-cream/50">Optional. Each one unlocks more of the analysis.</p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                {sharpen.map((x) => (
-                  <button
-                    key={x.path}
-                    type="button"
-                    onClick={() => startEdit(defFor(x.path).path)}
-                    disabled={!!editingPath}
-                    className="rounded-card border border-cream/10 bg-navy-2/50 p-4 text-left transition-colors hover:border-neon/50"
-                  >
-                    <span className="block text-[11px] text-cream/45">{MODULE_LABELS[x.moduleId].label}</span>
-                    <span className="mt-1 block text-[14px] leading-snug">{x.line}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+            {sharpen.length > 0 && (
+              <section aria-labelledby="sec-sharpen">
+                <h2 id="sec-sharpen" className="text-[20px] font-semibold leading-tight text-cream">
+                  Make the answer sharper
+                </h2>
+                <p className="mt-1 text-[14px] text-cream-3">Optional. Each answer takes a part of the check to full depth.</p>
+                <ul className="mt-4 divide-y divide-cream/8 border-t border-cream/12">
+                  {sharpen.map((x) => (
+                    <li key={x.path}>
+                      <button
+                        type="button"
+                        onClick={() => startEdit(defFor(x.path).path)}
+                        disabled={!!editingPath}
+                        className="group -mx-4 grid w-[calc(100%+2rem)] grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 px-4 py-4 text-left transition-colors hover:bg-cream/[0.025] focus-visible:bg-cream/[0.04] focus-visible:outline-none disabled:opacity-40 disabled:hover:bg-transparent sm:grid-cols-[200px_1fr_auto]"
+                      >
+                        <span className="text-[14px] text-cream-3">{MODULE_LABELS[x.moduleId].label}</span>
+                        <span className="order-3 col-span-2 text-[16px] leading-relaxed text-cream sm:order-none sm:col-span-1">{x.line}</span>
+                        <span className="flex items-center gap-1.5 text-[14px] text-cream-2 transition-colors group-hover:text-cream">
+                          Answer <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
         </div>
 
         <aside className="lg:sticky lg:top-6 lg:self-start">
-          <div className="rounded-panel border border-cream/10 bg-navy-2/80 p-6 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.8)]">
+          <div className="rounded-panel border border-cream/10 bg-navy-2 p-7">
             <div className="flex items-center gap-4">
-              <div className="relative h-24 w-20 shrink-0">
+              <div className="relative h-24 w-20 shrink-0 overflow-hidden">
                 <Orbis mode="3d" className="absolute inset-0" />
               </div>
               <div>
-                <p className="text-[12px] text-cream/50">{PLANS[plan].name}</p>
-                <p className="font-display text-2xl leading-tight">{gate.canRun ? "Ready to run" : "Almost ready"}</p>
+                <p className="text-[13px] text-cream-3">
+                  {PLANS[plan].name}, {PLANS[plan].price} + VAT
+                </p>
+                <p className="mt-0.5 text-[24px] font-semibold leading-tight">{gate.canRun ? "Ready to run" : "Almost ready"}</p>
               </div>
             </div>
-            <ul className="mt-5 space-y-2.5">
-              {gate.modules.map((m) => (
-                <li key={m.moduleId} className="flex items-center gap-3 text-[14px]">
-                  {m.status === "full" ? <CircleCheck size={17} className="text-neon" /> : m.status === "limited" ? <CircleDashed size={17} className="text-amber" /> : <Lock size={17} className="text-cream/40" />}
-                  <span className={m.status === "blocked" ? "text-cream/45" : ""}>{MODULE_LABELS[m.moduleId].label}</span>
-                  <span className={`ml-auto text-[11px] ${m.status === "full" ? "text-neon/80" : m.status === "limited" ? "text-amber" : "text-cream/40"}`}>{m.status === "full" ? "Full" : m.status === "limited" ? "Limited" : "Locked"}</span>
-                </li>
-              ))}
+
+            <div className="mt-7">
+              <div className="flex items-baseline justify-between">
+                <p className="text-[15px] font-medium">
+                  {count.full} of {total} parts at full depth
+                </p>
+              </div>
+              <div className="mt-3 flex gap-1" role="img" aria-label={`${count.full} full, ${count.limited} limited, ${count.blocked} locked`}>
+                {gate.modules.map((m) => (
+                  <span
+                    key={m.moduleId}
+                    className={`h-2 flex-1 rounded-full transition-colors duration-300 ${m.status === "full" ? "bg-cream" : m.status === "limited" ? "bg-amber/70" : "border border-cream/20"}`}
+                  />
+                ))}
+              </div>
+              <p className="mt-2.5 flex gap-4 text-[13px] text-cream-3">
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-cream" aria-hidden /> Full {count.full}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-amber/70" aria-hidden /> Limited {count.limited}
+                </span>
+                {count.blocked > 0 && (
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full border border-cream/30" aria-hidden /> Locked {count.blocked}
+                  </span>
+                )}
+              </p>
+            </div>
+
+            <ul className="mt-6 divide-y divide-cream/8 border-y border-cream/8">
+              {gate.modules.map((m) => {
+                const lit = m.status === "full" ? 3 : m.status === "limited" ? 2 : 0;
+                return (
+                  <li key={m.moduleId} className="flex items-center gap-3 py-2.5 text-[14px]">
+                    <span className={`flex-1 leading-snug ${m.status === "blocked" ? "text-cream-3" : "text-cream"}`}>{MODULE_LABELS[m.moduleId].label}</span>
+                    <span className="sr-only">{m.status === "full" ? "Full" : m.status === "limited" ? "Limited" : "Locked"}</span>
+                    {m.status === "blocked" ? (
+                      <Lock size={14} className="text-cream-3" aria-hidden />
+                    ) : (
+                      <span className="flex h-3.5 items-end gap-[3px]" aria-hidden>
+                        {[0, 1, 2].map((i) => (
+                          <span
+                            key={i}
+                            style={{ height: `${6 + i * 4}px` }}
+                            className={`w-[3px] rounded-full ${i < lit ? (m.status === "full" ? "bg-cream" : "bg-amber") : "bg-cream/15"}`}
+                          />
+                        ))}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
+
             <button
               type="button"
               onClick={run}
               disabled={!gate.canRun}
-              className="group mt-6 flex w-full items-center justify-center gap-2 rounded-btn btn-primary px-6 py-4 text-[15px] font-semibold text-navy transition-colors hover: disabled:cursor-not-allowed disabled:bg-cream/12 disabled:text-cream/40"
+              className="group mt-7 flex h-14 w-full items-center justify-center gap-2 rounded-btn btn-primary px-6 text-[16px] font-semibold text-navy disabled:cursor-not-allowed disabled:bg-cream/10 disabled:text-cream-3 disabled:shadow-none"
             >
               Run the {PLANS[plan].name.toLowerCase()}
               <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </button>
-            <p className="mt-3 text-[12px] leading-snug text-cream/50">
+            <p className="mt-3 text-[13px] leading-snug text-cream-2">
               {!gate.canRun ? (
                 <span className="flex gap-2">
                   <TriangleAlert size={14} className="mt-0.5 shrink-0 text-amber" /> Still needed: {gate.missingHardMinimumFields.map((k) => NEED_NAME[k]?.toLowerCase() ?? k).join(", ")}.
@@ -586,8 +659,8 @@ export function CheckFlow() {
               )}
             </p>
             {gate.modules.some((m) => m.status !== "full") && (
-              <p className="mt-4 border-t border-cream/8 pt-4 text-[12px] leading-relaxed text-cream-3">
-                Limited means Orbis can judge that part, with less to go on. Locked parts are skipped. Answers under &ldquo;Make the answer sharper&rdquo; raise them.
+              <p className="mt-4 text-[13px] leading-relaxed text-cream-3">
+                Limited parts are judged with less to go on. Locked parts are skipped. Answers under &ldquo;Make the answer sharper&rdquo; raise them.
               </p>
             )}
           </div>
