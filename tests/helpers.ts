@@ -70,3 +70,17 @@ export const verdictOut = (verdict: VerdictOutput["verdict"] = "test_first"): Ve
   oneLiner: "One liner",
   confidence: "medium",
 });
+
+/** The critic answers in two calls (decision, then plan); split a full verdict into both recorded answers. */
+export const verdictCalls = (label: string, verdict: VerdictOutput["verdict"] = "test_first"): Record<string, unknown> => {
+  const v = verdictOut(verdict);
+  const { rogers, riskyAssumptions, mondayPlan, humanChecks, ...rest } = v;
+  return {
+    [label]: {
+      ...rest,
+      rogers: Object.entries(rogers).map(([attribute, r]) => ({ attribute, ...r })),
+      riskyAssumptions: riskyAssumptions.map(({ test: _t, ...a }) => a),
+    },
+    [`${label}:plan`]: { tests: riskyAssumptions.map((a) => a.test), humanChecks, mondayPlan },
+  };
+};

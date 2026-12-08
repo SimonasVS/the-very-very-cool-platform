@@ -4,7 +4,7 @@ import { ReplayLLM } from "../src/lib/llm/recorded";
 import { applyJudgements, InsufficientInputError, runAnalysis } from "../src/lib/pipeline/run";
 import { buildProvenance } from "../src/lib/pipeline/intake";
 import { MODULE_IDS, type RunEvent } from "../src/lib/domain/schema";
-import { fullProfile, moduleOut, verdictOut } from "./helpers";
+import { fullProfile, moduleOut, verdictCalls } from "./helpers";
 
 function cassette(extra: Record<string, unknown> = {}) {
   const calls: Record<string, unknown> = {
@@ -14,8 +14,8 @@ function cassette(extra: Record<string, unknown> = {}) {
       { text: "\n- ", citations: [] },
       { text: "Green tea dominates the shelf", citations: [{ url: "https://ex.com/2", title: "Ex2", quote: "q2" }] },
     ],
-    "m1:verdict": verdictOut("test_first"),
-    "m1:verdict:final": verdictOut("adapt"),
+    ...verdictCalls("m1:verdict", "test_first"),
+    ...verdictCalls("m1:verdict:final", "adapt"),
     ...extra,
   };
   for (const m of MODULE_IDS) calls[`m1:module:${m}`] = moduleOut(m === "price_wtp" ? "high" : "low");

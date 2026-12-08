@@ -9,7 +9,7 @@ import { hindsightTerms, researchPrompt, toEvidence } from "../src/lib/pipeline/
 import { runAnalysis, uniqueMarkets } from "../src/lib/pipeline/run";
 import { advisorPlaybook } from "../src/lib/domain/theory";
 import { DEMO_CASES } from "../src/lib/demo";
-import { fullProfile, moduleOut, verdictOut } from "./helpers";
+import { fullProfile, moduleOut, verdictCalls, verdictOut } from "./helpers";
 
 const src = { url: "https://ex.com/a", title: "A", quote: "q" };
 
@@ -59,7 +59,7 @@ describe("partial failure", () => {
   const base = () => {
     const calls: Record<string, unknown> = {
       "m1:research": [{ text: "## Cultural fit and habits\n- Bottled tea is sold in every convenience store", citations: [src] }],
-      "m1:verdict": verdictOut(),
+      ...verdictCalls("m1:verdict"),
     };
     for (const m of MODULE_IDS) calls[`m1:module:${m}`] = moduleOut();
     return calls;

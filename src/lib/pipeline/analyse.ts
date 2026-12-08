@@ -13,7 +13,10 @@ import {
   type ModuleId,
   ModuleOutput,
   type ModuleResult,
-  VerdictOutput,
+  ROGERS_KEYS,
+  VerdictDecision,
+  type VerdictOutput,
+  VerdictPlan,
 } from "../domain/schema";
 import { advisorPlaybook, MODULE_SPECS } from "../domain/theory";
 import type { ContextBlock, LLM } from "../llm/types";
@@ -88,7 +91,7 @@ export function verdictTask(modules: ModuleResult[], gate: GateResult, judgement
             const q = draft.humanChecks.find((h) => h.id === j.checkId);
             return `- ${q?.question ?? j.checkId}: ${j.answer.toUpperCase()}${j.note ? `. Note: ${j.note}` : ""}`;
           })
-          .join("\n")}\n\nYour earlier draft verdict was "${draft.verdict}": ${draft.oneLiner}\nRevise the verdict, risks and tests in light of these answers. Keep the same humanChecks ids and questions.\n`
+          .join("\n")}\n\nYour earlier draft verdict was "${draft.verdict}": ${draft.oneLiner}\nRevise the verdict and risks in light of these answers.\n`
       : "";
 
   return `You are the critic. Read the module results below, challenge them (what did they miss, what is overstated), then decide.
@@ -101,23 +104,50 @@ First write your critique: what the modules missed, what they overstated, and a 
 
 Then:
 1. Score the five Rogers attributes for this product in this market (1 to 5, cite evidence ids).
-2. Pick the 3 riskiest assumptions across all modules, most dangerous first. For each, design ONE cheap test a small team could start next week:
-   - Choose the Houde and Hill prototype type by the question the test answers. Prefer role and look and feel tests before implementation or integration pilots.
-   - Measure behaviour (pre-orders, paid trials, repeat visits), not stated intent. Name the sample and the place.
-   - Give a cost range in the target market's currency that is a small fraction of the launch budget, a duration, a success metric with a number, a kill criterion with a number, and a local benchmark where one exists.
-   - Where young customers matter, say how to count their online verdict during the test (posts and sentiment ratio within 7 to 14 days).
-   - Name the Rogers attribute each assumption most threatens.
+2. Pick the 3 riskiest assumptions across all modules, most dangerous first, and name the Rogers attribute each one most threatens. (The cheap tests for them come in a later step.)
 3. List adaptations (4Ps type each) if any are already clear.
-4. Write exactly 3 human checks with ids "h1", "h2", "h3": the judgement calls a person with local knowledge must make, each tied to one risky assumption.
-5. List modules with no material risk in cleanModules.
-6. Say the most the company should commit now, before the tests pass, and the next gate: what must be proven before committing more. If the profile gives a maximum affordable loss, keep the commitment and the test costs well inside it; if it gives a success target or a decision date, tie the kill lines and the plan to them.
-7. Write the Monday plan: 3 to 5 actions for the next 7 days, in order, each with an owner role and what to spend.
-8. Only then decide the verdict, by the state of the evidence, in this order of precedence:
+4. List modules with no material risk in cleanModules.
+5. Say the most the company should commit now, before the tests pass, and the next gate: what must be proven before committing more. If the profile gives a maximum affordable loss, keep the commitment and the test costs well inside it; if it gives a success target or a decision date, tie the kill lines and the plan to them.
+6. Only then decide the verdict, by the state of the evidence, in this order of precedence:
    - kill: a critical risk is confirmed by evidence and no affordable fix exists. Say whether the plan or scale should die (this_plan) or the market itself (this_market), and why in killReasons.
    - test_first: at least one critical or high assumption is still unverified; run the cheap tests before committing to scale.
    - adapt: the risks are known and the changes that fix them are clear; name them in adaptations.
    - go: no critical or high risk; launch as planned, but still watch the early warning signals.
    Set confidence lower when much of the evidence is unverified or modules were limited or missing.`;
+}
+
+export function planTask(decision: VerdictDecision): string {
+  const risks = decision.riskyAssumptions.map((a, i) => `${i + 1}. ${a.assumption} (${a.severity}, ${a.evidenceState}, threatens ${a.rogersAttribute})`).join("\n");
+  return `The critic has decided. Verdict: ${decision.verdict}. ${decision.oneLiner}
+Most to commit now: ${decision.maxCommitmentNow}
+Next gate: ${decision.nextGate}
+
+# Risky assumptions, most dangerous first
+${risks || "(none)"}
+
+# Your job
+1. For each risky assumption above, in the same order, design ONE cheap test a small team could start next week:
+   - Choose the Houde and Hill prototype type by the question the test answers. Prefer role and look and feel tests before implementation or integration pilots.
+   - Measure behaviour (pre-orders, paid trials, repeat visits), not stated intent. Name the sample and the place.
+   - Give a cost range in the target market's currency that is a small fraction of the launch budget, a duration, a success metric with a number, a kill criterion with a number, and a local benchmark where one exists.
+   - If the profile gives a maximum affordable loss, keep test costs well inside it; if it gives a success target or a decision date, tie the kill lines to them.
+   - Where young customers matter, say how to count their online verdict during the test (posts and sentiment ratio within 7 to 14 days).
+2. Write exactly 3 human checks with ids "h1", "h2", "h3": the judgement calls a person with local knowledge must make, each tied to one risky assumption. These are the things desk research cannot settle.
+3. Write the Monday plan: 3 to 5 actions for the next 7 days, in order, each with an owner role and what to spend. Start the first tests in it.`;
+}
+
+/** Join the two critic answers into one verdict. Tests pair with risks by order. */
+export function mergeVerdict(d: VerdictDecision, p: VerdictPlan): VerdictOutput {
+  const rogers = Object.fromEntries(
+    ROGERS_KEYS.map((k) => {
+      const r = d.rogers.find((x) => x.attribute === k);
+      return [k, r ? { score: r.score, rationale: r.rationale, evidenceIds: r.evidenceIds } : { score: 3, rationale: "Not assessed.", evidenceIds: [] }];
+    }),
+  ) as VerdictOutput["rogers"];
+  const riskyAssumptions = d.riskyAssumptions.slice(0, p.tests.length).map((a, i) => ({ ...a, test: p.tests[i] }));
+  if (d.riskyAssumptions.length > 0 && riskyAssumptions.length === 0) throw new Error("The test plan came back empty.");
+  const { rogers: _r, riskyAssumptions: _a, ...rest } = d;
+  return { ...rest, rogers, riskyAssumptions, humanChecks: p.humanChecks, mondayPlan: p.mondayPlan };
 }
 
 export async function runVerdict(
@@ -129,15 +159,25 @@ export async function runVerdict(
   draft: VerdictOutput | undefined,
   opts: { asOfYear: number | null; label: string },
 ): Promise<VerdictOutput> {
-  const out = await llm.structured({
-    system: advisorPlaybook({ asOfYear: opts.asOfYear }),
+  const system = advisorPlaybook({ asOfYear: opts.asOfYear });
+  const decision = await llm.structured({
+    system,
     context: ctx,
     task: verdictTask(modules, gate, judgements, draft),
-    schema: VerdictOutput,
+    schema: VerdictDecision,
     effort: "high",
     label: opts.label,
   });
-  return normaliseVerdict(out);
+  const plan = await llm.structured({
+    system,
+    context: ctx,
+    task: planTask(decision),
+    schema: VerdictPlan,
+    effort: "medium",
+    label: `${opts.label}:plan`,
+  });
+  // After local checks, keep the questions people actually answered.
+  return normaliseVerdict(mergeVerdict(decision, draft ? { ...plan, humanChecks: draft.humanChecks } : plan));
 }
 
 /**

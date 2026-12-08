@@ -313,6 +313,48 @@ export const VerdictOutput = z.object({
 });
 export type VerdictOutput = z.infer<typeof VerdictOutput>;
 
+/*
+ * The API compiles each structured-output schema into a grammar with a size
+ * limit, and VerdictOutput is over it. So the critic answers in two calls:
+ * the decision (critique, scores, risks, verdict), then the plan (one cheap
+ * test per risk, and the Monday plan). Code merges them into VerdictOutput.
+ */
+export const ROGERS_KEYS = ["relativeAdvantage", "compatibility", "complexity", "trialability", "observability"] as const;
+
+export const VerdictDecision = z.object({
+  critique: VerdictOutput.shape.critique,
+  rogers: z
+    .array(
+      z.object({
+        attribute: z.enum(ROGERS_KEYS),
+        score: z.number().describe("1 (hurts adoption) to 5 (helps adoption); for complexity 5 = simple to adopt"),
+        rationale: z.string(),
+        evidenceIds: z.array(z.string()),
+      }),
+    )
+    .describe("All five Rogers attributes, one entry each"),
+  riskyAssumptions: z
+    .array(VerdictOutput.shape.riskyAssumptions.element.omit({ test: true }))
+    .describe("The 3 riskiest, ordered most dangerous first"),
+  adaptations: VerdictOutput.shape.adaptations,
+  killReasons: VerdictOutput.shape.killReasons,
+  cleanModules: VerdictOutput.shape.cleanModules,
+  maxCommitmentNow: VerdictOutput.shape.maxCommitmentNow,
+  nextGate: VerdictOutput.shape.nextGate,
+  verdict: VerdictOutput.shape.verdict,
+  killScope: VerdictOutput.shape.killScope,
+  oneLiner: VerdictOutput.shape.oneLiner,
+  confidence: VerdictOutput.shape.confidence,
+});
+export type VerdictDecision = z.infer<typeof VerdictDecision>;
+
+export const VerdictPlan = z.object({
+  tests: z.array(CheapTest).describe("Exactly one test per risky assumption, in the same order"),
+  humanChecks: VerdictOutput.shape.humanChecks,
+  mondayPlan: VerdictOutput.shape.mondayPlan,
+});
+export type VerdictPlan = z.infer<typeof VerdictPlan>;
+
 export const HumanJudgement = z.object({
   checkId: z.string(),
   answer: z.enum(["agree", "disagree", "unsure"]),
