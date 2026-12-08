@@ -13,33 +13,38 @@ const C = { neon: "#6fff00", amber: "#ffb547", coral: "#ff5d73", sky: "#5ab8ff",
 export const RISK_SCORE: Record<string, number> = { none: 0, low: 1, medium: 2, high: 3, critical: 4 };
 export const RISK_COLOR: Record<string, string> = { none: C.muted, low: C.muted, medium: C.sky, high: C.amber, critical: C.coral };
 const VERDICT_ORDER: Verdict[] = ["go", "adapt", "test_first", "kill"];
-const VERDICT_COLOR: Record<Verdict, string> = { go: C.neon, adapt: C.sky, test_first: C.amber, kill: C.coral };
+const VERDICT_COLOR: Record<Verdict, string> = { go: C.cream, adapt: C.sky, test_first: C.amber, kill: C.coral };
 
-/** Go to kill as one track, with the verdict lit and a marker under it. */
-export function VerdictScale({ verdict }: { verdict: Verdict }) {
+/**
+ * Go to kill as one indicator. On phones it is a four-stop track with the
+ * verdict lit; on wide screens it turns into a ladder that also explains
+ * the stop the report landed on.
+ */
+export function VerdictScale({ verdict, reduce = false }: { verdict: Verdict; reduce?: boolean }) {
   const i = VERDICT_ORDER.indexOf(verdict);
   return (
-    <div className="w-full max-w-[520px]" aria-label={`Verdict: ${VERDICT_LABELS[verdict].label}`}>
-      <div className="grid grid-cols-4 gap-1">
-        {VERDICT_ORDER.map((v, k) => (
-          <motion.span
-            key={v}
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 0.1 + k * 0.08, duration: 0.5, ease }}
-            style={{ background: k === i ? VERDICT_COLOR[v] : C.line, transformOrigin: "left" }}
-            className={`rounded-full ${k === i ? "h-1.5" : "mt-px h-1"}`}
-          />
-        ))}
-      </div>
-      <div className="mt-3 grid grid-cols-4 gap-1 text-[13px]">
-        {VERDICT_ORDER.map((v, k) => (
-          <span key={v} className={k === i ? "font-semibold" : ""} style={{ color: k === i ? C.cream : C.muted }}>
-            {VERDICT_LABELS[v].label}
-          </span>
-        ))}
-      </div>
-    </div>
+    <ol className="grid grid-cols-4 gap-1.5 lg:grid-cols-1 lg:gap-0" aria-label={`Verdict scale, from go to kill. This report: ${VERDICT_LABELS[verdict].label}`}>
+      {VERDICT_ORDER.map((v, k) => {
+        const on = k === i;
+        return (
+          <li key={v} aria-current={on ? "step" : undefined} className={`flex flex-col gap-2.5 lg:flex-row lg:items-stretch lg:gap-4 lg:border-t lg:border-cream/10 lg:py-4 ${k === VERDICT_ORDER.length - 1 ? "lg:border-b" : ""}`}>
+            <motion.span
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.15 + k * 0.07, duration: 0.4, ease }}
+              style={{ background: on ? VERDICT_COLOR[v] : C.line, boxShadow: on ? `0 0 18px -2px ${VERDICT_COLOR[v]}` : undefined }}
+              className="block h-1.5 rounded-full lg:h-auto lg:w-1 lg:shrink-0"
+            />
+            <span className="min-w-0">
+              <span className={`block whitespace-nowrap text-[13px] sm:text-[14px] lg:text-[15px] ${on ? "font-semibold" : ""}`} style={{ color: on ? VERDICT_COLOR[v] : C.muted }}>
+                {VERDICT_LABELS[v].label}
+              </span>
+              {on && <span className="mt-1.5 hidden text-[14px] leading-snug text-cream-2 lg:block">{VERDICT_LABELS[v].explainer}</span>}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 

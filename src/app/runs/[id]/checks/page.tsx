@@ -1,7 +1,6 @@
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Nav } from "@/components/Nav";
-import { ChecksFlow } from "@/components/report/ChecksFlow";
+import { CachedChecksFlow } from "@/components/report/CachedReport";
 import { loadReport } from "@/lib/store";
 
 export const metadata = { title: "Local checks · Pre-Game" };
@@ -9,9 +8,7 @@ export const metadata = { title: "Local checks · Pre-Game" };
 async function Body({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ market?: string }> }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   const report = await loadReport(id);
-  const market = report?.markets.find((m) => m.market === sp.market) ?? report?.markets[0];
-  if (!report || !market) notFound();
-  return <ChecksFlow report={report} market={market} />;
+  return <CachedChecksFlow runId={id} server={report} market={sp.market} />;
 }
 
 export default function ChecksPage(props: { params: Promise<{ id: string }>; searchParams: Promise<{ market?: string }> }) {

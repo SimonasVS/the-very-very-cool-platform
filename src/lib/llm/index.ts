@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { dataDir } from "../data-dir";
 import { ClaudeLLM } from "./claude";
 import { CostTracker } from "./cost";
 import type { LLM } from "./types";
@@ -28,7 +29,7 @@ export function liveLLM(limitUsd = runSpendLimit(), signal?: AbortSignal): { llm
 /* (TOTAL_SPEND_LIMIT_USD) would be passed. Unset means no total cap.  */
 /* ------------------------------------------------------------------ */
 
-const LEDGER = path.join(process.cwd(), ".data", "spend.json");
+const LEDGER = dataDir("spend.json");
 
 export async function totalSpent(): Promise<number> {
   try {

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { cacheReport } from "@/lib/client/report-cache";
 import { apiFetch } from "@/lib/client/session";
 import { readSse } from "@/lib/client/sse";
 import type { HumanJudgement, MarketReport, Report } from "@/lib/domain/schema";
@@ -39,7 +40,7 @@ export function ChecksFlow({ report, market }: { report: Report; market: MarketR
       const res = await apiFetch(`/api/runs/${report.runId}/judgements`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ market: market.market, judgements: checks.map((h) => answers[h.id]) }),
+        body: JSON.stringify({ market: market.market, judgements: checks.map((h) => answers[h.id]), report }),
       });
       if (!res.ok || !res.body) {
         const j = await res.json().catch(() => ({}));
@@ -49,6 +50,7 @@ export function ChecksFlow({ report, market }: { report: Report; market: MarketR
         if (e.type === "stage") setBusy(e.message);
         if (e.type === "error") throw new Error(e.message);
         if (e.type === "done") {
+          cacheReport(e.report);
           router.push(`/runs/${report.runId}?market=${encodeURIComponent(market.market)}&from=${market.draftVerdict.verdict}`);
           return;
         }

@@ -7,9 +7,11 @@ import { jsonError, sseResponse } from "@/lib/http/sse";
 import { accessDenied, checkTotalBudget, DEFAULT_MODEL, hasLiveCredentials, liveLLM, recordSpend, runSpendLimit } from "@/lib/llm";
 import { RecordingLLM } from "@/lib/llm/recorded";
 import { MAX_MARKETS, runAnalysis, uniqueMarkets } from "@/lib/pipeline/run";
+import { dataDir } from "@/lib/data-dir";
 import { saveReport } from "@/lib/store";
 
-export const maxDuration = 800;
+/** 300 s is the most the free Vercel plan allows; longer runs are cut off there. */
+export const maxDuration = 300;
 
 /**
  * POST { profile, provenance } -> Server-Sent Events stream of the live run.
@@ -40,7 +42,7 @@ export async function POST(req: Request) {
       const report = await runAnalysis({ llm, tracker, profile, provenance, emit, mode: "live", runId });
       await saveReport(report);
       if (llm instanceof RecordingLLM) {
-        const dir = path.join(process.cwd(), ".data", "cassettes");
+        const dir = dataDir("cassettes");
         await fs.mkdir(dir, { recursive: true });
         await fs.writeFile(path.join(dir, `${report.runId}.cassette.json`), JSON.stringify(llm.cassette, null, 2));
       }
