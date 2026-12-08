@@ -22,7 +22,8 @@ export async function POST(req: Request) {
   if (!parsed.success) return jsonError(400, "The profile is not in the expected shape.", { issues: parsed.error.issues });
   const profile = parsed.data;
 
-  const gate = evaluateGate(profile);
+  const provenance = ProvenanceMap.safeParse(body?.provenance ?? {}).data ?? {};
+  const gate = evaluateGate(profile, provenance);
   if (!gate.canRun) return jsonError(422, "Some required information is missing.", { missing: gate.missingHardMinimum, missingFields: gate.missingHardMinimumFields, gate });
   if (profile.targetMarkets.length > MAX_MARKETS) return jsonError(422, `Analyse at most ${MAX_MARKETS} markets at a time.`);
   if (!hasLiveCredentials()) return jsonError(503, "The AI is not configured on this server yet. Try the recorded demo.");
@@ -30,7 +31,6 @@ export async function POST(req: Request) {
   const capped = await checkTotalBudget(limit);
   if (capped) return jsonError(503, capped);
 
-  const provenance = ProvenanceMap.safeParse(body?.provenance ?? {}).data ?? {};
   const { llm: live, tracker } = liveLLM(limit);
   const llm = process.env.RECORD_RUNS === "1" ? new RecordingLLM(live, DEFAULT_MODEL) : live;
   const runId = randomUUID();

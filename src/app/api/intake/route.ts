@@ -40,7 +40,7 @@ export async function POST(req: Request) {
   const { llm, tracker } = liveLLM(0.5);
   try {
     const result = await extractProfile(llm, pitch, files);
-    return Response.json({ ...result, gate: evaluateGate(result.profile), costUsd: tracker.cost.usd });
+    return Response.json({ ...result, gate: evaluateGate(result.profile, result.provenance), costUsd: tracker.cost.usd });
   } catch (err) {
     return jsonError(502, err instanceof Error ? err.message : "Could not read the description.");
   } finally {

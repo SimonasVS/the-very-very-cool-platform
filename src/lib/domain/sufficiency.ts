@@ -7,7 +7,7 @@
  * what makes it sharper (helpful). Missing helpful inputs do not block; they
  * become plain-language limitations shown next to the module's result.
  */
-import type { CompanyProfile, ModuleId } from "./schema";
+import type { CompanyProfile, ModuleId, ProvenanceMap } from "./schema";
 import { MODULE_IDS } from "./schema";
 
 type Check = {
@@ -33,6 +33,9 @@ export const CHECKS = {
   productForm: { key: "product.form", label: "Product type (physical, digital, service)", has: (p) => !!p.product.form },
   supplyChain: { key: "operations.supplyChain", label: "How you make and ship it", has: (p) => filled(p.operations.supplyChain) || p.operations.importsKeyInputs !== null },
   mustStaySame: { key: "entry.mustStaySame", label: "What must stay the same", has: (p) => p.entry.mustStaySame.length > 0 },
+  homeCountry: { key: "company.homeCountry", label: "Your home country", has: (p) => filled(p.company.homeCountry) },
+  maxLoss: { key: "decision.maxAffordableLoss", label: "The most you can afford to lose here", has: (p) => !!p.decision.maxAffordableLoss },
+  successTarget: { key: "decision.successLooksLike", label: "What success looks like in year 1", has: (p) => filled(p.decision.successLooksLike) },
   budget: { key: "scale.launchBudget", label: "Launch budget", has: (p) => !!p.scale.launchBudget },
 } satisfies Record<string, Check>;
 
@@ -48,6 +51,7 @@ export const MODULE_NEEDS: Record<ModuleId, ModuleNeeds> = {
   habit_fit: {
     required: [CHECKS.productDescription],
     helpful: [
+      { check: CHECKS.homeCountry, unlocks: "measure how far the new market is from home" },
       { check: CHECKS.homeHabit, unlocks: "compare home habits with local habits side by side" },
       { check: CHECKS.coreValue, unlocks: "check whether the reason people buy at home exists there" },
       { check: CHECKS.targetSegment, unlocks: "focus on the right local customers" },
@@ -67,6 +71,8 @@ export const MODULE_NEEDS: Record<ModuleId, ModuleNeeds> = {
       { check: CHECKS.industry, unlocks: "name the right local competitors" },
       { check: CHECKS.budget, unlocks: "compare entry modes against what you can afford" },
       { check: CHECKS.mustStaySame, unlocks: "see which entry modes protect what you cannot change" },
+      { check: CHECKS.maxLoss, unlocks: "size how much to commit before the tests pass" },
+      { check: CHECKS.successTarget, unlocks: "set kill lines that match your own target" },
     ],
   },
   regulation: {
@@ -89,6 +95,13 @@ export const MODULE_NEEDS: Record<ModuleId, ModuleNeeds> = {
   },
 };
 
+/** Fields that satisfy a check together (e.g. any price, any scale field). */
+const GROUPS: Record<string, string[]> = {
+  "pricing.homePrice": ["pricing.homePrice", "pricing.plannedLocalPrice"],
+  scale: ["scale.plannedLocations", "scale.plannedUnitsYear1", "scale.launchBudget"],
+  targetMarkets: ["targetMarkets"],
+};
+
 export type ModuleGate = {
   moduleId: ModuleId;
   status: "full" | "limited" | "blocked";
@@ -109,9 +122,19 @@ export type GateResult = {
   modules: ModuleGate[];
 };
 
-export function evaluateGate(p: CompanyProfile): GateResult {
-  const missingHard = HARD_MINIMUM.filter((c) => !c.has(p));
-  const missingHardMinimum = missingHard.map((c) => c.label);
+/**
+ * `provenance` is optional. When given, a hard-minimum value the AI only
+ * guessed ("inferred") does not count until the user confirms it.
+ */
+export function evaluateGate(p: CompanyProfile, provenance: ProvenanceMap = {}): GateResult {
+  // Guessed = every recorded source for this check's fields is an AI inference.
+  const guessed = (c: Check) => {
+    const paths = GROUPS[c.key] ?? [c.key];
+    const sources = Object.entries(provenance).filter(([k]) => paths.some((g) => k === g || k.startsWith(`${g}.`)));
+    return sources.length > 0 && sources.every(([, v]) => v === "inferred");
+  };
+  const missingHard = HARD_MINIMUM.filter((c) => !c.has(p) || guessed(c));
+  const missingHardMinimum = missingHard.map((c) => (c.has(p) ? `${c.label} (confirm our guess)` : c.label));
 
   let total = 0;
   let have = 0;

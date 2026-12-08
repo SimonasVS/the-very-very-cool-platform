@@ -35,17 +35,19 @@ Code map:
 - `src/lib/pipeline/`: intake, research, modules and verdict, orchestration
 - `src/lib/llm/`: Claude client, spend tracker with a per-run limit, record and replay
 - `src/app/api/`: HTTP endpoints
+- `docs/ux-structure.md`: screens, flow and states for the front end
 
 ## API
 
 | Endpoint | What it does |
 |---|---|
 | `POST /api/intake` (form data: `pitch`, `files`) | Pre-fills a profile from a description and documents (PDF, CSV, TXT, images), with where each value came from |
-| `POST /api/gate` `{ profile }` | Which analyses can run, which are limited, and what to add. No AI call |
-| `POST /api/runs` `{ profile, provenance }` | Starts a run. Server-Sent Events: `stage`, `finding`, `module`, `blocked`, `verdict`, `cost`, `done`, `error`. Returns 422 with the missing fields if the input is insufficient |
+| `POST /api/gate` `{ profile, provenance? }` | Which analyses can run, which are limited, and what to add. AI guesses for required fields must be confirmed. No AI call |
+| `GET /api/meta` | Labels, explainers and option lists for every id, limits, and demo cases |
+| `POST /api/runs` `{ profile, provenance }` | Starts a run. Server-Sent Events: `run_started`, `stage`, `progress`, `finding`, `module_start`, `module`, `module_failed`, `blocked`, `verdict`, `cost`, `done` (with the full report), `error`. A failed module or market does not stop the rest. Returns 422 with the missing fields if the input is insufficient |
 | `GET /api/runs/:id` | The saved report |
 | `POST /api/runs/:id/judgements` `{ market, judgements }` | The three human answers. Streams the final verdict |
-| `GET /api/demo/:case` | Replays a recorded real run (free). Case: `starbucks-au-2000` |
+| `GET /api/demo/:case?pace=ms` | Replays a recorded real run (free). Case: `starbucks-au-2000`. `pace=0` skips straight through |
 
 ## Develop
 

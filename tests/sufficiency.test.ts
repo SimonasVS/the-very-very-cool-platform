@@ -43,6 +43,13 @@ describe("input sufficiency gate", () => {
     expect(g.modules.find((m) => m.moduleId === "operations")!.status).toBe("blocked");
   });
 
+  it("does not let an unconfirmed AI guess satisfy a required field", () => {
+    const g = evaluateGate(fullProfile(), { "pricing.plannedLocalPrice": "inferred", "pricing.homePrice": "inferred" });
+    expect(g.canRun).toBe(false);
+    expect(g.missingHardMinimum).toEqual(["Your price (at home or planned locally) (confirm our guess)"]);
+    expect(evaluateGate(fullProfile(), { "pricing.homePrice": "user", "pricing.plannedLocalPrice": "inferred" }).canRun).toBe(true);
+  });
+
   it("treats 'undecided' as a valid entry answer", () => {
     const p = fullProfile();
     p.entry.mode = "undecided";

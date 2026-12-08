@@ -92,6 +92,13 @@ export const CompanyProfile = z.object({
     annualRevenueHome: Money.nullable().default(null),
     notes: z.string().default(""),
   }).prefault({}),
+  /** The decision this analysis feeds, so commitments and kill lines fit the founder's real situation. */
+  decision: z.object({
+    maxAffordableLoss: Money.nullable().default(null).describe("The most the company can lose on this market without serious harm"),
+    decideBy: z.string().default("").describe("When the go or no-go decision must be made"),
+    successLooksLike: z.string().default("").describe("What success means in year 1, e.g. a revenue or share target"),
+    knownCompetitors: z.string().default(""),
+  }).prefault({}),
   /** The founder's own theory of why it will work there. Gold for the critic. */
   whyItWillWork: z.string().default(""),
 });
@@ -262,6 +269,7 @@ export const VerdictOutput = z.object({
         severity: z.enum(["medium", "high", "critical"]),
         evidenceState: z.enum(["confirmed_risk", "unverified"]).describe("confirmed_risk = evidence shows it is false; unverified = we do not know yet"),
         evidenceIds: z.array(z.string()),
+        rogersAttribute: z.enum(["relativeAdvantage", "compatibility", "complexity", "trialability", "observability"]).describe("The Rogers attribute this assumption most threatens"),
         test: CheapTest,
       }),
     )
@@ -286,6 +294,16 @@ export const VerdictOutput = z.object({
     )
     .describe("Exactly 3 judgement calls for a person with local knowledge"),
   cleanModules: z.array(z.enum(MODULE_IDS)).describe("Modules with no material risk"),
+  mondayPlan: z
+    .array(
+      z.object({
+        action: z.string().describe("Starts with a verb, doable this week"),
+        owner: z.string().describe("A role, e.g. 'founder', 'local contact'"),
+        dueInDays: z.number(),
+        spend: z.string().describe("Money to spend on it this week, or 'none'"),
+      }),
+    )
+    .describe("3 to 5 actions for the next 7 days, in order"),
   maxCommitmentNow: z.string().describe("The most the company should commit before the first tests pass, e.g. 'one pop-up, no leases'"),
   nextGate: z.string().describe("What must be true, measured by which tests, before committing more"),
   verdict: z.enum(VERDICTS),

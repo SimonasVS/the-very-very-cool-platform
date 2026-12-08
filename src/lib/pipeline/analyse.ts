@@ -106,11 +106,13 @@ Then:
    - Measure behaviour (pre-orders, paid trials, repeat visits), not stated intent. Name the sample and the place.
    - Give a cost range in the target market's currency that is a small fraction of the launch budget, a duration, a success metric with a number, a kill criterion with a number, and a local benchmark where one exists.
    - Where young customers matter, say how to count their online verdict during the test (posts and sentiment ratio within 7 to 14 days).
+   - Name the Rogers attribute each assumption most threatens.
 3. List adaptations (4Ps type each) if any are already clear.
 4. Write exactly 3 human checks with ids "h1", "h2", "h3": the judgement calls a person with local knowledge must make, each tied to one risky assumption.
 5. List modules with no material risk in cleanModules.
-6. Say the most the company should commit now, before the tests pass, and the next gate: what must be proven before committing more.
-7. Only then decide the verdict, by the state of the evidence, in this order of precedence:
+6. Say the most the company should commit now, before the tests pass, and the next gate: what must be proven before committing more. If the profile gives a maximum affordable loss, keep the commitment and the test costs well inside it; if it gives a success target or a decision date, tie the kill lines and the plan to them.
+7. Write the Monday plan: 3 to 5 actions for the next 7 days, in order, each with an owner role and what to spend.
+8. Only then decide the verdict, by the state of the evidence, in this order of precedence:
    - kill: a critical risk is confirmed by evidence and no affordable fix exists. Say whether the plan or scale should die (this_plan) or the market itself (this_market), and why in killReasons.
    - test_first: at least one critical or high assumption is still unverified; run the cheap tests before committing to scale.
    - adapt: the risks are known and the changes that fix them are clear; name them in adaptations.

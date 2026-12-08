@@ -16,6 +16,7 @@ export const fullProfile = () =>
     entry: { mode: "export_distributor", mustStaySame: ["brand_name"] },
     customers: { homeSegment: "Office workers", targetSegment: "Young office workers", homeUsageHabit: "Lunch drink" },
     operations: { supplyChain: "Bottled in Vilnius", importsKeyInputs: false },
+    decision: { maxAffordableLoss: { amount: 20000, currency: "EUR", unit: "total" }, decideBy: "June", successLooksLike: "1,000 repeat buyers" },
   });
 
 export const moduleOut = (risk: ModuleOutput["riskLevel"] = "medium"): ModuleOutput => ({
@@ -40,6 +41,7 @@ export const verdictOut = (verdict: VerdictOutput["verdict"] = "test_first"): Ve
       severity: "high",
       evidenceState: "unverified",
       evidenceIds: ["m1-2", "ghost"],
+      rogersAttribute: "compatibility",
       test: {
         name: "Fake door",
         prototypeType: "role",
@@ -60,6 +62,7 @@ export const verdictOut = (verdict: VerdictOutput["verdict"] = "test_first"): Ve
   killReasons: [],
   humanChecks: ["h1", "h2", "h3"].map((id) => ({ id, question: `Q ${id}`, whyAICannotJudge: "w", whoToAsk: "x", relatedAssumption: "People will pay" })),
   cleanModules: [],
+  mondayPlan: [{ action: "Book a tasting panel", owner: "founder", dueInDays: 3, spend: "none" }],
   maxCommitmentNow: "One distributor trial",
   nextGate: "Test 1 passes",
   verdict,
