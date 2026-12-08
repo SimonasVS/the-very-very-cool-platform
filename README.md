@@ -15,6 +15,8 @@ An AI analyst that checks whether your product fits a new country's habits, give
 [![Vitest](https://img.shields.io/badge/tested_with-Vitest-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev)
 [![CoFoundry hackathon](https://img.shields.io/badge/CoFoundry-challenge_I4-6fff00)](#-the-challenge)
 
+**[Try it live: pre-game-gray.vercel.app](https://pre-game-gray.vercel.app)**
+
 [What it does](#-what-it-does) · [See it](#-see-it-in-action) · [How it works](#-how-it-works) · [Theory](#-theory-built-in) · [Quick start](#-quick-start) · [API](#-api)
 
 </div>

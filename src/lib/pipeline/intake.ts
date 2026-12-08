@@ -9,24 +9,45 @@ import { z } from "zod";
 import { CompanyProfile, type ProvenanceMap } from "../domain/schema";
 import type { ContextBlock, LLM } from "../llm/types";
 
-const ExtractionOutput = z.object({
-  profile: CompanyProfile,
-  fromFiles: z.array(z.string()).describe("Dot paths of fields filled from the uploaded files, e.g. 'pricing.unitCost'"),
+const P = CompanyProfile.shape;
+const paths = {
+  fromFiles: z.array(z.string()).describe("Dot paths of fields you filled from the uploaded files, e.g. 'pricing.unitCost'"),
   inferred: z.array(z.string()).describe("Dot paths of fields you guessed rather than read; keep this honest"),
-  followUps: z
-    .array(
-      z.object({
-        fieldPath: z.string().describe("Dot path of the profile field the answer fills, e.g. 'pricing.unitCost'"),
-        question: z.string().describe("Short, plain question"),
-        inputType: z.enum(["text", "number", "money", "single_choice", "multi_choice"]),
-        options: z.array(z.string()).describe("Choices for single_choice or multi_choice, else empty"),
-        why: z.string().describe("One line: what this unlocks in the analysis"),
-      }),
-    )
-    .describe("Up to 3 questions that would most improve the analysis"),
+};
+
+/**
+ * The profile is extracted in two calls that run side by side. One schema for
+ * the whole profile is too large for the API's structured-output grammar.
+ */
+const ExtractionPlan = z.object({
+  company: P.company,
+  product: P.product,
+  targetMarkets: P.targetMarkets,
+  pricing: P.pricing,
+  scale: P.scale,
+  entry: P.entry,
+  ...paths,
 });
 
-export type FollowUp = z.infer<typeof ExtractionOutput>["followUps"][number];
+const FollowUpItem = z.object({
+  fieldPath: z.string().describe("Dot path of the profile field the answer fills, e.g. 'pricing.unitCost'"),
+  question: z.string().describe("Short, plain question"),
+  inputType: z.enum(["text", "number", "money", "single_choice", "multi_choice"]),
+  options: z.array(z.string()).describe("Choices for single_choice or multi_choice, else empty"),
+  why: z.string().describe("One line: what this unlocks in the analysis"),
+});
+
+const ExtractionContext = z.object({
+  customers: P.customers,
+  operations: P.operations,
+  financials: P.financials,
+  decision: P.decision,
+  whyItWillWork: P.whyItWillWork,
+  ...paths,
+  followUps: z.array(FollowUpItem).describe("Up to 3 questions about anything missing from the whole plan that would most improve the analysis"),
+});
+
+export type FollowUp = z.infer<typeof FollowUpItem>;
 
 export type UploadedFile = { name: string; mediaType: string; base64: string };
 
@@ -77,16 +98,17 @@ export function filesToContext(files: UploadedFile[]): { blocks: ContextBlock[];
 
 export async function extractProfile(llm: LLM, pitch: string, files: UploadedFile[]): Promise<IntakeResult> {
   const { blocks, skipped } = filesToContext(files);
-  const out = await llm.structured({
-    system:
-      "You turn a founder's description of their business and expansion plan, plus any attached documents, into a structured profile. Read numbers exactly from the documents. Do not invent numbers: leave a field null or empty when it is not given. Mark anything you guessed in 'inferred'.",
-    context: blocks,
-    task: `Founder's description:\n"""\n${pitch}\n"""\n\nFill the profile.`,
-    schema: ExtractionOutput,
-    effort: "low",
-    label: "intake",
-  });
-  return { profile: out.profile, provenance: buildProvenance(out.profile, out.fromFiles, out.inferred), followUps: out.followUps.slice(0, 3), skippedFiles: skipped };
+  const system =
+    "You turn a founder's description of their business and expansion plan, plus any attached documents, into a structured profile. Read numbers exactly from the documents. Do not invent numbers: leave a field null or empty when it is not given. Mark anything you guessed in 'inferred'.";
+  const task = `Founder's description:\n"""\n${pitch}\n"""\n\n`;
+  const [a, b] = await Promise.all([
+    llm.structured({ system, context: blocks, task: task + "Fill the company, product, markets, pricing, scale and entry parts of the profile.", schema: ExtractionPlan, effort: "low", label: "intake" }),
+    llm.structured({ system, context: blocks, task: task + "Fill the customers, operations, financials, decision and why-it-will-work parts of the profile, and list the follow-up questions.", schema: ExtractionContext, effort: "low", label: "intake:context" }),
+  ]);
+  const { fromFiles: fa, inferred: ia, ...partA } = a;
+  const { fromFiles: fb, inferred: ib, followUps, ...partB } = b;
+  const profile = CompanyProfile.parse({ ...partA, ...partB });
+  return { profile, provenance: buildProvenance(profile, [...fa, ...fb], [...ia, ...ib]), followUps: followUps.slice(0, 3), skippedFiles: skipped };
 }
 
 /** Every filled leaf field gets a source: file, inferred, or (default) what the user said. */

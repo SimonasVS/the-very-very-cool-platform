@@ -1,0 +1,1451 @@
+{
+  "recordedAt": "2026-12-08T09:15:20.718Z",
+  "model": "claude-opus-5-5",
+  "calls": {
+    "m1:research": [
+      {
+        "text": "## Cultural fit and habits\n- German shoppers in this period ",
+        "citations": []
+      },
+      {
+        "text": "were used to shopping at several stores for different kinds of products",
+        "citations": []
+      },
+      {
+        "text": ", which works directly against a \"one trip for everything\" promise.\n- Door greeters do not match local manners: one account notes that ",
+        "citations": []
+      },
+      {
+        "text": "Germans typically do not greet strangers",
+        "citations": []
+      },
+      {
+        "text": ".\n- Quality counts as much as price, and Aldi already owned that position: it ",
+        "citations": []
+      },
+      {
+        "text": "had a reputation for offering low-priced but high-quality merchandise",
+        "citations": []
+      },
+      {
+        "text": ".\n- Late-night shopping, which drives the US habit, was not a German habit because it was illegal: before the 1996 reform, ",
+        "citations": []
+      },
+      {
+        "text": "shops were generally closed at 18.30",
+        "citations": []
+      },
+      {
+        "text": " (the source gives this in German).\n- Unknown: I found no source from the period on car use for grocery trips, average basket size or how often Germans shopped each week. A diary study should answer this before any format decision.\n\n## Prices and willingness to pay\n- Germans were used to very low grocery prices: hard discounters such as Aldi and Lidl ",
+        "citations": []
+      },
+      {
+        "text": "accounted for 22% of food retail sales in Germany in 1997, and operate with very low margins",
+        "citations": []
+      },
+      {
+        "text": ".\n- Food retail made very little money: ",
+        "citations": []
+      },
+      {
+        "text": "profit margins range from 0.5 percent to 1 percent which is one of the lowest profit margins in Europe",
+        "citations": []
+      },
+      {
+        "text": ". That leaves almost no room to undercut local supermarkets on a 150 DEM basket.\n- The market was barely growing: ",
+        "citations": []
+      },
+      {
+        "text": "in the 1990s, retail market growth averaged 0.3% per year",
+        "citations": []
+      },
+      {
+        "text": ", so new sales would mostly have to be taken from existing rivals.\n- Unknown: I found no real DEM prices from 1997 for a standard weekly basket at Aldi, Lidl or a hypermarket. The planned 150 DEM figure is untested, and a price check across 50 everyday items is needed before anyone claims \"lowest prices\".\n\n## Local competitors and attitude to foreign brands\n- The leading food retailers in 1995 were ",
+        "citations": []
+      },
+      {
+        "text": "Tenglemann (Germany) $29.5 2 2 Rewe Zentrale AG (Germany) $27.2 … 4 7 Aldi (Germany) $20.9 … 7 20 Edeka Zentrale AG (Germany) $17.9",
+        "citations": []
+      },
+      {
+        "text": " (sales in billions of USD).\n- One case study puts the top five shares at ",
+        "citations": []
+      },
+      {
+        "text": "Metro (19.7%), Rewe (13.6%), Edeka / AVA (12.7%), Aldi (10.1%) and Tengelmann (7.6%) - account for 63% market",
+        "citations": []
+      },
+      {
+        "text": ". The exact year is not stated.\n- The discount segment was entirely home-grown: ",
+        "citations": []
+      },
+      {
+        "text": "the leading four discounters (Aldi, Lidl, Tangelmann and Rewe) are all German in origin",
+        "citations": []
+      },
+      {
+        "text": ".\n- Aldi had made own-label products category leaders: ",
+        "citations": []
+      },
+      {
+        "text": "Aldi's Tandil laundry detergent led the German market in volume in the early 1990s",
+        "citations": []
+      },
+      {
+        "text": ".\n- Hypermarkets were already a crowded format: the market had ",
+        "citations": []
+      },
+      {
+        "text": "more broad based hypermarket operators offering around 20,000 product lines in fully serviced large store formats",
+        "citations": []
+      },
+      {
+        "text": ".\n\n## Foreign brands that entered before\n- Toys \"R\" Us was the closest US big-box example: ",
+        "citations": []
+      },
+      {
+        "text": "During 1987, the year in which the Toys \"R\" Us international division moved into the black, the company opened four stores in as many German cities",
+        "citations": []
+      },
+      {
+        "text": ".\n- The Toys \"R\" Us entry hit resistance. One summary says ",
+        "citations": []
+      },
+      {
+        "text": "there was political resistance to their large store model and selling non-toy items, showing foreign competition could be blocked",
+        "citations": []
+      },
+      {
+        "text": ", and that ",
+        "citations": []
+      },
+      {
+        "text": "Germany lacked this local guidance",
+        "citations": []
+      },
+      {
+        "text": " (meaning a local partner like the one it had in Japan).\n- Marks & Spencer had only just arrived: ",
+        "citations": []
+      },
+      {
+        "text": "In late 1996 the first M&S store in Germany opened in Cologne",
+        "citations": []
+      },
+      {
+        "text": ". No result was yet available in 1997.\n\n## Rules and regulation\n- From 1 November 1996, shops could open ",
+        "citations": []
+      },
+      {
+        "text": "Monday to Friday between 6 and 20, on Saturdays generally from 6 to 16",
+        "citations": []
+      },
+      {
+        "text": " (translated from German), and were closed on Sundays. Late-evening and overnight opening is illegal.\n- The Rabattgesetz limited discounts: ",
+        "citations": []
+      },
+      {
+        "text": "the discount for cash payment could not exceed 3% of the price of the goods",
+        "citations": []
+      },
+      {
+        "text": " (translated). That restricts US-style promotions.\n- The Zugabeverordnung allowed free extras only if they were ",
+        "citations": []
+      },
+      {
+        "text": "\"trivial items\" - like pens under one mark or balloons printed with advertising",
+        "citations": []
+      },
+      {
+        "text": " (translated).\n- Large stores face planning restrictions: under § 11(3) of the BauNVO (building use regulation), harmful effects on the area are ",
+        "citations": []
+      },
+      {
+        "text": "generally assumed if the floor area of the business exceeds 1,200 m²",
+        "citations": []
+      },
+      {
+        "text": " (translated). This makes it hard to build new very large out-of-town sites.\n- The 1991 Packaging Ordinance ",
+        "citations": []
+      },
+      {
+        "text": "was the first set of rules to make producers responsible for disposing of their products",
+        "citations": []
+      },
+      {
+        "text": " (translated). This adds packaging and recycling costs to the supply chain.\n\n## Operations and logistics\n- Labour rules differ from home: ",
+        "citations": []
+      },
+      {
+        "text": "the German retail sector relies heavily on skilled and semi-skilled labor, about a quarter of which are unionized",
+        "citations": []
+      },
+      {
+        "text": ". Importing US service rules unchanged is a labour-relations risk as well as a cultural one.\n- Hard discounters run a much leaner range: ",
+        "citations": []
+      },
+      {
+        "text": "hard discounters offer between 600 and 700 very low margin products",
+        "citations": []
+      },
+      {
+        "text": ". That gives them buying and logistics scale per item that a broad-range store cannot match.\n- Opening hours cap usable store time at about 72 hours a week (my calculation from the legal hours above). Fixed costs per hour of trading are therefore higher than in a 24-hour US store (reasoning).\n- Unknown: I found no 1997 data on supplier terms, distribution centres or the condition of the hypermarkets available to buy. Before closing a deal, a site-by-site audit of each target's stores and logistics is essential.\n\n## Young customers and online sentiment\n- Unknown: I found no evidence on how young Germans felt about American retail brands in 1997. Consumer internet use was in its infancy, so there was no meaningful online sentiment to track. Youth reaction would have to be tested in person, for example through pop-ups or student panels.\n\n## Evidence against our concerns\n- The law was moving towards longer hours: ",
+        "citations": []
+      },
+      {
+        "text": "In June 1996, the German Parliament finally gave in to pressure from both business and consumers and relaxed (das Ladenschlussgesetz)",
+        "citations": []
+      },
+      {
+        "text": ". That suggests unmet demand for more convenient shopping times.\n- Longer trading hours seemed to pay off where allowed: on exceptional Sunday openings, shops ",
+        "citations": []
+      },
+      {
+        "text": "reported sales proceeds from Sunday's short shopping spree as much as 20 percent higher than on a normal workday",
+        "citations": []
+      },
+      {
+        "text": ".\n- A low-price positioning had a plausible fit: ",
+        "citations": []
+      },
+      {
+        "text": "the prevailing thinking was that Wal-Mart's philosophy of \"Everyday Low Prices\" should appeal culturally to thrifty and cost-conscious German shoppers",
+        "citations": []
+      },
+      {
+        "text": ".\n- Good acquisition targets existed: Wertkauf was described as ",
+        "citations": []
+      },
+      {
+        "text": "profitable, well-located, eighth-largest hypermarket operator in Germany. Good stores, decent management, $1.4 billion in annual sales.",
+        "citations": []
+      },
+      {
+        "text": " Buying existing sites also avoids the 1,200 m² planning hurdle for new builds (reasoning).",
+        "citations": []
+      },
+      {
+        "text": "␞",
+        "citations": []
+      }
+    ],
+    "m1:module:habit_fit": {
+      "headline": "The US one-stop, late-night, greeted shopping trip does not exist in 1997 Germany; Aldi already owns thrifty shoppers.",
+      "riskLevel": "high",
+      "cageDistance": "high",
+      "findings": [
+        {
+          "statement": "The core US ritual, one big evening or late-night trip, cannot happen here. Shops must close by 20:00 on weekdays and 16:00 on Saturdays, and they stay shut on Sundays. That leaves about 72 trading hours a week.",
+          "evidenceIds": [
+            "m1-4",
+            "m1-18",
+            "m1-25"
+          ],
+          "basis": "evidence",
+          "confidence": "high"
+        },
+        {
+          "statement": "German shoppers split their shopping across several stores by product type. A 'one trip for everything' promise answers a need they may not feel. Whether they shop weekly by car at all is unknown.",
+          "evidenceIds": [
+            "m1-1",
+            "m1-5"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "The thrifty shopper is already loyal to German hard discounters, and these shoppers judge quality as hard as price. Aldi and Lidl hold 22% of food sales. Aldi's own labels, such as Tandil detergent, lead their categories. Switching means giving up trusted own-label goods, not just changing store.",
+          "evidenceIds": [
+            "m1-3",
+            "m1-6",
+            "m1-12",
+            "m1-13"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "The named substitutes cover every trip type. Aldi and Lidl serve the cheap staples run. Rewe, Edeka and Tengelmann serve the neighbourhood supermarket trip. Metro and existing hypermarkets with about 20,000 lines already serve the big-range trip. A Supercenter is not a new format here.",
+          "evidenceIds": [
+            "m1-10",
+            "m1-11",
+            "m1-14"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "The American service rituals carry a different social meaning here. Door greeters clash with the norm of not greeting strangers. Bagging and scripted friendliness imposed on unionised staff risk reading as intrusive, not warm.",
+          "evidenceIds": [
+            "m1-2",
+            "m1-23"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        }
+      ],
+      "assumptionsAtRisk": [
+        {
+          "assumption": "German families will consolidate their weekly shopping into one big trip to our store.",
+          "whyRisky": "Multi-store shopping is the norm, and the legal hours remove the evening trip that drives US consolidation. Basket size and trip frequency are unknown.",
+          "severity": "critical",
+          "evidenceIds": [
+            "m1-1",
+            "m1-4",
+            "m1-5",
+            "m1-18"
+          ]
+        },
+        {
+          "assumption": "American-style greeters and service will feel friendly to German shoppers.",
+          "whyRisky": "Greeting strangers is not a local norm. Staff are partly unionised and may resist imposed service rules.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-2",
+            "m1-23"
+          ]
+        },
+        {
+          "assumption": "Lowest prices alone will pull thrifty Germans away from Aldi.",
+          "whyRisky": "Aldi pairs low prices with a quality reputation and loyal own-label buyers. A broad-range store cannot easily match its 600-700 item cost base.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-3",
+            "m1-13",
+            "m1-24"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "action": "Run a 4-week shopping diary study with about 200 households in Wertkauf catchment areas before refitting any store. Record trips, stores visited, basket spend, transport and time of day.",
+          "innovationType": "process",
+          "effort": "low",
+          "expectedImpact": "Shows whether a one-stop occasion exists and which trips the stores can realistically win, before the 95-store refit budget is spent.",
+          "conflictsWithMustStaySame": ""
+        },
+        {
+          "action": "Reposition the stores around the German shopping pattern. Pitch them as the reliable Saturday and after-work stock-up with tested quality, not a one-trip, late-night store. Drop door greeters and mandatory bagging.",
+          "innovationType": "position",
+          "effort": "medium",
+          "expectedImpact": "Removes the two biggest compatibility clashes and competes on the quality-plus-price terms Germans already use to judge Aldi.",
+          "conflictsWithMustStaySame": "customer_experience"
+        },
+        {
+          "action": "Keep the Wertkauf banner and German management on most stores for the first 2 years. Convert only 3-5 pilot stores to the Walmart format and service rules. Expand conversions only if those pilots beat unconverted stores on traffic and basket size.",
+          "innovationType": "paradigm",
+          "effort": "medium",
+          "expectedImpact": "Uses local know-how to reduce the cost of being foreign. Commitment then grows with evidence instead of betting all 95 stores at once.",
+          "conflictsWithMustStaySame": "brand_name, customer_experience"
+        }
+      ],
+      "earlyWarningSignal": "In converted stores, the number of shoppers rises after launch but basket size stays at the pre-conversion level. That pattern means people are cherry-picking promotions, not consolidating their shopping. Watch weekly basket size and trip counts per store in the first 3 months. Also watch staff and works-council complaints about greeting and service rules.",
+      "humanCheck": {
+        "question": "Would a typical German household near a Wertkauf store ever drop its Aldi run and local supermarket for one big trip here? Would being greeted at the door feel welcoming or odd?",
+        "whoToAsk": "Wertkauf store managers and works-council staff representatives, plus a small panel of regular Wertkauf shoppers interviewed in person."
+      }
+    },
+    "m1:module:price_wtp": {
+      "headline": "Walmart cannot reliably undercut Aldi and Lidl in a near-zero-margin German market; prove the price gap before spending $1.5bn.",
+      "riskLevel": "critical",
+      "cageDistance": "high",
+      "findings": [
+        {
+          "statement": "The price ladder is already set by German hard discounters. Aldi and Lidl held 22% of food retail sales in 1997 on very low margins, and Aldi is seen as low-priced and high-quality. 'Lowest prices' has to beat them, not just the supermarkets.",
+          "evidenceIds": [
+            "m1-6",
+            "m1-3",
+            "m1-12"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "No real 1997 DEM basket prices exist in the evidence, so we cannot compute the planned 150 DEM basket as a ratio to Aldi, Lidl or a hypermarket. The 'priced below local supermarkets' claim is untested.",
+          "evidenceIds": [
+            "m1-9"
+          ],
+          "basis": "evidence",
+          "confidence": "high"
+        },
+        {
+          "statement": "There is almost no margin to give away. Food retail earns 0.5 to 1 percent profit and the market grows about 0.3% a year. Every Mark of sales must be taken from rivals, and a price war cuts into a margin that barely exists.",
+          "evidenceIds": [
+            "m1-7",
+            "m1-8"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Walmart's scale advantage does not travel. Discounters stock 600 to 700 lines, which gives them more volume per item than a 20,000-line hypermarket. The legal limit of about 72 trading hours a week raises fixed cost per hour. Rules capping cash discounts at 3% and allowing only trivial free extras also limit US-style promotions.",
+          "evidenceIds": [
+            "m1-24",
+            "m1-25",
+            "m1-19",
+            "m1-20",
+            "m1-14"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Margin and break-even per store cannot be calculated because unit cost and gross margin are missing. With industry net margins of 0.5 to 1 percent, it is reasonable to expect that refit costs, US-style service staffing and a central US buying model could push 95 stores into losses for years.",
+          "evidenceIds": [
+            "m1-7",
+            "m1-26"
+          ],
+          "basis": "reasoning",
+          "confidence": "low"
+        }
+      ],
+      "assumptionsAtRisk": [
+        {
+          "assumption": "Our scale lets us undercut anyone on price in Germany.",
+          "whyRisky": "Aldi and Lidl already run lean ranges at very low margins, and German suppliers and buying volume belong to German chains. Walmart's US purchasing scale does not reach German suppliers on day one.",
+          "severity": "critical",
+          "evidenceIds": [
+            "m1-6",
+            "m1-24",
+            "m1-12",
+            "m1-13"
+          ]
+        },
+        {
+          "assumption": "German shoppers will switch for a lower price alone.",
+          "whyRisky": "Quality counts as much as price, and Aldi already owns 'cheap and good'. A small price gap without a quality reputation may not move shoppers.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-3",
+            "m1-30"
+          ]
+        },
+        {
+          "assumption": "Committing to 95 stores over 48 months is justified before demand and costs are proven.",
+          "whyRisky": "Store refits are sunk and hard to reverse. Supplier terms and the condition of target stores are unknown, and the market barely grows.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-8",
+            "m1-26"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "action": "Run a 50-item price check against Aldi, Lidl, Real and the target chains in three regions. Then quote landed costs from German suppliers for the same items before signing the second acquisition.",
+          "innovationType": "process",
+          "effort": "low",
+          "expectedImpact": "Shows whether a real, sustainable price gap exists and what it costs. This decides go or no-go for the larger commitment.",
+          "conflictsWithMustStaySame": ""
+        },
+        {
+          "action": "Stage the entry. Buy Wertkauf first, run its existing stores under German management with local buying for 12 to 18 months, and only then buy a second chain or rebrand.",
+          "innovationType": "paradigm",
+          "effort": "medium",
+          "expectedImpact": "Caps sunk capital to one chain while like-for-like sales, margin and price perception are measured.",
+          "conflictsWithMustStaySame": "brand_name (delays rebranding to Walmart) and customer_experience (keeps local service norms during the test)."
+        },
+        {
+          "action": "Reposition the offer from 'lowest prices' to 'broad range plus quality at fair prices'. Stop competing head-on with Aldi on the basket price.",
+          "innovationType": "position",
+          "effort": "low",
+          "expectedImpact": "Avoids a margin-destroying price war in a 0.5 to 1 percent margin market and competes where discounters are thin: range and one-stop breadth.",
+          "conflictsWithMustStaySame": "price_tier (drops the promise to be cheapest)."
+        }
+      ],
+      "earlyWarningSignal": "Gross margin falling while sales per store stay flat in the first two quarters after price cuts, or Aldi and Lidl matching prices within weeks. Watch weekly store margin reports and competitor price checks in the same catchments.",
+      "humanCheck": {
+        "question": "Would a thrifty German household actually drive past Aldi to a Walmart hypermarket for a few percent lower prices, or do they trust Aldi's quality too much to switch?",
+        "whoToAsk": "Store managers and category buyers at Wertkauf, plus a panel of German shoppers who use both Aldi and hypermarkets."
+      }
+    },
+    "m1:module:local_competition_entry": {
+      "headline": "Strong German incumbents, especially Aldi, own low price and quality; buying weak chains and imposing US rules looks likely to fail.",
+      "riskLevel": "critical",
+      "cageDistance": "high",
+      "findings": [
+        {
+          "statement": "Incumbents are large, concentrated and home-grown. The top five (Metro, Rewe, Edeka/AVA, Aldi, Tengelmann) hold about 63% of the market, and all four leading discounters are German.",
+          "evidenceIds": [
+            "m1-10",
+            "m1-11",
+            "m1-12"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Walmart's claimed right to win, the lowest price, is already owned locally. Hard discounters held 22% of food sales in 1997. Aldi is known for low price with high quality. Its own labels lead categories, like Tandil detergent. Sector margins of 0.5–1% leave almost no room to undercut.",
+          "evidenceIds": [
+            "m1-3",
+            "m1-6",
+            "m1-7",
+            "m1-13"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Germany has blocked US big-box entrants before. Toys \"R\" Us met political resistance to its large-store model. Unlike in Japan, it had no local guide. Marks & Spencer had only just opened, so there is no foreign success story to copy.",
+          "evidenceIds": [
+            "m1-15",
+            "m1-16",
+            "m1-17"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Buying existing chains is the right way in, because new stores over 1,200 m² face planning hurdles. Wertkauf looks like a sound target: profitable, well-located, decent management. But hypermarkets were already crowded, and the market grew only 0.3% a year. Every sale must be taken from a rival.",
+          "evidenceIds": [
+            "m1-8",
+            "m1-14",
+            "m1-21",
+            "m1-31"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Buying two chains at once, then running buying from the US and replacing local management, removes the local know-how that is Walmart's best defence against being an outsider. This is the same gap that hurt Toys \"R\" Us.",
+          "evidenceIds": [
+            "m1-16",
+            "m1-23",
+            "m1-26"
+          ],
+          "basis": "reasoning",
+          "confidence": "medium"
+        }
+      ],
+      "assumptionsAtRisk": [
+        {
+          "assumption": "Our scale lets us undercut every German grocer on a 150 DEM basket",
+          "whyRisky": "Aldi and Lidl run 600–700 items at very thin margins on 0.5–1% sector margins. Walmart's US scale does not transfer to German suppliers. No 1997 basket prices have been checked.",
+          "severity": "critical",
+          "evidenceIds": [
+            "m1-6",
+            "m1-7",
+            "m1-9",
+            "m1-24"
+          ]
+        },
+        {
+          "assumption": "German shoppers do not mind whether a store is American, and will switch from Aldi and their usual local chains",
+          "whyRisky": "The discount segment is entirely German, and Aldi's own labels are trusted. Political pushback against foreign big-box stores has happened before. We have no data on how Germans view US retail brands.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-12",
+            "m1-13",
+            "m1-16",
+            "m1-27"
+          ]
+        },
+        {
+          "assumption": "We can replace the acquired chains' management, buying and service rules with US head-office systems without losing what made them work",
+          "whyRisky": "Retail staff are partly unionised and skilled. Supplier terms and the state of the logistics are unknown. Central US buying cuts out local relationships.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-23",
+            "m1-26"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "action": "Buy only Wertkauf (21 stores) first, keep its German management and buying team, and run it as a learning platform for 18–24 months before any second acquisition.",
+          "innovationType": "paradigm",
+          "effort": "medium",
+          "expectedImpact": "Cuts capital at risk well below the US$1.5bn plan. Keeps local supplier and labour know-how. The second purchase then rests on proven unit economics.",
+          "conflictsWithMustStaySame": "customer_experience (if the German operating style is kept instead of US service rules)"
+        },
+        {
+          "action": "Run a 50-item price check across Aldi, Lidl and the target hypermarkets in 3 Wertkauf catchments. Then trial lower prices in 2 stores for 12 weeks, tracking basket, footfall and margin.",
+          "innovationType": "process",
+          "effort": "low",
+          "expectedImpact": "Shows whether \"lowest prices\" is credible against Aldi, and at what margin loss, before rebranding any store.",
+          "conflictsWithMustStaySame": ""
+        },
+        {
+          "action": "Reposition the offer as range plus quality at fair prices, not \"cheapest\". Drop greeters and bagging in pilot stores, and test German-brand and local-produce ranges against Aldi's quality reputation.",
+          "innovationType": "position",
+          "effort": "medium",
+          "expectedImpact": "Avoids a head-on price war Walmart likely cannot win. Removes service rituals that clash with local manners and union norms.",
+          "conflictsWithMustStaySame": "price_tier and customer_experience"
+        }
+      ],
+      "earlyWarningSignal": "Within 6 months of rebranding, same-store sales and basket counts at acquired stores fall or stay flat while gross margin drops. That means price cuts are not winning shoppers from Aldi and Lidl. Watch the weekly store P&Ls, and price matches by Aldi and the local chains near pilot stores.",
+      "humanCheck": {
+        "question": "Will German shoppers and suppliers trust an American-run hypermarket enough to switch from Aldi and their usual chains, or will being foreign plus US service rules trigger rejection?",
+        "whoToAsk": "Wertkauf's current store managers and works council, plus 2–3 senior German food suppliers' key-account managers"
+      }
+    },
+    "m1:module:genz_signal": {
+      "headline": "In 1997 there is no online chatter to read, so young Germans' verdict must be tested in person before rolling out 95 stores.",
+      "riskLevel": "medium",
+      "cageDistance": "medium",
+      "findings": [
+        {
+          "statement": "There is no evidence on how young Germans felt about American retail brands in 1997. Consumer internet use was in its infancy, so there is no online sentiment to track. Any youth verdict has to be gathered face to face.",
+          "evidenceIds": [
+            "m1-27"
+          ],
+          "basis": "evidence",
+          "confidence": "high"
+        },
+        {
+          "statement": "In 1997, a first-week verdict would spread through word of mouth, school and university circles, and local newspapers rather than social posts. That is slower than today but harder for Walmart to monitor. Sales reports from the acquired stores would likely be the first hard signal, arriving weeks late.",
+          "evidenceIds": [
+            "m1-27"
+          ],
+          "basis": "reasoning",
+          "confidence": "medium"
+        },
+        {
+          "statement": "The most visible 'American' touches are the easiest for young people to mock. Door greeters clash with local manners, where strangers are typically not greeted. A greeter is exactly the detail people retell as an anecdote.",
+          "evidenceIds": [
+            "m1-2"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Thrifty young shoppers already have a trusted local benchmark. Aldi is known for low prices with high quality, and its own-label goods lead categories. A Walmart price claim will be judged against Aldi, not against US memories.",
+          "evidenceIds": [
+            "m1-3",
+            "m1-6",
+            "m1-13"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Young shoppers may welcome longer hours, because the 1996 law change suggests demand for more convenient times. But the law still bans late-evening and Sunday trading, so Walmart cannot offer the late-night trips that define its US format.",
+          "evidenceIds": [
+            "m1-18",
+            "m1-28",
+            "m1-29"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        }
+      ],
+      "assumptionsAtRisk": [
+        {
+          "assumption": "Young German shoppers will see American-style friendly service as a plus, as US shoppers do.",
+          "whyRisky": "Greeting strangers is not local custom. Unionised, skilled staff may also resent imposed scripts, which shows in how service feels at the till.",
+          "severity": "medium",
+          "evidenceIds": [
+            "m1-2",
+            "m1-23"
+          ]
+        },
+        {
+          "assumption": "Being cheapest is enough to win cost-conscious young households.",
+          "whyRisky": "Aldi already owns 'cheap and good quality'. Margins are 0.5 to 1 percent, so there is little room to be visibly cheaper. If quality looks lower, the verdict will be 'worse Aldi'.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-3",
+            "m1-7",
+            "m1-13"
+          ]
+        },
+        {
+          "assumption": "We will hear quickly if early customers dislike the format.",
+          "whyRisky": "There are no online channels to watch in 1997, so negative word of mouth can harden before it shows in sales.",
+          "severity": "medium",
+          "evidenceIds": [
+            "m1-27"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "action": "Run student panels and a two-week pop-up trial in two acquired Wertkauf stores. Test greeters on versus off and bagging on versus off, then interview under-30 shoppers at exit before refitting the other stores.",
+          "innovationType": "process",
+          "effort": "low",
+          "expectedImpact": "Tells you which American service touches are liked or ridiculed before they are rolled out to 95 stores.",
+          "conflictsWithMustStaySame": "customer_experience (only if the test shows the US service rules must change)"
+        },
+        {
+          "action": "Drop scripted door greeting and replace it with staff who are visible and available in the aisles. Keep friendliness but use German manners.",
+          "innovationType": "product",
+          "effort": "low",
+          "expectedImpact": "Removes the most mockable detail and lowers friction with unionised staff.",
+          "conflictsWithMustStaySame": "customer_experience"
+        },
+        {
+          "action": "Position the store on 'Aldi-level prices plus far more choice in one trip within legal hours', backed by published side-by-side price and quality comparisons on own-label staples.",
+          "innovationType": "position",
+          "effort": "medium",
+          "expectedImpact": "Gives thrifty young shoppers a reason to switch that does not depend on late-night opening or beating Aldi on every item.",
+          "conflictsWithMustStaySame": ""
+        }
+      ],
+      "earlyWarningSignal": "Watch local newspaper coverage and letters pages in the towns of the first refitted stores, along with exit-interview comments from under-30 shoppers in the first two weeks. Jokes about greeters or 'American' service, or remarks that 'Aldi is cheaper', are the first sign the verdict is turning.",
+      "humanCheck": {
+        "question": "Will young Germans in 1997 treat greeters and bagging as a fun American novelty worth a visit, or as intrusive and silly enough to keep them away?",
+        "whoToAsk": "Long-serving Wertkauf store managers and floor staff, plus a small panel of German university students in a Wertkauf town."
+      }
+    },
+    "m1:module:regulation": {
+      "headline": "German law blocks late-night trading, limits promotions and big new stores, so the US format cannot arrive unchanged.",
+      "riskLevel": "high",
+      "cageDistance": "high",
+      "findings": [
+        {
+          "statement": "Opening hours are fixed by law: Monday to Friday 6 to 20, Saturday usually 6 to 16, closed Sunday. Late-evening and overnight trading is illegal. The evening and late-night shop that drives the US habit cannot happen. Usable trading time is about 72 hours a week, so fixed costs per trading hour are higher than in a 24-hour US store.",
+          "evidenceIds": [
+            "m1-18",
+            "m1-4",
+            "m1-25"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "US-style price promotions are restricted. The Rabattgesetz caps cash discounts at 3%. The Zugabeverordnung allows free extras only if they are trivial items. Coupons, gifts with purchase and loud discount events need legal review before use. 'Everyday low prices' fits this rule set better than promotions, but only if the base prices really are lower.",
+          "evidenceIds": [
+            "m1-19",
+            "m1-20",
+            "m1-30"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Building new big stores is hard. Under BauNVO §11(3), stores over 1,200 m² are presumed to harm their area. That blocks new out-of-town supercenters. Buying existing hypermarkets gets around this for those sites. But it ties the network to whatever sites the two chains already hold, and enlarging or relocating them reopens the planning question.",
+          "evidenceIds": [
+            "m1-21",
+            "m1-31"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Foreign big-box retailers have met political resistance before. Toys 'R' Us faced opposition to its large-store model and to selling non-toy items, and lacked local guidance. Expect incumbents and local authorities to use planning and competition rules against a US entrant.",
+          "evidenceIds": [
+            "m1-16",
+            "m1-15"
+          ],
+          "basis": "evidence",
+          "confidence": "low"
+        },
+        {
+          "statement": "Other rules add cost to the supply chain and to service rules. The 1991 Packaging Ordinance makes the trade responsible for packaging disposal. About a quarter of retail staff are unionised, so imposing US service rules unchanged carries labour-relations risk. The evidence list shows no foreign-ownership limits or import barriers. With local sourcing, those look like a lower concern, but nobody has checked.",
+          "evidenceIds": [
+            "m1-22",
+            "m1-23"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        }
+      ],
+      "assumptionsAtRisk": [
+        {
+          "assumption": "German families will shop with us in the evening and late at night, as US families do.",
+          "whyRisky": "It is illegal after 20:00 on weekdays and 16:00 on Saturdays. The 1996 reform shows demand for more hours, but the law, not shoppers, sets the limit.",
+          "severity": "critical",
+          "evidenceIds": [
+            "m1-18",
+            "m1-4",
+            "m1-28"
+          ]
+        },
+        {
+          "assumption": "We can grow past the acquired stores by building new supercenters wherever the catchment is good.",
+          "whyRisky": "Planning rules presume harm above 1,200 m², and Toys 'R' Us shows political resistance to big foreign formats is real.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-21",
+            "m1-16"
+          ]
+        },
+        {
+          "assumption": "The US promotional toolkit (deep discounts, giveaways, rollbacks) can be used to win traffic.",
+          "whyRisky": "Discount and free-gift laws cap cash discounts at 3% and allow only trivial free items, so many US tactics are unlawful as designed.",
+          "severity": "medium",
+          "evidenceIds": [
+            "m1-19",
+            "m1-20"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "action": "Commission German retail and planning counsel to audit every acquired site's permitted use, floor area and extension rights, and to vet every planned promotion against the Rabattgesetz and Zugabeverordnung, before the second acquisition closes.",
+          "innovationType": "process",
+          "effort": "medium",
+          "expectedImpact": "Shows which of the 95 stores can actually be run as supercenters, and avoids lawsuits from competitors over promotions in the first year.",
+          "conflictsWithMustStaySame": ""
+        },
+        {
+          "action": "Rebuild the convenience promise around legal hours: 6 a.m. openings for commuters, full use of the 20:00 weekday close and Saturday mornings. Drop late-night trading from the pitch and from the cost model.",
+          "innovationType": "position",
+          "effort": "low",
+          "expectedImpact": "Keeps a 'more convenient than the local shop' story without breaking the law, and sets realistic sales-per-hour targets.",
+          "conflictsWithMustStaySame": "customer_experience (long US opening hours are part of the home experience)"
+        },
+        {
+          "action": "Stage the entry: buy Wertkauf first, run it under existing permits and staff agreements for 12 to 18 months, and commit to the second chain only after its stores beat the 'below local supermarkets' price and margin targets legally.",
+          "innovationType": "paradigm",
+          "effort": "medium",
+          "expectedImpact": "Caps early exposure to roughly one chain's purchase price, and uses Wertkauf's local management to deal with regulators and the works council.",
+          "conflictsWithMustStaySame": ""
+        }
+      ],
+      "earlyWarningSignal": "Watch three places. First, refusals of extension or change-of-use applications at municipal planning offices. Second, cease-and-desist letters or court filings from rivals or trade associations over promotions or below-cost pricing. Third, works council or union disputes over service rules. Any of these within the first 6 months means the regulatory cost is higher than planned.",
+      "humanCheck": {
+        "question": "Will local authorities and incumbent chains actively use planning and competition law to slow a US entrant, as happened to Toys 'R' Us, and how hard is each acquired site to extend?",
+        "whoToAsk": "A German retail planning lawyer and a former municipal planning official in two or three of the acquired stores' towns, plus Wertkauf's own head of property."
+      }
+    },
+    "m1:module:operations": {
+      "headline": "Walmart's US cost advantage does not travel: short legal hours, small local buying volume and a US-run supply chain erode it.",
+      "riskLevel": "high",
+      "cageDistance": "medium",
+      "findings": [
+        {
+          "statement": "German law caps trading at roughly 72 hours a week, with no late evenings or Sundays, against 24-hour US stores. The same rent, refit and staff overhead is spread over far fewer selling hours, so cost per hour of trading rises. The late-evening trip that drives the US model is also unavailable.",
+          "evidenceIds": [
+            "m1-18",
+            "m1-25"
+          ],
+          "basis": "evidence",
+          "confidence": "high"
+        },
+        {
+          "statement": "Planning rules presume harm above 1,200 m² of floor space, so new out-of-town supercenters will be hard to build. The 95-store network is effectively limited to the sites you buy. Their condition, location and logistics are unknown, and Wertkauf is the only target with any positive description.",
+          "evidenceIds": [
+            "m1-21",
+            "m1-26",
+            "m1-31"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Walmart buys nothing it imports, so its US volume gives no leverage with German suppliers. In Germany it would buy with the volume of two mid-size chains, against Metro, Rewe, Edeka, Aldi and Tengelmann, which together hold most of the market. Hard discounters carry only 600 to 700 lines, which concentrates their volume per item far beyond a 20,000-line hypermarket. With retail margins of 0.5 to 1%, there is no cost cushion to fund lower prices.",
+          "evidenceIds": [
+            "m1-24",
+            "m1-11",
+            "m1-10",
+            "m1-7",
+            "m1-6"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Labour-heavy US service rules (greeters, bag packers) would add staff cost in a sector that relies on skilled labour, about a quarter of it unionised. Changing work rules will need negotiation, not head-office memos.",
+          "evidenceIds": [
+            "m1-23",
+            "m1-2"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Running buying and distribution for two newly merged German chains from US head office is our own reasoning risk. The two chains' existing supplier contracts, warehouses and IT must be merged across an ocean and a language barrier. On top of that, the Packaging Ordinance puts German-specific take-back costs on the supply chain.",
+          "evidenceIds": [
+            "m1-22",
+            "m1-26"
+          ],
+          "basis": "reasoning",
+          "confidence": "medium"
+        }
+      ],
+      "assumptionsAtRisk": [
+        {
+          "assumption": "Our scale lets us buy cheaper than any German retailer and undercut them on price.",
+          "whyRisky": "Scale in Germany means the volume of the acquired chains, which is small next to the leading German groups. Aldi gets even more volume per item from a 600 to 700 line range. Margins of 0.5 to 1% leave nothing to subsidise prices with.",
+          "severity": "critical",
+          "evidenceIds": [
+            "m1-24",
+            "m1-11",
+            "m1-7",
+            "m1-6"
+          ]
+        },
+        {
+          "assumption": "Central buying and distribution run from the US head office will work for German stores as it does at home.",
+          "whyRisky": "Supplier terms, warehouse condition and the logistics of the targets are unknown. German packaging rules and union labour add local cost and complexity that a US team does not know.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-26",
+            "m1-22",
+            "m1-23"
+          ]
+        },
+        {
+          "assumption": "The acquired stores can be refitted into 95 profitable supercenters, and new ones added as needed.",
+          "whyRisky": "The 1,200 m² planning presumption blocks most new large sites. Fewer than 72 trading hours a week means each store must earn its fixed costs in much less time than a US store.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-21",
+            "m1-25",
+            "m1-18"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "action": "Keep the acquired chains' German buying teams, supplier contracts and warehouses running locally for at least 18 months, and put a German-speaking managing director with food-retail experience in charge of supply chain.",
+          "innovationType": "process",
+          "effort": "medium",
+          "expectedImpact": "Avoids supply disruption and lost supplier terms during integration. Gives a local cost baseline before any centralisation decision.",
+          "conflictsWithMustStaySame": ""
+        },
+        {
+          "action": "Stage the deal: buy the first chain (Wertkauf), run a 6 to 12 month unit-cost pilot in a handful of its stores, and only then decide on the second chain and the full refit. The pilot should track cost per trading hour, logistics cost per case, and a 50-item price check against Aldi and Lidl.",
+          "innovationType": "paradigm",
+          "effort": "medium",
+          "expectedImpact": "Caps early commitment to one chain instead of the full 1.5 billion USD. Proves or disproves the cost advantage with real German numbers before scaling.",
+          "conflictsWithMustStaySame": ""
+        },
+        {
+          "action": "Drop greeters and staffed bagging, and redesign store labour around German work norms. Put the saved hours into checkout speed and fresh-food quality.",
+          "innovationType": "product",
+          "effort": "low",
+          "expectedImpact": "Lowers labour cost per trading hour and avoids an early dispute with unions and staff.",
+          "conflictsWithMustStaySame": "customer_experience"
+        }
+      ],
+      "earlyWarningSignal": "Watch the weekly P&L of the acquired stores against their own pre-deal figures. If gross margin falls and cost per trading hour rises within the first two quarters after centralised buying begins, the cost advantage is not materialising. Out-of-stocks or late deliveries from key German suppliers after the switch are an earlier sign of the same problem.",
+      "humanCheck": {
+        "question": "Will the major German branded-food suppliers give a newcomer with two mid-size chains' volume better terms than Metro, Rewe and Aldi already get, or will they protect their big domestic customers?",
+        "whoToAsk": "A key account manager or former sales director at a major German food-brand supplier who negotiated with the top German retail groups in the mid-1990s"
+      }
+    },
+    "m1:verdict": {
+      "critique": {
+        "missed": [
+          "Every evidence item is marked unverified with no source. The modules wrote 'high' and 'medium' confidence on claims nobody has checked. Before a $1.5bn decision, a German retail analyst should confirm the five facts the case rests on: legal hours (m1-18), discounter share (m1-6), sector margins (m1-7), the planning threshold (m1-21) and Wertkauf's condition (m1-31).",
+          "The second acquisition is a blind spot. The only positive description is for Wertkauf (m1-31). Nothing in the evidence describes the other chain's stores, sites, margins or staff contracts (m1-26). Half the $1.5bn may be buying the weaker asset. No module said to price the two deals separately.",
+          "Merging two chains at once is a risk on its own, apart from being foreign. That means two supplier books, two warehouse networks, two works councils and two store standards, all under a US team that does not speak the language (m1-23, m1-26). This is reasoning, but it is the likeliest way the plan breaks in year 1.",
+          "Incumbents will respond. In a market growing 0.3% a year (m1-8), every Mark Walmart wins comes out of Metro, Rewe, Edeka, Aldi or Tengelmann (m1-11). Their likely moves are price matching and pressure on shared suppliers. No module modelled a price war that the incumbents start, rather than one Walmart chooses.",
+          "Below-cost pricing may be legally limited. The modules checked discount and free-gift law (m1-19, m1-20) but not whether German competition law restricts selling below cost. That rule would decide whether 'lowest prices' can be bought with losses at all. It is not in the evidence, so German counsel must answer it.",
+          "Nobody has set a maximum affordable loss, a year-1 success target or a decision date. Without them no kill line can be set, so the 48-month, 95-store plan has no built-in stop."
+        ],
+        "overstated": [
+          "'Germany has blocked US big-box entrants' is too strong. Toys \"R\" Us opened four German stores in 1987, the year its international arm turned profitable (m1-15). The evidence shows resistance (m1-16), not a block. The real lesson is to have local guidance, not that entry fails.",
+          "The '72 trading hours raise fixed cost per hour' point (m1-25) is presented as a cost disadvantage. Every German rival trades under the same law. It kills the US late-night edge, but it does not make Walmart costlier than local rivals. Its real damage is to the one-trip, late-night positioning.",
+          "'US volume gives no leverage' is half true. Grocery is bought locally (importsKeyInputs false). But general merchandise in a supercenter could be sourced through Walmart's global buying. That part of the range may be the one place Walmart's scale does travel (reasoning). The test should split food and non-food.",
+          "The multi-store habit (m1-1) and the 'Germans don't greet strangers' claim (m1-2) each rest on a single unsourced account. They are plausible, but they are being treated as settled culture. The diary study and the greeter on/off test should confirm them before anyone builds a strategy on them.",
+          "The modules underplay the counter-evidence. The 1996 hours reform came from consumer pressure (m1-28), and Sunday openings sold up to 20% more (m1-29). Germans do seem to want convenience. The problem is that the law caps it, not that shoppers reject it.",
+          "Market share figures conflict and have no clear date. Tengelmann is first by sales in m1-10 but only 7.6% share in m1-11. The '63% top five' figure should not be quoted as fact."
+        ],
+        "founderBeliefChallenge": "'Our scale lets us undercut anyone' is the claim most likely to be false. In Germany, your scale is the buying volume of two mid-size chains, not Walmart USA. You would face Aldi and Lidl, which hold 22% of food sales on 600-700 lines (m1-6, m1-24), in a sector earning 0.5-1% (m1-7). Nobody has priced a single basket (m1-9). 'The format that won in the US will win here' fails on the law: late-night shopping is illegal (m1-18). It also clashes with shopping habits (m1-1) and manners (m1-2). On must-stay-same: customer experience cannot stay the same, because the law forbids your hours. Price tier ('lowest') is unproven against Aldi and may be unaffordable. Brand name can come later. Rebranding a profitable German chain (m1-31) before you know what German shoppers trust throws away the local goodwill you are paying for. Keep the everyday-low-price discipline and the ambition. Let go of the rituals."
+      },
+      "rogers": [
+        {
+          "attribute": "relativeAdvantage",
+          "score": 2,
+          "rationale": "Hypermarkets with around 20,000 lines already exist (m1-14), so range is not new. Aldi already owns 'cheap and good' (m1-3, m1-13), and margins leave almost no room to be visibly cheaper (m1-7). Everyday low prices may appeal to thrifty shoppers (m1-30), but no price gap has been shown (m1-9).",
+          "evidenceIds": [
+            "m1-3",
+            "m1-7",
+            "m1-9",
+            "m1-13",
+            "m1-14",
+            "m1-30"
+          ]
+        },
+        {
+          "attribute": "compatibility",
+          "score": 1.5,
+          "rationale": "The US ritual is a late-night, one-trip shop with greeters. Late-night trading is illegal (m1-4, m1-18), shoppers split trips across stores (m1-1), and greeting strangers is not the norm (m1-2). Demand for longer hours (m1-28, m1-29) is the only point in its favour.",
+          "evidenceIds": [
+            "m1-1",
+            "m1-2",
+            "m1-4",
+            "m1-18",
+            "m1-28",
+            "m1-29"
+          ]
+        },
+        {
+          "attribute": "complexity",
+          "score": 4,
+          "rationale": "A big self-service store is a familiar format, since hypermarkets already operate (m1-14). Shoppers need no new skills. The complexity sits with the company, not the customer.",
+          "evidenceIds": [
+            "m1-14"
+          ]
+        },
+        {
+          "attribute": "trialability",
+          "score": 4,
+          "rationale": "Trying the store costs a visit. Buying existing sites (m1-31) means stores are already where shoppers go. The main barrier to repeat visits is giving up trusted Aldi own-label goods (m1-13), not the cost of trying.",
+          "evidenceIds": [
+            "m1-13",
+            "m1-31"
+          ]
+        },
+        {
+          "attribute": "observability",
+          "score": 3,
+          "rationale": "Large stores are visible. But a small price gap is hard to see without comparison, and discount and free-gift law limits loud promotions (m1-19, m1-20). There was no online word of mouth in 1997 (m1-27).",
+          "evidenceIds": [
+            "m1-19",
+            "m1-20",
+            "m1-27"
+          ]
+        }
+      ],
+      "riskyAssumptions": [
+        {
+          "assumption": "Walmart's scale lets it sell a weekly basket below Aldi, Lidl and local supermarkets and still make money.",
+          "sourceModule": "price_wtp",
+          "severity": "critical",
+          "evidenceState": "unverified",
+          "evidenceIds": [
+            "m1-6",
+            "m1-7",
+            "m1-9",
+            "m1-24"
+          ],
+          "rogersAttribute": "relativeAdvantage"
+        },
+        {
+          "assumption": "German households will consolidate their shopping into one big weekly trip to our store, as US families do in the evening.",
+          "sourceModule": "habit_fit",
+          "severity": "critical",
+          "evidenceState": "unverified",
+          "evidenceIds": [
+            "m1-1",
+            "m1-4",
+            "m1-5",
+            "m1-18"
+          ],
+          "rogersAttribute": "compatibility"
+        },
+        {
+          "assumption": "A US head office can take over buying, management and service rules at two acquired chains at once without losing supplier terms, staff goodwill or the local know-how that made them work.",
+          "sourceModule": "operations",
+          "severity": "high",
+          "evidenceState": "unverified",
+          "evidenceIds": [
+            "m1-16",
+            "m1-23",
+            "m1-26",
+            "m1-31"
+          ],
+          "rogersAttribute": "relativeAdvantage"
+        }
+      ],
+      "adaptations": [
+        {
+          "change": "Buy Wertkauf only. Keep its banner, German management, buying team, supplier contracts and staff agreements. Delay the second chain and the Walmart rebrand until the pilots pass.",
+          "innovationType": "paradigm",
+          "why": "This caps sunk capital and keeps the local guidance whose absence hurt Toys \"R\" Us (m1-16). It also buys time to learn on a profitable base (m1-31)."
+        },
+        {
+          "change": "Position the store as 'wide range and tested quality at fair prices, for the after-work and Saturday stock-up'. Do not claim 'cheapest' or 'open late'.",
+          "innovationType": "position",
+          "why": "Late hours are illegal (m1-18). Aldi already owns cheap-and-good (m1-3), and margins cannot fund a price war (m1-7). Range is the one thing discounters lack (m1-24)."
+        },
+        {
+          "change": "Drop door greeters and compulsory bagging. Put those staff hours into faster checkouts, fresh food and visible help in the aisles, agreed with the works council.",
+          "innovationType": "product",
+          "why": "These touches clash with local manners (m1-2) and add labour cost with a partly unionised workforce (m1-23)."
+        },
+        {
+          "change": "Keep food buying local. Test whether Walmart's global sourcing can lower costs on general merchandise only.",
+          "innovationType": "process",
+          "why": "Grocery leverage belongs to German chains (m1-11, m1-24). Non-food is where Walmart's scale might actually travel (reasoning)."
+        },
+        {
+          "change": "Build the trading plan around legal hours: 6 a.m. opening, full use of the 20:00 weekday close and Saturdays. Set sales-per-hour targets on about 72 hours a week.",
+          "innovationType": "position",
+          "why": "This keeps a convenience story within the law (m1-18, m1-25), and Germans do want more convenient hours (m1-28, m1-29)."
+        }
+      ],
+      "killReasons": [],
+      "cleanModules": [],
+      "maxCommitmentNow": "Buy Wertkauf only, at a price justified by its current profits as a German chain, not by planned synergies. No second acquisition, no Walmart rebrand, no full refits. Change the format in 3-5 pilot stores only. Fund four cheap tests alongside: a 200-household diary study, a 50-item price check across 3 regions, landed-cost quotes from German suppliers, and a legal audit of each site and of the planned promotions. Before signing, the board must set a maximum affordable loss for Germany; the profile gives none.",
+      "nextGate": "Within 12-18 months, and before buying a second chain or rebranding, all four must hold. (1) The 50-item price check, using real German supplier quotes, shows a basket price below the hypermarkets and close to Aldi and Lidl at a positive store margin. (2) Pilot stores beat unconverted Wertkauf stores on traffic, basket size and margin over at least 12 weeks. (3) The diary study shows a material share of local households already doing a consolidated weekly car shop that the stores can win. (4) A legal audit clears the second target's sites and the planned pricing. The board should turn these into numeric kill lines once it sets a success target and a maximum loss.",
+      "verdict": "test_first",
+      "killScope": "none",
+      "oneLiner": "Germany's law, Aldi and razor-thin margins break the US formula. Buy one chain, keep it German, and prove a price gap before scaling.",
+      "confidence": "medium"
+    },
+    "m1:verdict:plan": {
+      "tests": [
+        {
+          "name": "50-item landed-cost price check against Aldi, Lidl and hypermarkets",
+          "prototypeType": "implementation",
+          "whyThisType": "The question is not whether Germans like low prices; they already have them [m1-6, m1-30]. It is whether Walmart can deliver a lower basket at a positive margin, in a market where margins run at 0.5 to 1% [m1-7]. That is a cost-delivery question, so it needs an implementation test on paper, before any store is touched.",
+          "decisionItInforms": "Whether to claim 'lowest prices' at all, and whether to price against Aldi and Lidl or only against the hypermarkets. It also sets the maximum price to pay for Wertkauf.",
+          "description": "Pick 50 everyday items a German household buys weekly: bread, milk, butter, coffee, detergent, nappies, beer and similar. Include the categories where Aldi own-label leads, such as Tandil detergent [m1-13]. Hire 3 local field checkers to record shelf prices for the same items each week. Sample 1 Aldi, 1 Lidl, 1 hypermarket and 1 Rewe or Edeka supermarket in each of 3 regions. At the same time, ask 15 to 20 German suppliers for written landed-cost quotes on the branded and equivalent items, at Wertkauf-scale volumes. Then add store operating cost per item, assuming about 72 trading hours a week [m1-25], plus Packaging Ordinance costs [m1-22]. Output: one spreadsheet showing the lowest basket price Walmart could sustain at a positive store margin, set against each rival. Check every planned promotion against the 3% cash-discount cap [m1-19] and the free-gift rule [m1-20].",
+          "sampleAndLocation": "50 items x 4 store types x 3 regions (for example one northern, one western and one southern city, chosen by the local contact), 4 weekly price readings; 15 to 20 German suppliers quoted",
+          "durationDays": 42,
+          "costEstimate": {
+            "min": 80000,
+            "max": 180000,
+            "currency": "DEM"
+          },
+          "successMetric": "The sustainable basket price at a positive store margin is at least 5% below the hypermarket basket and no more than 5% above the Aldi/Lidl equivalent basket. At least 12 of 15 quoting suppliers give terms equal to or better than Wertkauf's current terms.",
+          "localBenchmark": "Hard discounters hold 22% of food retail [m1-6] on 600 to 700 lines [m1-24], and sector margins are 0.5 to 1% [m1-7]. Real 1997 DEM basket prices are unknown, and this test produces them [m1-9]. All sources are unverified.",
+          "killCriterion": "Kill or reposition if either holds. (1) The sustainable basket price at a positive margin is above the hypermarket basket, or more than 10% above Aldi/Lidl. (2) Fewer than 10 of 15 suppliers will match current Wertkauf terms. Then drop the 'lowest prices' claim and the second acquisition, and price Wertkauf on its current German positioning only.",
+          "genZSignal": ""
+        },
+        {
+          "name": "200-household shopping diary with receipt collection in Wertkauf catchments",
+          "prototypeType": "role",
+          "whyThisType": "The question is whether a one-trip weekly car shop fits German household life. Germans shopped at several stores [m1-1], shop hours are short [m1-18], and there is no data on trip frequency or car use [m1-5]. A diary of real trips and receipts measures what people actually do, not what they say they would do.",
+          "decisionItInforms": "Whether to convert Wertkauf stores to the one-stop Supercenter format, or keep a German multi-trip format and compete on price and range alone.",
+          "description": "Recruit 200 households through a German market-research agency, with half living within 10 km of a Wertkauf store. For 4 weeks they log every food and household shopping trip: the store, the day, the time, how they travelled, and how much they spent. They also hand in their receipts. Pay each household a small fee, for example 50 DEM, on completion. Include 40 young households (under 30) or student flatshares so younger habits are visible. Analyse 4 things: the share of spend going to one store, the number of trips per week, the share of trips by car, and the share of trips after 18.30 now that the 1996 hours allow it [m1-18, m1-28].",
+          "sampleAndLocation": "200 households across 3 Wertkauf catchment areas, plus non-Wertkauf control areas in the same regions",
+          "durationDays": 35,
+          "costEstimate": {
+            "min": 60000,
+            "max": 140000,
+            "currency": "DEM"
+          },
+          "successMetric": "At least 30% of households already do one main car trip a week that carries at least 60% of their food and household spend. At least 20% of trips by working households fall in the newly allowed 18.30 to 20.00 window or on Saturday.",
+          "localBenchmark": "No published benchmark [m1-5]. The control areas without Wertkauf serve as the yardstick: the Wertkauf-area share of spend going to one store must be clearly above the control areas.",
+          "killCriterion": "If fewer than 15% of households do a consolidated weekly car shop, or the average household spreads spend across 3 or more stores with no store over 40%, stop the Supercenter conversion. Keep the stores as German hypermarkets and do not refit beyond 3 pilots.",
+          "genZSignal": "There is no meaningful online sentiment in 1997 [m1-27]. Instead, count it in person. At the end of week 2, hold 2 follow-up group sessions with 8 to 10 young diarists each. Record the ratio of positive to negative unprompted mentions of 'American-style' shopping, greeters and bagging. Pair this with receipt evidence of whether they shop at Wertkauf at all."
+        },
+        {
+          "name": "Shadow handover: central buying and US service rules in 4 Wertkauf stores vs 4 controls",
+          "prototypeType": "implementation",
+          "whyThisType": "The question is whether a US head office can run buying, management and service without losing supplier terms, staff goodwill or local know-how. That can only be learned by operating a small slice, not by asking. It is cheaper and safer than converting the whole chain or a second chain. Note that a quarter of retail staff are unionised [m1-23].",
+          "decisionItInforms": "Whether to centralise buying and service rules from the US at all, or leave Wertkauf's German management in charge and buy a second chain only later, if ever.",
+          "description": "After the Wertkauf deal closes, run 2 changes side by side, each for 12 weeks. (a) Central buying: move 3 categories (for example detergent, soft drinks and paper goods) to Walmart central buying with central warehouse delivery. Compare fill rates and supplier terms against the same categories under Wertkauf buying. (b) Service rules: introduce greeters and bag packing in 2 of the 4 pilot stores, agreed in advance with staff representatives. My reasoning is that works-council consultation is likely to be required, and the local contact must confirm this. The other 2 pilot stores change buying only. Track the same measures in 4 matched unchanged control stores. Keep all German managers in place and log every decision the US team overrides.",
+          "sampleAndLocation": "8 Wertkauf stores (4 pilot, 4 matched control), 3 product categories, all staff in pilot stores",
+          "durationDays": 84,
+          "costEstimate": {
+            "min": 150000,
+            "max": 400000,
+            "currency": "DEM"
+          },
+          "successMetric": "Centrally bought categories hold at least 97% shelf availability and equal or better supplier terms. Staff voluntary quits and sick days in pilot stores are no more than 10% above the control stores. Customer counts in the greeter/bagging stores are at least equal to the controls over 12 weeks.",
+          "localBenchmark": "The 4 unchanged Wertkauf control stores, which a case study describes as profitable and well run [m1-31]. These are the yardstick for availability, staff turnover and traffic.",
+          "killCriterion": "Stop centralisation and the service rules, and leave Wertkauf under German management, if any of these holds. (1) Availability falls below 93% in the pilot categories. (2) 3 or more of the top 20 suppliers withdraw terms. (3) Pilot-store staff quits or sick days run more than 25% above the controls. (4) Customer counts in the greeter stores fall more than 5% versus the controls.",
+          "genZSignal": "No online channel in 1997 [m1-27]. Instead, have staff count the share of under-30 customers who respond positively versus negatively to greeters and bagging, using a simple tally at the exit for 2 days in weeks 1 and 2. Compare against the counts at 12 weeks."
+        }
+      ],
+      "humanChecks": [
+        {
+          "id": "h1",
+          "question": "Is a German shopper who knows Aldi's own-label quality [m1-3, m1-13] actually willing to switch for a basket that is a few percent cheaper but full of unfamiliar or US-style brands? If so, which 10 of the 50 items are the real 'price signal' items Germans compare?",
+          "whyAICannotJudge": "Which prices shoppers notice, and how much trust in Aldi quality outweighs a small price gap, is tacit local knowledge. No desk source covers it, and the price data itself is unverified [m1-9].",
+          "whoToAsk": "A former Aldi or Lidl category buyer, plus a Wertkauf store manager",
+          "relatedAssumption": "1. Walmart's scale lets it sell a weekly basket below Aldi, Lidl and local supermarkets and still make money."
+        },
+        {
+          "id": "h2",
+          "question": "Will greeters, bag packing and a 'one trip for everything' pitch read as friendly, or as intrusive and foreign, to German households? Does that answer differ between regions, for example east versus west or north versus south?",
+          "whyAICannotJudge": "Manners around greeting strangers [m1-2] and attitudes to American brands are lived social norms. The only evidence is anecdotal, and no youth data exists [m1-27].",
+          "whoToAsk": "German store staff in the Wertkauf pilot stores and a German consumer-research agency moderator who has run grocery focus groups",
+          "relatedAssumption": "2. German households will consolidate their shopping into one big weekly trip to our store, as US families do in the evening."
+        },
+        {
+          "id": "h3",
+          "question": "Which Wertkauf managers, buyers and supplier relationships carry the know-how that makes the chain profitable? What will staff representatives and unions accept on hours, service duties and central control without a dispute?",
+          "whyAICannotJudge": "Who holds the key relationships, and how German labour relations will react, depends on people and local practice [m1-23, m1-26]. Desk research cannot read that.",
+          "whoToAsk": "A German labour lawyer, plus Wertkauf's current owner and its head of buying, during due diligence",
+          "relatedAssumption": "3. A US head office can take over buying, management and service rules at two acquired chains at once without losing supplier terms, staff goodwill or the local know-how that made them work."
+        }
+      ],
+      "mondayPlan": [
+        {
+          "action": "Freeze the second-chain acquisition and the rebrand. Ask the board to set a maximum affordable loss and a success target for Germany before the Wertkauf price is agreed.",
+          "owner": "CEO international division",
+          "dueInDays": 2,
+          "spend": "none"
+        },
+        {
+          "action": "Hire 3 German field price checkers, fix the 50-item list with a former discount-chain buyer, and take the first price readings at Aldi, Lidl, a hypermarket and a supermarket in 3 regions.",
+          "owner": "local contact",
+          "dueInDays": 5,
+          "spend": "About 20,000 DEM"
+        },
+        {
+          "action": "Send landed-cost quote requests to 15 to 20 German suppliers at Wertkauf-scale volumes, and request Wertkauf's current supplier terms under NDA.",
+          "owner": "head of buying",
+          "dueInDays": 6,
+          "spend": "none"
+        },
+        {
+          "action": "Brief a German market-research agency on the 200-household diary study and start recruiting in 3 Wertkauf catchments, including 40 households under 30.",
+          "owner": "founder's strategy lead",
+          "dueInDays": 7,
+          "spend": "About 25,000 DEM deposit"
+        },
+        {
+          "action": "Commission a German retail lawyer to audit Wertkauf's site permits under the 1,200 m² rule, legal opening hours, and the planned promotions against the Rabattgesetz and Zugabeverordnung.",
+          "owner": "general counsel",
+          "dueInDays": 7,
+          "spend": "About 30,000 DEM retainer"
+        }
+      ]
+    },
+    "m1:verdict:final": {
+      "critique": {
+        "missed": [
+          "No module asks what happens to Walmart's brand name. In 1997 Walmart is unknown in Germany, while Wertkauf is a known local banner [m1-31]. Rebranding 95 stores spends money to swap a familiar name for a foreign one, in a market where the whole discount segment is home-grown [m1-12]. This is reasoning, not evidence.",
+          "The second chain is never examined. The only positive evidence is about Wertkauf [m1-31]. Nothing is known about the other target's stores, logistics or supplier terms [m1-26]. Yet the plan buys and merges both at once, and roughly 74 of the 95 stores depend on that unknown chain (reasoning, assuming Wertkauf's 21 stores).",
+          "Competitor response is missing. In a market growing 0.3% a year [m1-8], every sale comes from Aldi, Lidl, Metro, Rewe or Edeka [m1-11]. They have deeper German buying volume and can match a price cut faster than a newcomer can fund one [m1-7, m1-24]. No module models a price war started by them.",
+          "No module checks whether pricing below cost is legal for a newcomer trying to buy share. The evidence covers only cash discounts and free extras [m1-19, m1-20]. This is an unverified legal gap that sits directly on the 'undercut anyone' strategy.",
+          "Regional differences are ignored. The local reviewers agreed that the clash with US service rituals is real, and the check itself raised east versus west and north versus south. A post-reunification eastern catchment and a western one may need different price and range answers (reasoning).",
+          "The profile gives no maximum affordable loss, no success target and no decision date. As a result, no module could set kill lines in money or time for a $1.5bn commitment."
+        ],
+        "overstated": [
+          "The 'about 72 trading hours' figure [m1-25] does not match the legal hours in [m1-18]. Weekdays 6 to 20 plus Saturday 6 to 16 allows up to about 80 hours. The point stands, since this is far below a 24-hour US store, but the number is shaky.",
+          "The political-resistance risk rests on a single summary about Toys 'R' Us [m1-16]. That case concerned building new big boxes and selling outside its category. Buying existing permitted hypermarkets mostly sidesteps this [m1-21, m1-31]. It is a real risk for expansion, not for the acquired sites.",
+          "'A Supercenter is not a new format here' is true [m1-14], but it cuts both ways. The acquired stores already work as hypermarkets. The risk lies in the American layer added on top, not in the box itself.",
+          "Margins of 0.5 to 1 percent [m1-7] are net profit, not gross margin. They show the market is tight, but they do not prove Walmart's cost base could not support lower prices. That stays unknown until unit costs are supplied.",
+          "The genz_signal module treats youth reaction as a separate risk. In 1997 the decisive customer is the household doing the weekly shop. Young shoppers matter mainly as carriers of the greeter anecdote [m1-2], which is already covered under habit fit."
+        ],
+        "founderBeliefChallenge": "'Our scale lets us undercut anyone' is the weakest claim in the plan. You import nothing, so your US volume buys you nothing from German suppliers. In Germany your scale is two mid-size chains, against Metro, Rewe, Edeka and Aldi, and Aldi concentrates its volume on 600 to 700 lines [m1-11, m1-24]. Local reviewers confirmed the deeper problem: a few percent off a basket of unfamiliar brands will not move a shopper who trusts Aldi's quality [m1-3, m1-13]. They also confirmed that greeters and bagging read as intrusive, not friendly [m1-2]. 'The format that won in the US will win here' ignores that the late-night trip is illegal [m1-18] and that Germans spread their shopping across several stores [m1-1]. Look at your three must-stay-the-same items: brand name, price tier and customer experience. Those are exactly the three things the evidence says break. Keeping all three fixed is how this plan fails. If you will not let them change, do not enter."
+      },
+      "rogers": [
+        {
+          "attribute": "relativeAdvantage",
+          "score": 2,
+          "rationale": "Aldi and Lidl already own cheap-and-good, with 22% of food sales [m1-3, m1-6]. Hypermarkets with 20,000 lines already offer range [m1-14]. Local reviewers confirmed that a slightly cheaper basket of unfamiliar brands is not a reason to switch. The only possible edge is range plus legal-hours convenience [m1-28, m1-29].",
+          "evidenceIds": [
+            "m1-3",
+            "m1-6",
+            "m1-13",
+            "m1-14",
+            "m1-28",
+            "m1-29"
+          ]
+        },
+        {
+          "attribute": "compatibility",
+          "score": 1,
+          "rationale": "Late-night shopping is illegal [m1-18]. Shoppers use several stores [m1-1]. Greeting strangers is not the norm [m1-2], and local reviewers agreed greeters and bagging read as intrusive. Unionised staff add friction to imposed service rules [m1-23].",
+          "evidenceIds": [
+            "m1-1",
+            "m1-2",
+            "m1-4",
+            "m1-18",
+            "m1-23"
+          ]
+        },
+        {
+          "attribute": "complexity",
+          "score": 4,
+          "rationale": "A hypermarket is a familiar format in Germany [m1-14], so shoppers need no learning. The added US rituals are simple, just unwelcome.",
+          "evidenceIds": [
+            "m1-14"
+          ]
+        },
+        {
+          "attribute": "trialability",
+          "score": 4,
+          "rationale": "Walking into an acquired store that shoppers already know costs them nothing [m1-31]. For the company, trial is cheap only if a few stores are piloted, not all 95.",
+          "evidenceIds": [
+            "m1-31"
+          ]
+        },
+        {
+          "attribute": "observability",
+          "score": 3,
+          "rationale": "Shelf prices can be compared against Aldi directly. There is no online sentiment in 1997 [m1-27], so verdicts spread through word of mouth. The most visible feature, the greeter, is also the most mockable [m1-2].",
+          "evidenceIds": [
+            "m1-2",
+            "m1-27"
+          ]
+        }
+      ],
+      "riskyAssumptions": [
+        {
+          "assumption": "A basket priced a few percent below local stores will pull thrifty German households away from Aldi and their usual chains.",
+          "sourceModule": "price_wtp",
+          "severity": "critical",
+          "evidenceState": "confirmed_risk",
+          "evidenceIds": [
+            "m1-3",
+            "m1-6",
+            "m1-13",
+            "m1-30"
+          ],
+          "rogersAttribute": "relativeAdvantage"
+        },
+        {
+          "assumption": "German households will consolidate into one big US-style trip, welcomed by greeters and bag packers, as US families do.",
+          "sourceModule": "habit_fit",
+          "severity": "critical",
+          "evidenceState": "confirmed_risk",
+          "evidenceIds": [
+            "m1-1",
+            "m1-2",
+            "m1-4",
+            "m1-18",
+            "m1-23"
+          ],
+          "rogersAttribute": "compatibility"
+        },
+        {
+          "assumption": "Walmart's scale lets it buy cheaper from German suppliers than Metro, Rewe, Edeka and Aldi, and fund the lowest prices from US-run central buying.",
+          "sourceModule": "operations",
+          "severity": "critical",
+          "evidenceState": "unverified",
+          "evidenceIds": [
+            "m1-7",
+            "m1-11",
+            "m1-24",
+            "m1-26"
+          ],
+          "rogersAttribute": "relativeAdvantage"
+        }
+      ],
+      "adaptations": [
+        {
+          "change": "Buy only Wertkauf. Keep its banner, German management, buying team and warehouses. Run it as a learning platform for 12 to 18 months. No second acquisition until the gate is passed.",
+          "innovationType": "paradigm",
+          "why": "This cuts the capital at risk and keeps the local know-how and supplier relationships that offset the cost of being foreign [m1-16, m1-26, m1-31]."
+        },
+        {
+          "change": "Drop 'lowest prices on everything'. Match Aldi on the roughly 10 price-signal items Germans actually compare, and sell range plus tested quality on the rest, including German brands and fresh food.",
+          "innovationType": "position",
+          "why": "Local reviewers confirmed price alone will not move Aldi shoppers. A blanket price war in a market with 0.5 to 1% margins cannot be won [m1-3, m1-7, m1-13]."
+        },
+        {
+          "change": "Remove door greeters and mandatory bagging. Put those staff hours into faster checkouts and visible, helpful staff in the aisles.",
+          "innovationType": "product",
+          "why": "Local reviewers confirmed greeters and bagging read as intrusive. It also cuts labour cost and avoids a fight with unionised staff [m1-2, m1-23]."
+        },
+        {
+          "change": "Build convenience around the legal hours: open at 6 a.m., trade fully until 20:00 on weekdays, and target the Saturday stock-up. Take late-night trading out of the pitch and the cost model.",
+          "innovationType": "position",
+          "why": "Late-night trading is illegal [m1-18], but the 1996 reform shows real demand for longer hours that most local shops do not yet use [m1-28, m1-29]."
+        },
+        {
+          "change": "Keep buying and distribution in Germany under a German-speaking food-retail managing director. No US head-office central buying for at least 18 months.",
+          "innovationType": "process",
+          "why": "US volume gives no leverage over German suppliers. Packaging take-back rules and union labour need local handling [m1-22, m1-23, m1-26]."
+        }
+      ],
+      "killReasons": [
+        "Two critical assumptions are now confirmed false by local reviewers. Shoppers will not leave Aldi for a few percent off a basket of unfamiliar brands, and US greeting and bagging read as intrusive [m1-2, m1-3, m1-13].",
+        "The plan keeps fixed the brand name, price tier and customer experience. Those are the exact elements the evidence says fail, so there is no fix inside the plan as written.",
+        "Committing $1.5bn to two chains and 95 refits in a market growing 0.3% a year, with 0.5 to 1% margins, unknown supplier terms and an unexamined second chain, cannot be undone if wrong [m1-7, m1-8, m1-26].",
+        "Germany itself is not dead. Acquisition avoids the planning barrier [m1-21, m1-31], and hours reform shows unmet demand [m1-28]. A staged, German-run entry through Wertkauf only remains open."
+      ],
+      "cleanModules": [],
+      "maxCommitmentNow": "Cancel the two-chain, 95-store, $1.5bn plan. Spend now only on desk-level tests: a 50-item price check across Aldi, Lidl and hypermarkets in three regions, a 200-household diary study, site and legal audits, and supplier term quotes. If buying anything, buy Wertkauf alone, run under its own banner, management and buying. No second chain, no rebrand, and no refits beyond 3 to 5 pilot stores.",
+      "nextGate": "Before a second chain or any rebrand, five things must be true within 12 to 18 months. (1) The 50-item check shows Wertkauf at or below Aldi on the 10 price-signal items, at a positive gross margin. (2) 3 to 5 adapted pilot stores beat unconverted Wertkauf stores on traffic, basket and like-for-like sales, at break-even or better. (3) German supplier quotes are at least as good as Wertkauf's current terms. (4) Hours and service changes are agreed with the works council without a dispute. (5) The diary study shows a real weekly stock-up occasion the stores can win. Before the tests start, the founder must also set a maximum affordable loss and a year-1 success target.",
+      "verdict": "kill",
+      "killScope": "this_plan",
+      "oneLiner": "Kill the 95-store, unchanged-US-format plan: locals confirm price alone won't beat Aldi and the service clashes. Test a German-run Wertkauf first.",
+      "confidence": "medium"
+    },
+    "m1:verdict:final:plan": {
+      "tests": [
+        {
+          "name": "Price and value choice shop against Aldi",
+          "prototypeType": "look_and_feel",
+          "whyThisType": "The question is whether a slightly lower price feels like a better deal than Aldi, given that Aldi already owns 'low price and high quality' [m1-3]. People judge this by seeing price, pack and quality side by side, so a mock shelf with real money tests it better than a survey.",
+          "decisionItInforms": "Whether 'lowest prices' can be the lead promise in Germany, or whether we must lead on range or convenience instead. Also whether to buy Wertkauf at all.",
+          "description": "Step 1, weeks 1 to 2: price 50 everyday items at Aldi, Lidl and two hypermarkets in three regions [m1-9]. Mark 10 price-signal items such as milk, butter, coffee, detergent and bread. Step 2, weeks 3 to 6: rent a hall in one hypermarket catchment and build a 60-item mock aisle. Stock it with our planned price on one shelf and the real Aldi or Lidl equivalent, bought at retail, at Aldi's price on the next. Recruit 200 households that shop at Aldi at least twice a month. Give each 20 DEM as a research fee, and let them spend it plus their own money. They take home what they buy. Record which shelf each item comes from. Run a blind taste test on 5 own-label food items against Aldi's versions. Have German counsel confirm the setup breaks neither the 3% Rabattgesetz cap [m1-19] nor the Zugabeverordnung [m1-20].",
+          "sampleAndLocation": "50 items x 4 chains x 3 regions for the price check. 200 regular Aldi shoppers at one rented hall in one target catchment for the choice shop.",
+          "durationDays": 42,
+          "costEstimate": {
+            "min": 60000,
+            "max": 120000,
+            "currency": "DEM"
+          },
+          "successMetric": "Our planned price is at or below Aldi on at least 8 of the 10 signal items, and at least 50% of the money participants spend goes to our shelf. Our own-label wins or ties blind taste on at least 3 of 5 items.",
+          "localBenchmark": "Hard discounters already took 22% of German food retail sales in 1997 [m1-6]. Aldi's own label led whole categories, such as Tandil detergent [m1-13]. Whatever we test must beat that, not a US rival.",
+          "killCriterion": "Stop the 'lowest price' claim and do not buy a second chain if any of these happen: we are above Aldi on more than 3 of the 10 signal items, under 30% of spend goes to our shelf, or our own label loses blind taste on 4 or more of 5 items.",
+          "genZSignal": "There was no meaningful online sentiment in 1997 [m1-27], so count it in person. Recruit at least 50 participants aged 18 to 29. Compare their share of spend on our shelf with older participants. Record their unprompted comments on the American brand, coded positive, neutral or negative, within 7 days."
+        },
+        {
+          "name": "Four-week shopping diary in three regions",
+          "prototypeType": "role",
+          "whyThisType": "The question is whether a one-stop weekly car trip fits German lives at all. We have no data on car use, basket size or trip frequency [m1-5]. Shoppers spread purchases across several stores [m1-1], and shops close at 20.00 on weekdays and 16.00 on Saturdays [m1-18]. A diary records what people actually do.",
+          "decisionItInforms": "Whether to sell a one-stop supercenter format, or position stores for a different occasion, such as a Saturday stock-up or non-food top-up. Also whether to refit any Wertkauf stores.",
+          "description": "Hire a German market research firm to recruit 200 value-seeking households, split across three regions and across city and small-town catchments. For 4 weeks, each household logs every shopping trip. The log covers the store, day and time, mode of travel, money spent, and food versus non-food items. Households also paste in receipts. Pay a completion fee only on full diaries. In week 4, invite 30 households to walk through an existing hypermarket. Observe where they go and whether they buy across food and non-food.",
+          "sampleAndLocation": "200 households in three regions. Include at least one catchment around a hypermarket we might buy.",
+          "durationDays": 35,
+          "costEstimate": {
+            "min": 40000,
+            "max": 80000,
+            "currency": "DEM"
+          },
+          "successMetric": "At least 40% of households make at least one car trip a week spending 100 DEM or more, with food and non-food on the same receipt. At least 60% of those trips fall in a window our stores could serve, such as Thursday evening to 20.00 or Saturday.",
+          "localBenchmark": "Unknown. No period data exists [m1-5]. The hypermarket chains already offer about 20,000 lines in large stores [m1-14], so compare against the diary share of trips already going to hypermarkets.",
+          "killCriterion": "Drop the one-stop format and do not refit stores if fewer than 25% of households make a weekly 100 DEM-plus mixed car trip. Do the same if more than 70% of grocery spend goes to 3 or more different stores each week.",
+          "genZSignal": "Not tracked online, since there was no online sentiment in 1997 [m1-27]. Report diary results for heads of household under 30 separately, to see whether younger households already shop more in one stop."
+        },
+        {
+          "name": "Supplier quote run against Wertkauf's current terms",
+          "prototypeType": "implementation",
+          "whyThisType": "The question is whether we can actually buy cheaper than Metro, Rewe, Edeka and Aldi from German suppliers. Only real quotes and real distribution costs can answer that. It is not about what customers feel.",
+          "decisionItInforms": "Whether US-run central buying can fund lower prices. Otherwise, Wertkauf keeps its own buying and we drop the margin-funded price promise.",
+          "description": "In Wertkauf due diligence, obtain its current net purchase terms on 100 high-volume items, including the 10 price-signal items. Through a German procurement adviser, send formal quote requests to 15 to 20 German suppliers covering the same 100 items. Quote two volumes: Wertkauf alone, and Wertkauf plus a second chain. Add packaging-ordinance disposal costs [m1-22] and a distribution cost per case for German warehouses. Do not assume the US head office can deliver this. Calculate landed cost per item against the Aldi shelf prices from test 1.",
+          "sampleAndLocation": "100 items, 15 to 20 German suppliers, and Wertkauf's data room",
+          "durationDays": 45,
+          "costEstimate": {
+            "min": 50000,
+            "max": 150000,
+            "currency": "DEM"
+          },
+          "successMetric": "Quotes match or beat Wertkauf's current terms on at least 70% of the 100 items. At least 8 of the 10 signal items can be priced at or below Aldi with a positive gross margin.",
+          "localBenchmark": "German food retail earns 0.5% to 1% profit [m1-7]. Hard discounters carry only 600 to 700 lines [m1-24], so they buy more per item than any broad-range store.",
+          "killCriterion": "Do not buy a second chain, and leave buying with Wertkauf's German team, if either of these happens: quotes beat Wertkauf's terms on fewer than 40% of items, or landed cost is above Aldi's shelf price on more than 3 of the 10 signal items.",
+          "genZSignal": ""
+        }
+      ],
+      "humanChecks": [
+        {
+          "id": "h1",
+          "question": "Will German shoppers believe a newly arrived American store's own label is as good as Aldi's, or will 'cheaper than Aldi' read as 'worse than Aldi'?",
+          "whyAICannotJudge": "The evidence says Aldi owns 'low price and high quality' [m1-3, m1-13]. Whether an American name strengthens or weakens a quality claim depends on lived local attitudes. Desk research does not capture that for 1997 [m1-27].",
+          "whoToAsk": "A former Aldi or Tengelmann own-label buyer, plus a German consumer-research director who has run blind tests",
+          "relatedAssumption": "1. A basket priced a few percent below local stores will pull thrifty German households away from Aldi."
+        },
+        {
+          "id": "h2",
+          "question": "Which parts of the US service script would come across as friendly, and which as intrusive or odd? Think of greeters, staff bagging shopping, and smiling rules. Would the works council accept them?",
+          "whyAICannotJudge": "One account says Germans do not greet strangers [m1-2]. About a quarter of retail staff are unionised [m1-23]. How customers and staff would actually react is a matter of local manners and labour relations that needs people who know both.",
+          "whoToAsk": "Two or three Wertkauf store managers and a works council representative, asked separately",
+          "relatedAssumption": "2. German households will consolidate into one big US-style trip, welcomed by greeters and bag packers."
+        },
+        {
+          "id": "h3",
+          "question": "Will large German suppliers give a foreign newcomer better terms than their long-standing customers Metro, Rewe and Edeka? Or will they protect those relationships and hold our prices up?",
+          "whyAICannotJudge": "Supplier behaviour depends on unwritten relationships and the risk of retaliation by dominant buyers [m1-10, m1-11]. There was also political resistance to Toys \"R\" Us [m1-16]. Formal quotes may not reveal this.",
+          "whoToAsk": "A former category director at Metro or Rewe, and a German food-supplier sales director",
+          "relatedAssumption": "3. Walmart's scale lets it buy cheaper from German suppliers than Metro, Rewe, Edeka and Aldi."
+        }
+      ],
+      "mondayPlan": [
+        {
+          "action": "Freeze the second-chain deal and the 95-store refit plan. Tell the board the only live option is Wertkauf alone, run under its own banner and management, and set a maximum affordable loss and a year-1 success target.",
+          "owner": "founder",
+          "dueInDays": 2,
+          "spend": "none"
+        },
+        {
+          "action": "Send three field staff to price the 50-item basket at Aldi, Lidl and two hypermarkets in three regions, and mark the 10 price-signal items.",
+          "owner": "local contact",
+          "dueInDays": 7,
+          "spend": "about 15,000 DEM"
+        },
+        {
+          "action": "Brief and contract a German market research firm for the 200-household diary study and the choice-shop recruitment.",
+          "owner": "head of international strategy",
+          "dueInDays": 5,
+          "spend": "deposit of about 30,000 DEM"
+        },
+        {
+          "action": "Engage German counsel to check the choice-shop setup against the Rabattgesetz and the Zugabeverordnung. Also ask counsel to map the Ladenschluss, BauNVO and works council limits on any hours or service changes.",
+          "owner": "general counsel",
+          "dueInDays": 7,
+          "spend": "about 20,000 DEM"
+        },
+        {
+          "action": "Request Wertkauf's supplier terms on 100 items through due diligence. Hire a German procurement adviser to draft the quote requests to suppliers.",
+          "owner": "head of buying",
+          "dueInDays": 7,
+          "spend": "about 25,000 DEM"
+        }
+      ]
+    }
+  }
+}
