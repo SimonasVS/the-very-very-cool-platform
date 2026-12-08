@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { PLANS } from "../PlanSwitch";
 import { type Plan, usePlan } from "../plan";
+import { PLAN_COPY } from "@/lib/plan-features";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const reveal = {
@@ -60,22 +61,28 @@ export function Pricing() {
   return (
     <section id="pricing" className="mx-auto w-full max-w-[1600px] px-5 py-24 sm:px-8 lg:px-12">
       <motion.div {...reveal} className="flex flex-wrap items-end justify-between gap-6">
-        <h2 className="font-display text-[40px] leading-none sm:text-[56px] lg:text-[72px]">Pick how far Orbis goes</h2>
-        <p className="max-w-[360px] text-[15px] leading-relaxed text-cream-2">Priced per report. You can switch plans any time before you run.</p>
+        <h2 className="font-display text-[40px] leading-none sm:text-[56px] lg:text-[72px]">Test a new country before you pay for it</h2>
+        <p className="max-w-[360px] text-[15px] leading-relaxed text-cream-2">One payment, no subscription. You can switch plans any time before you run.</p>
       </motion.div>
       <div className="mt-14 grid gap-4 md:grid-cols-2" role="radiogroup" aria-label="Plan">
         {(Object.keys(PLANS) as Plan[]).map((p, i) => {
           const active = plan === p;
           return (
-            <motion.button
+            <motion.div
               key={p}
-              type="button"
               role="radio"
+              tabIndex={0}
               aria-checked={active}
               onClick={() => setPlan(p)}
+              onKeyDown={(e) => {
+                if (e.key === " " || e.key === "Enter") {
+                  e.preventDefault();
+                  setPlan(p);
+                }
+              }}
               {...reveal}
               transition={{ ...reveal.transition, delay: i * 0.12 }}
-              className={`group relative flex flex-col rounded-panel border p-8 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_rgb(239_244_255/0.12)] sm:p-10 ${active ? "border-cream/25 bg-navy-2" : "border-cream/8 hover:border-cream/15 hover:bg-cream/[0.02]"}`}
+              className={`group relative flex cursor-pointer flex-col rounded-panel border p-8 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_rgb(239_244_255/0.12)] sm:p-10 ${active ? "border-cream/25 bg-navy-2" : "border-cream/8 hover:border-cream/15 hover:bg-cream/[0.02]"}`}
             >
               <div className="flex items-center justify-between gap-4">
                 <h3 className="text-[22px] font-semibold leading-tight">{PLANS[p].name}</h3>
@@ -86,15 +93,31 @@ export function Pricing() {
                   {active ? "Selected" : "Choose"}
                 </span>
               </div>
-              <p className="mt-2 text-[16px] text-cream-2">{PLANS[p].tagline}</p>
-              <p className="mt-12 flex items-baseline gap-3 border-t border-cream/10 pt-6">
+              <p className="mt-2 text-[16px] text-cream-2">{PLAN_COPY[p].question}</p>
+              <p className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-cream/10 pt-6">
                 <span className="font-display text-[72px] leading-none sm:text-[88px]">{PLANS[p].price}</span>
-                <span className="text-[15px] text-cream-3">+ VAT, per report</span>
+                <span className="text-[15px] text-cream-3">+ VAT ({PLAN_COPY[p].withVat})</span>
               </p>
-            </motion.button>
+              <p className="mt-8 text-[16px] font-semibold">{PLAN_COPY[p].lede}</p>
+              {PLAN_COPY[p].intro && <p className="mt-4 text-[14px] text-cream-3">{PLAN_COPY[p].intro}</p>}
+              <ul className="mt-4">
+                {PLAN_COPY[p].features.map((f) => (
+                  <li key={f.name} className="flex items-baseline gap-3 border-t border-cream/8 py-3 text-[15px] leading-snug">
+                    <Check size={14} strokeWidth={2.5} className={`shrink-0 translate-y-[2px] ${f.soon ? "text-cream/25" : "text-cream-2"}`} aria-hidden />
+                    <span className={f.soon ? "text-cream-3" : "text-cream-2"}>
+                      <span className={f.soon ? "font-medium text-cream-2" : "font-medium text-cream"}>{f.name}</span>, {f.detail}
+                    </span>
+                    {f.soon && <span className="ml-auto shrink-0 rounded-tag border border-cream/12 px-2 py-0.5 text-[12px] text-cream-3">Coming soon</span>}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
           );
         })}
       </div>
+      <p className="mt-6 max-w-[720px] text-[13px] leading-relaxed text-cream-3">
+        Money-at-risk figures are estimates, not guarantees. Real-world tests such as ads, pop-ups and research are paid separately. Early launch prices. Features marked coming soon are not in this demo yet.
+      </p>
     </section>
   );
 }
