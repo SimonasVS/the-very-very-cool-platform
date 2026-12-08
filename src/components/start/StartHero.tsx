@@ -19,8 +19,54 @@ const EXAMPLES = [
 const SAMPLE_HREF = "/demo/starbucks-au-2000";
 const ease = [0.16, 1, 0.3, 1] as const;
 
-const VERDICT_TEXT = { go: "Go", adapt: "Adapt", test_first: "Test first", kill: "Kill" } as const;
+const VERDICTS = [
+  { key: "go", label: "Go" },
+  { key: "adapt", label: "Adapt" },
+  { key: "test_first", label: "Test first" },
+  { key: "kill", label: "Kill" },
+] as const;
+const VERDICT_FILL = { go: "bg-cream", adapt: "bg-amber", test_first: "bg-amber", kill: "bg-coral" } as const;
 const VERDICT_TONE = { go: "text-cream", adapt: "text-amber", test_first: "text-amber", kill: "text-coral" } as const;
+
+/**
+ * The verdict Orbis gave the recorded Starbucks run, shown as the scale it is
+ * picked from: four stops, the marker on the real one.
+ */
+function VerdictScale({ verdict, delay, reduce }: { verdict: DemoPreview["verdict"]; delay: number; reduce: boolean }) {
+  const label = VERDICTS.find((v) => v.key === verdict)?.label ?? verdict;
+  return (
+    <motion.div
+      initial={reduce ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease, delay }}
+      className="relative z-20 mt-8 w-full sm:max-w-[400px] lg:absolute lg:bottom-[24%] lg:left-0 lg:mt-0 lg:w-[280px] xl:w-[300px]"
+    >
+      <Link
+        href={SAMPLE_HREF}
+        aria-label={`Sample report: Starbucks entering Australia in 2000. Verdict: ${label}. Starbucks closed 61 of its 84 stores in 2008. Open the report`}
+        className="group block rounded-btn outline-offset-8"
+      >
+        <p className="text-[14px] text-cream-3">Orbis on Starbucks, Australia 2000</p>
+        <ol className="mt-4 grid grid-cols-4 gap-1" aria-hidden>
+          {VERDICTS.map((v) => {
+            const on = v.key === verdict;
+            return (
+              <li key={v.key} className="flex flex-col gap-2">
+                <span className={`h-2.5 rounded-tag ${on ? VERDICT_FILL[v.key] : "bg-cream/12"}`} />
+                <span className={`whitespace-nowrap text-[14px] ${on ? `font-medium ${VERDICT_TONE[v.key]}` : "text-cream-3"}`}>{v.label}</span>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="mt-5 text-balance text-[16px] leading-snug text-cream">Starbucks closed 61 of its 84 stores in 2008</p>
+        <span className="mt-3 inline-flex items-center gap-1.5 text-[14px] text-cream-2 transition-colors group-hover:text-cream">
+          Open the sample report <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+        </span>
+      </Link>
+    </motion.div>
+  );
+}
+
 export function StartHero({ demo }: { demo: DemoPreview | null }) {
   const router = useRouter();
   const { plan } = usePlan();
@@ -54,22 +100,19 @@ export function StartHero({ demo }: { demo: DemoPreview | null }) {
       : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease, delay } };
 
   return (
-    <section className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-10 px-5 pb-16 pt-8 sm:px-8 lg:min-h-[calc(100dvh-88px)] lg:grid-cols-[1fr_1.02fr] lg:grid-rows-[auto_auto] lg:content-center lg:gap-x-10 lg:gap-y-0 lg:px-12 lg:pb-12 lg:pt-4">
-      {/* Left: the promise, the two actions, and what it costs against the alternative */}
-      <div className="relative z-10 max-w-[640px] lg:col-start-1 lg:row-start-1 lg:self-end">
-        <motion.h1 {...fade(0.05)} className="font-display text-[40px] leading-[1.04] sm:text-[60px] xl:text-[72px]">
-          Know if your product fits a new country before you commit
+    <section className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-8 px-5 pb-16 pt-8 sm:px-8 lg:min-h-[calc(100dvh-88px)] lg:grid-cols-[1fr_1.02fr] lg:items-center lg:gap-x-12 lg:px-12 lg:pb-12 lg:pt-4">
+      {/* Left: the promise and the two actions, nothing stacked under them */}
+      <div className="relative z-10 max-w-[640px]">
+        <motion.h1 {...fade(0.05)} className="font-display text-[48px] leading-[1.02] sm:text-[64px] xl:text-[72px]">
+          Know if your product <br className="hidden sm:block" />
+          fits a new country
         </motion.h1>
 
-        <motion.p {...fade(0.15)} className="mt-6 max-w-[560px] text-[16px] leading-relaxed text-cream-2 sm:text-[17px]">
-          Tell Orbis, our AI analyst, what you sell and where. You get a verdict, the riskiest assumptions ranked with their sources, and the cheap tests to run before you
-          commit money.
-        </motion.p>
-        <motion.p {...fade(0.2)} className="mt-3 max-w-[560px] text-[14px] leading-relaxed text-cream-3 sm:text-[15px]">
-          For brands and companies going abroad, and the accelerators, export agencies and banks that back them.
+        <motion.p {...fade(0.15)} className="mt-6 max-w-[480px] text-[17px] leading-relaxed text-cream-2 sm:text-[18px]">
+          A verdict, the riskiest assumptions and the cheap tests to run before you commit money
         </motion.p>
 
-        <div className="mt-8">
+        <div className="mt-10">
           <AnimatePresence mode="wait" initial={false}>
             {!open ? (
               <motion.div
@@ -183,30 +226,9 @@ export function StartHero({ demo }: { demo: DemoPreview | null }) {
         </div>
       </div>
 
-      <div className="relative z-10 order-2 max-w-[640px] lg:order-none lg:col-start-1 lg:row-start-2 lg:self-start">
-        {/* Price and time against the usual alternative, then the risk reducers */}
-        <motion.dl {...fade(0.3)} className="grid grid-cols-2 divide-x divide-cream/10 border-y border-cream/10 text-[13px] leading-snug sm:text-[14px] lg:mt-9">
-          {(Object.keys(PLANS) as (keyof typeof PLANS)[]).map((p) => (
-            <div key={p} className="py-4 pr-3 pl-3 first:pl-0 sm:px-5 sm:first:pl-0">
-              <dt className={plan === p ? "text-cream" : "text-cream-2"}>{PLANS[p].name}</dt>
-              <dd className="mt-1 text-[17px] font-semibold text-cream sm:text-[20px]">
-                {PLANS[p].price} <span className="text-[13px] font-normal text-cream-3 sm:text-[14px]">+ VAT</span>
-              </dd>
-              <dd className="mt-0.5 text-cream-2">{p === "full" ? "Should we go?" : "How do we win there?"}</dd>
-              <dd className="text-cream-3">{p === "full" ? "1 h" : "4 h"} of checking by a person</dd>
-            </div>
-          ))}
-        </motion.dl>
-        <motion.ul {...fade(0.38)} className="mt-4 flex flex-col gap-x-6 gap-y-1.5 text-[14px] text-cream-2 sm:flex-row sm:flex-wrap">
-          <li>Research in minutes, then a person checks it</li>
-          <li>Every finding shows its source</li>
-          <li>You decide what you upload</li>
-        </motion.ul>
-      </div>
-
-      {/* Right: Orbis up front, with one line of the real sample report beside his feet */}
-      <div className="relative order-3 flex flex-col lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block lg:h-[min(760px,calc(100dvh-120px))] lg:min-h-[620px] lg:self-center">
-        <div className="relative ml-auto h-[300px] w-[68%] sm:h-[440px] sm:w-[60%] lg:absolute lg:right-[-9%] lg:top-0 lg:h-[94%] lg:w-[70%]">
+      {/* Right: Orbis up front, presenting the verdict from the real sample report */}
+      <div className="relative flex flex-col lg:block lg:h-[min(760px,calc(100dvh-120px))] lg:min-h-[620px]">
+        <div className="relative ml-auto h-[320px] w-[72%] sm:h-[440px] sm:w-[60%] lg:absolute lg:right-[-9%] lg:top-0 lg:h-[94%] lg:w-[70%]">
           <Orbis className="h-full w-full" />
         </div>
         <AnimatePresence mode="wait">
@@ -216,32 +238,14 @@ export function StartHero({ demo }: { demo: DemoPreview | null }) {
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.35, ease }}
-            className="absolute left-0 top-[4%] z-10 max-w-[150px] rounded-card rounded-br-tag border border-cream/10 bg-navy-2 p-4 text-[14px] leading-snug text-cream sm:max-w-[240px] lg:left-[12%] lg:top-[16%]"
+            className="absolute left-0 top-[4%] z-10 max-w-[150px] rounded-card rounded-br-tag border border-cream/10 bg-navy-2 p-4 text-[14px] leading-snug text-cream sm:max-w-[240px] lg:left-[8%] lg:top-[14%]"
             aria-live="polite"
           >
             {line}
           </motion.div>
         </AnimatePresence>
 
-        {demo && (
-          <motion.article
-            {...fade(0.45)}
-            aria-label="Excerpt from the free sample report"
-            className="relative z-20 mt-4 w-full rounded-panel border border-cream/12 bg-navy-2 p-5 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)] sm:max-w-[400px] lg:absolute lg:bottom-[4%] lg:left-0 lg:mt-0 lg:w-[340px]"
-          >
-            <p className="text-[13px] text-cream-3">Sample report: Starbucks entering Australia, judged on what was knowable in 2000</p>
-            <div className="mt-3 flex items-end gap-4">
-              <p className={`shrink-0 whitespace-nowrap font-display text-[44px] leading-[0.9] ${VERDICT_TONE[demo.verdict]}`}>{VERDICT_TEXT[demo.verdict]}</p>
-              <p className="pb-0.5 text-[13px] leading-snug text-cream-2">What happened: Starbucks closed 61 of its 84 stores in 2008.</p>
-            </div>
-            <p className="mt-4 border-t border-cream/10 pt-3 text-[13px] leading-relaxed text-cream-3">
-              {demo.findings} findings from {demo.sources.length} sources, each one linked
-            </p>
-            <Link href={SAMPLE_HREF} className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-cream underline decoration-cream/30 underline-offset-4 transition-colors hover:decoration-cream">
-              Open the full sample report <ArrowRight size={14} />
-            </Link>
-          </motion.article>
-        )}
+        {demo && <VerdictScale verdict={demo.verdict} delay={0.4} reduce={!!reduce} />}
       </div>
     </section>
   );
