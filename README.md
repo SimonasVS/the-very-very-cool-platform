@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/readme/hero.webp" alt="Pre-Game. Win before you play. Check if your product fits a new country's habits, then run three cheap tests before you bet the budget. Orbis, the astronaut mascot, says: Hi, I'm Orbis. Tell me what you sell and where." width="100%">
+<img src="docs/readme/hero.webp" alt="Pre-Game, win before you play. Know if your product fits a new country: a verdict, the riskiest assumptions and the cheap tests to run before you commit money. Orbis the astronaut shows the Starbucks Australia 2000 sample verdict, Test first." width="100%">
 
 # Pre-Game 🚀
 
@@ -41,7 +41,7 @@ Pre-Game is that check. It is the warm-up before the real game: you find out whe
 
 ## 📸 See it in action
 
-Real screenshots of the app. The check step uses the built-in sample business; the rest comes from the recorded Starbucks Australia 2000 demo, which runs on illustrative inputs written as the plan might have looked in 2000, not company figures. The UI still carries its working name, LaunchLab.
+Real screenshots of the app. The check step uses the built-in sample business; the rest comes from the recorded Starbucks Australia 2000 demo, which runs on illustrative inputs written as the plan might have looked in 2000, not company figures. They were taken before the rename, so the app still says LaunchLab in them.
 
 <table>
   <tr>
