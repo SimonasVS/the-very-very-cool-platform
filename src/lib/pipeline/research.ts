@@ -65,8 +65,10 @@ export function toEvidence(pieces: CitedText[], market: string, opts: { idPrefix
   let buffer = "";
   let bufferSources: Evidence["sources"] = [];
   const flush = () => {
-    const claim = buffer.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, "").replace(/\s+/g, " ").trim();
-    if (claim.length >= 12) out.push({ id: `${prefix}-${++n}`, market, topic, claim, sources: dedupeSources(bufferSources), verified: bufferSources.length > 0 });
+    const { text, links } = splitInlineSources(buffer.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, ""));
+    const claim = text.replace(/\s+/g, " ").trim();
+    const sources = dedupeSources([...bufferSources, ...links]);
+    if (claim.length >= 12) out.push({ id: `${prefix}-${++n}`, market, topic, claim, sources, verified: sources.length > 0 });
     buffer = "";
     bufferSources = [];
   };
@@ -94,13 +96,37 @@ export function toEvidence(pieces: CitedText[], market: string, opts: { idPrefix
   const terms = (opts.hindsightTerms ?? []).map((t) => t.toLowerCase()).filter((t) => t.length > 2);
   if (!terms.length) return out;
   const mentions = (e: Evidence) =>
-    [e.claim, ...e.sources.flatMap((s) => [s.title ?? "", s.quote])].some((text) => terms.some((t) => text.toLowerCase().includes(t)));
+    [e.claim, ...e.sources.flatMap((s) => [s.title ?? "", s.quote, s.url])].some((text) => terms.some((t) => text.toLowerCase().includes(t)));
   return out.filter((e) => !mentions(e));
+}
+
+/**
+ * With dynamic web search the model sometimes writes its sources as markdown
+ * links ("[Source: [Title](https://...)]") instead of attaching citations.
+ * Take those links out of the claim and keep them as sources.
+ */
+export function splitInlineSources(raw: string): { text: string; links: Evidence["sources"] } {
+  const links: Evidence["sources"] = [];
+  const linkRe = /\[([^\[\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  const collect = (chunk: string) => {
+    for (const m of chunk.matchAll(linkRe)) links.push({ url: m[2], title: m[1].trim(), quote: "" });
+  };
+  // "[Source: ...]" / "[Sources: ...]" blocks are removed whole.
+  let text = raw.replace(/\s*\[Sources?:\s*((?:[^\[\]]|\[[^\[\]]*\])*)\]/gi, (_all, inner: string) => {
+    collect(inner);
+    return "";
+  });
+  // Any other link keeps its words in the claim.
+  text = text.replace(linkRe, (_all, title: string, url: string) => {
+    links.push({ url, title: title.trim(), quote: "" });
+    return title;
+  });
+  return { text, links };
 }
 
 function dedupeSources(s: Evidence["sources"]): Evidence["sources"] {
   const seen = new Set<string>();
-  return s.filter((x) => (seen.has(x.url + x.quote) ? false : (seen.add(x.url + x.quote), true)));
+  return s.filter((x) => (seen.has(x.url) ? false : (seen.add(x.url), true)));
 }
 
 /** Words that identify the company, for the hindsight guard. Drops legal suffixes. */

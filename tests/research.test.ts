@@ -29,3 +29,18 @@ describe("toEvidence", () => {
     expect(ev.map((e) => e.claim)).toEqual(["Cafes are everywhere in Sydney."]);
   });
 });
+
+describe("inline markdown sources", () => {
+  it("moves [Source: [title](url)] links out of the claim and into sources", async () => {
+    const { toEvidence } = await import("../src/lib/pipeline/research");
+    const ev = toEvidence(
+      [{ text: "## Cultural fit and habits\n- Espresso arrived after the war. [Sources: [Coffeeteca](https://a.com/x), [Wikipedia: Pellegrini's](https://en.wikipedia.org/wiki/P)]\n- Rents in the [Sydney CBD](https://b.com) are high and rising fast.", citations: [] }],
+      "Australia",
+    );
+    expect(ev[0].claim).toBe("Espresso arrived after the war.");
+    expect(ev[0].sources.map((s) => s.url)).toEqual(["https://a.com/x", "https://en.wikipedia.org/wiki/P"]);
+    expect(ev[0].verified).toBe(true);
+    expect(ev[1].claim).toBe("Rents in the Sydney CBD are high and rising fast.");
+    expect(ev[1].sources[0].title).toBe("Sydney CBD");
+  });
+});
