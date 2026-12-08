@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <main className="relative overflow-x-clip bg-[radial-gradient(120%_80%_at_70%_0%,#0a1c6b_0%,#010828_55%)]">
       <Nav />
-      <StartHero />
+      <StartHero demo={demo} />
       {demo && <Proof data={demo} />}
       <DemoTeaser />
       <Pricing />
