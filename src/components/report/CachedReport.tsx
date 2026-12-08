@@ -3,12 +3,13 @@ import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
 import { cachedRaw, cachedReport } from "@/lib/client/report-cache";
 import type { Report, Verdict } from "@/lib/domain/schema";
+import { mergeReports } from "@/lib/report-merge";
 import { ChecksFlow } from "./ChecksFlow";
 import { ReportView } from "./ReportView";
 
 /**
- * Prefers the browser's copy of a report (always the newest for this visitor),
- * falls back to the server's file. On Vercel the server may not have the file.
+ * Shows the server's file, filled in with any final verdict only the browser's copy has.
+ * On Vercel the server may not have the file at all; then the browser's copy is used.
  */
 function useReport(runId: string, server: Report | null) {
   // The raw string is a stable snapshot; null on the server and before hydration.
@@ -18,7 +19,10 @@ function useReport(runId: string, server: Report | null) {
     () => null,
   );
   const cached = useMemo(() => (raw ? cachedReport(runId) : null), [raw, runId]);
-  return { report: cached ?? server, from: cached ? ("cache" as const) : ("server" as const), checked: raw !== null };
+  const report = useMemo(() => (cached && server ? mergeReports(server, cached) : (cached ?? server)), [cached, server]);
+  // Remount only when a verdict actually changes, not when the same report arrives from another source.
+  const from = report ? report.markets.map((m) => m.finalVerdict?.verdict ?? "-").join() : "";
+  return { report, from, checked: raw !== null };
 }
 
 const noop = () => () => {};

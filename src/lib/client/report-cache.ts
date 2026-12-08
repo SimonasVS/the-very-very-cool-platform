@@ -8,7 +8,10 @@ export function cacheReport(r: Report) {
   try {
     sessionStorage.setItem(key(r.runId), JSON.stringify(r));
   } catch {
-    /* storage full or blocked: the server copy is still there */
+    // Storage full or blocked: drop the old copy so it can't hide the newer server one.
+    try {
+      sessionStorage.removeItem(key(r.runId));
+    } catch {}
   }
 }
 

@@ -7,10 +7,12 @@ import { CostTracker } from "@/lib/llm/cost";
 import { ReplayLLM } from "@/lib/llm/recorded";
 import type { LLM } from "@/lib/llm/types";
 import { applyJudgements } from "@/lib/pipeline/run";
+import { mergeReports } from "@/lib/report-merge";
 import { loadReport, saveReport } from "@/lib/store";
 
 export const maxDuration = 300;
 
+const RUN_ID = /^[a-zA-Z0-9-]{1,64}$/;
 const Body = z.object({ market: z.string(), judgements: z.array(HumanJudgement).length(3) });
 
 /** One verdict update per run at a time (double clicks, two markets at once). */
@@ -23,10 +25,13 @@ const inFlight = new Set<string>();
  */
 export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
+  if (!RUN_ID.test(id)) return jsonError(404, "No report with that id.");
   const body = await req.json().catch(() => null);
   // On Vercel another instance may have written the report, so the browser sends its copy too.
   const sent = Report.safeParse(body?.report);
-  const report = (await loadReport(id)) ?? (sent.success && sent.data.runId === id ? sent.data : null);
+  const browserCopy = sent.success && sent.data.runId === id ? sent.data : null;
+  const serverCopy = await loadReport(id);
+  const report = serverCopy && browserCopy ? mergeReports(serverCopy, browserCopy) : (serverCopy ?? browserCopy);
   if (!report) return jsonError(404, "No report with that id.");
 
   const parsed = Body.safeParse(body);
@@ -63,7 +68,8 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     try {
       const updated = await applyJudgements({ llm, tracker, report, market, judgements, emit });
       // Reload and merge only this market, in case the report changed meanwhile.
-      const latest = (await loadReport(id)) ?? report;
+      const saved = await loadReport(id);
+      const latest = saved ? mergeReports(saved, report) : report;
       const merged = { ...latest, cost: updated.cost, markets: latest.markets.map((m) => (m.market === market ? updated.markets.find((u) => u.market === market)! : m)) };
       await saveReport(merged);
       emit({ type: "done", runId: id, report: merged });

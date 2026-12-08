@@ -11,6 +11,7 @@ const DIR = dataDir("runs");
 const SAFE_ID = /^[a-zA-Z0-9-]+$/;
 
 export async function saveReport(r: Report): Promise<void> {
+  if (!SAFE_ID.test(r.runId)) throw new Error("Unsafe run id.");
   await fs.mkdir(DIR, { recursive: true });
   await fs.writeFile(path.join(DIR, `${r.runId}.json`), JSON.stringify(r, null, 2));
 }
