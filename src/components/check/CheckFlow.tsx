@@ -369,7 +369,7 @@ export function CheckFlow() {
             className="mx-auto grid min-h-[calc(100dvh-260px)] max-w-[1000px] items-center gap-10 lg:grid-cols-[280px_1fr]"
           >
             <div className="relative mx-auto h-[220px] w-[200px] lg:h-[340px] lg:w-[280px]">
-              <Orbis className="absolute inset-0" />
+              <Orbis mode="3d" className="absolute inset-0" />
             </div>
             <div>
               <p className="text-[12px] text-cream/45">
@@ -551,7 +551,7 @@ export function CheckFlow() {
           <div className="rounded-panel border border-cream/10 bg-navy-2/80 p-6 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.8)]">
             <div className="flex items-center gap-4">
               <div className="relative h-24 w-20 shrink-0">
-                <Orbis className="absolute inset-0" />
+                <Orbis mode="3d" className="absolute inset-0" />
               </div>
               <div>
                 <p className="text-[12px] text-cream/50">{PLANS[plan].name}</p>

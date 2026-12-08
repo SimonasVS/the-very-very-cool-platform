@@ -113,7 +113,7 @@ export function ReportView({ report, changedFrom, initialMarket }: { report: Rep
           )}
         </div>
         <div className="relative mx-auto hidden h-[300px] w-[260px] lg:block">
-          <Orbis className="absolute inset-0" />
+          <Orbis mode="3d" className="absolute inset-0" />
         </div>
       </header>
 

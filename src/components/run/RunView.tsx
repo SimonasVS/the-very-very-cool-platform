@@ -189,7 +189,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
 
           <div className="mt-8 grid items-center gap-6 sm:grid-cols-[200px_1fr]">
             <div className="relative mx-auto h-[240px] w-[200px]">
-              <Orbis className="absolute inset-0" />
+              <Orbis mode="3d" className="absolute inset-0" />
             </div>
             <AnimatePresence mode="wait">
               {verdict ? (

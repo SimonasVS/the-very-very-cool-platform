@@ -73,7 +73,7 @@ export function ChecksFlow({ report, market }: { report: Report; market: MarketR
 
       <div className="grid min-h-[calc(100dvh-260px)] items-center gap-10 lg:grid-cols-[260px_1fr]">
         <div className="relative mx-auto h-[220px] w-[200px] lg:h-[320px] lg:w-[260px]">
-          <Orbis className="absolute inset-0" />
+          <Orbis mode="3d" className="absolute inset-0" />
         </div>
         <AnimatePresence mode="wait" custom={dir}>
           {!review && c ? (
