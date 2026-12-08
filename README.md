@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/readme/hero.webp" alt="Pre-Game: find out if your product fits a new country's habits, then run three cheap tests before you bet the budget. Orbis, the astronaut mascot, says: Hi, I'm Orbis. Tell me what you sell and where." width="100%">
+<img src="docs/readme/hero.webp" alt="Pre-Game. Win before you play. Check if your product fits a new country's habits, then run three cheap tests before you bet the budget. Orbis, the astronaut mascot, says: Hi, I'm Orbis. Tell me what you sell and where." width="100%">
 
 # Pre-Game 🚀
 
-**Will your product fit there? Find out before you launch abroad.**
+**Win before you play.** Will your product fit there? Find out before you launch abroad.
 
 An AI analyst that checks whether your product fits a new country's habits, gives you a verdict, and plans the cheap tests to run before you sign a single lease.
 
