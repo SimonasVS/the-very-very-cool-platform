@@ -1,5 +1,5 @@
 "use client";
-import { ArrowLeft, ArrowRight, ChevronDown, CircleCheck, CircleDashed, Lock, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ArrowRight, CircleCheck, CircleDashed, Lock, Pencil, Plus, TriangleAlert } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -14,7 +14,7 @@ import { SAMPLE_INTAKE } from "@/lib/sample-intake";
 import { Orbis } from "../mascot/Orbis";
 import { usePlan } from "../plan";
 import { PLANS } from "../PlanSwitch";
-import { Chips, Field, fieldId, MarketsInput, MoneyInput, MultiChips, NumberInput, TextInput } from "./fields";
+import { Chips, fieldId, MarketsInput, MoneyInput, MultiChips, NumberInput, TextInput } from "./fields";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const MAX_MARKETS = 3;
@@ -171,33 +171,30 @@ export function CheckFlow() {
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [profile, setProfile] = useState<CompanyProfile>(() => CompanyProfile.parse({}));
   const [prov, setProv] = useState<ProvenanceMap>({});
-  const [followUps, setFollowUps] = useState<FollowUp[]>([]);
   const [skipped, setSkipped] = useState<IntakeResult["skippedFiles"]>([]);
-  const [open, setOpen] = useState<Set<string>>(new Set());
-  const [flash, setFlash] = useState<string | null>(null);
   const [code, setCode] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [steps, setSteps] = useState<Step[]>([]);
   const [at, setAt] = useState(0);
   const [dir, setDir] = useState(1);
-  const [editing, setEditing] = useState<{ title: string; fields: Def[] } | null>(null);
+  const [editingPath, setEditingPath] = useState<string | null>(null);
+  const [snapshot, setSnapshot] = useState<{ profile: CompanyProfile; prov: ProvenanceMap } | null>(null);
 
   useEffect(() => {
     const apply = (r: IntakeResult, sample: boolean) => {
       setProfile(r.profile);
       setProv(r.provenance);
-      setFollowUps(r.followUps);
       setSkipped(r.skippedFiles);
       setSteps(buildSteps(r));
       setAt(0);
       setLoad({ state: "ready", sample });
-      const g = evaluateGate(r.profile, r.provenance);
-      const needs = new Set([...g.missingHardMinimumFields.map(jumpTarget)].map(sectionOf).filter(Boolean) as string[]);
-      setOpen(needs);
     };
     if (params.get("sample") === "1") return apply(SAMPLE_INTAKE, true);
     const pitch = sessionStorage.getItem("launchlab:pitch");
-    if (!pitch) return setLoad({ state: "error", message: "Start by describing your business." });
+    if (!pitch) {
+      queueMicrotask(() => setLoad({ state: "error", message: "Start by describing your business." }));
+      return;
+    }
     const body = new FormData();
     body.set("pitch", pitch);
     takePendingFiles().forEach((f) => body.append("files", f));
@@ -218,8 +215,6 @@ export function CheckFlow() {
 
   const gate = useMemo(() => evaluateGate(profile, prov), [profile, prov]);
   const hardMissing = new Set(gate.missingHardMinimumFields.map(jumpTarget));
-  const full = gate.modules.filter((m) => m.status === "full").length;
-  const limited = gate.modules.filter((m) => m.status === "limited").length;
 
   function set(path: string, value: unknown) {
     setProfile((p) => CompanyProfile.parse(setPath(p, path, value)));
@@ -233,18 +228,6 @@ export function CheckFlow() {
     if (own) return own;
     const kids = Object.entries(prov).filter(([k]) => k.startsWith(`${path}.`)).map(([, v]) => v);
     return kids.length ? (kids.every((v) => v === "inferred") ? "inferred" : kids.includes("file") ? "file" : "user") : undefined;
-  }
-  function jump(key: string) {
-    const path = jumpTarget(key);
-    const sec = sectionOf(path);
-    if (sec) setOpen((o) => new Set(o).add(sec));
-    setFlash(path);
-    setTimeout(() => {
-      const el = document.getElementById(fieldId(path));
-      el?.scrollIntoView({ behavior: "smooth", block: "center" });
-      el?.querySelector<HTMLElement>("input,textarea,button")?.focus({ preventScroll: true });
-    }, 60);
-    setTimeout(() => setFlash(null), 1800);
   }
   function run() {
     if (!gate.canRun) return;
@@ -425,47 +408,77 @@ export function CheckFlow() {
           </motion.form>
         ) : (
           <motion.div key="review" initial={{ opacity: 0, x: dir * 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }} transition={{ duration: 0.45, ease }}>
-            <Review />
+            {review()}
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Edit drawer */}
-      <AnimatePresence>
-        {editing && (
-          <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 bg-navy/70 backdrop-blur-sm" onClick={() => setEditing(null)} />
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label={editing.title}
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ duration: 0.5, ease }}
-              className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[560px] flex-col border-l border-cream/10 bg-navy-2"
-            >
-              <div className="flex items-center justify-between border-b border-cream/10 px-7 py-5">
-                <h2 className="font-display text-2xl">{editing.title}</h2>
-                <button type="button" onClick={() => setEditing(null)} className="rounded-btn btn-primary px-5 py-2 text-sm font-semibold text-navy">
-                  Done
-                </button>
-              </div>
-              <div className="flex-1 space-y-7 overflow-y-auto px-7 py-7">
-                {editing.fields.map((d) => (
-                  <Field key={d.path} path={d.path} label={d.label} hint={d.hint} source={sourceOf(d.path)} missing={hardMissing.has(d.path)} onConfirm={() => confirm(d.path)}>
-                    {input(d)}
-                  </Field>
-                ))}
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
     </div>
   );
 
-  function Review() {
+  function startEdit(path: string) {
+    setSnapshot({ profile, prov });
+    setEditingPath(path);
+    setTimeout(() => document.getElementById(fieldId(path))?.querySelector<HTMLElement>("input,textarea,button[role=radio]")?.focus(), 80);
+  }
+  function endEdit(keep: boolean) {
+    if (!keep && snapshot) {
+      setProfile(snapshot.profile);
+      setProv(snapshot.prov);
+    } else if (editingPath) confirm(editingPath);
+    setEditingPath(null);
+    setSnapshot(null);
+  }
+
+  function row(d: Def) {
+    const editing = editingPath === d.path;
+    const src = sourceOf(d.path);
+    return (
+      <li key={d.path} id={fieldId(d.path)} className="scroll-mt-28">
+        {editing ? (
+          <div
+            className="bg-navy/50 px-6 py-5"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") endEdit(false);
+              if (e.key === "Enter" && !(e.target instanceof HTMLTextAreaElement)) endEdit(true);
+            }}
+          >
+            <p className="mb-3 text-[13px] text-cream-2">{d.label}</p>
+            {input(d)}
+            {d.hint && <p className="mt-2 text-[12px] text-cream-3">{d.hint}</p>}
+            <div className="mt-4 flex gap-2">
+              <button type="button" onClick={() => endEdit(true)} className="rounded-btn btn-primary px-4 py-2 text-[13px] font-semibold">
+                Save
+              </button>
+              <button type="button" onClick={() => endEdit(false)} className="rounded-btn px-4 py-2 text-[13px] text-cream-2 hover:text-cream">
+                Cancel
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => startEdit(d.path)}
+            disabled={!!editingPath}
+            className="group grid w-full grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 px-6 py-4 text-left transition-colors hover:bg-white/[0.025] disabled:hover:bg-transparent sm:grid-cols-[210px_1fr_auto]"
+          >
+            <span className="text-[13px] text-cream-3">{d.label}</span>
+            <span className="order-3 col-span-2 text-[15px] leading-relaxed text-cream sm:order-none sm:col-span-1">{value(d)}</span>
+            <span className="flex items-center gap-3 text-[12px]">
+              {src === "inferred" && (
+                <span className="flex items-center gap-1.5 text-amber">
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber" /> Orbis guessed
+                </span>
+              )}
+              <Pencil size={14} className="text-cream-3 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden />
+            </span>
+          </button>
+        )}
+      </li>
+    );
+  }
+
+  function review() {
     const sharpen = gate.modules
       .filter((m) => m.status !== "full" && m.missingFields[0])
       .map((m) => ({ moduleId: m.moduleId, path: jumpTarget(m.missingFields[0]), line: m.limitations[0] }))
@@ -476,28 +489,36 @@ export function CheckFlow() {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-14">
         <div>
           <h1 className="font-display text-[40px] leading-[1] sm:text-[56px]">Here is what Orbis understood</h1>
-          <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-cream/60">Check it reads right. Tap any part to change it. Nothing here uses the AI; only the run does.</p>
-          <ul className="mt-8 divide-y divide-cream/8 overflow-hidden rounded-panel border border-cream/10 bg-navy-2/60">
-            {SECTIONS.map((s) => {
-              const filled = s.fields.filter((d) => !isEmpty(getPath(profile, d.path)));
-              const guess = s.fields.some((d) => sourceOf(d.path) === "inferred");
-              const needs = s.fields.some((d) => hardMissing.has(d.path));
+          <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-cream-2">Check it reads right. Click any answer to change it.</p>
+          <div className="mt-8 space-y-4">
+            {SECTIONS.map((sec) => {
+              const shown = sec.fields.filter((d) => !isEmpty(getPath(profile, d.path)) || editingPath === d.path);
+              const addable = sec.fields.filter((d) => isEmpty(getPath(profile, d.path)) && editingPath !== d.path);
               return (
-                <li key={s.id}>
-                  <button type="button" onClick={() => setEditing({ title: s.title, fields: s.fields })} className="group grid w-full gap-1 px-6 py-5 text-left transition-colors hover:bg-white/[0.03] sm:grid-cols-[200px_1fr_auto] sm:gap-6">
-                    <span className="text-[14px] font-medium text-cream">{s.title}</span>
-                    <span className="min-w-0 text-[14px] leading-relaxed text-cream/75">
-                      {filled.length === 0 ? <span className="text-cream/35">Not added</span> : filled.map((d) => <span key={d.path} className="block">{summary(d)}</span>)}
-                    </span>
-                    <span className="flex items-center gap-3 text-[12px]">
-                      {needs ? <span className="text-amber">Needed</span> : guess ? <span className="text-amber">Check our guess</span> : null}
-                      <span className="text-cream-3 transition-colors group-hover:text-cream">Edit</span>
-                    </span>
-                  </button>
-                </li>
+                <section key={sec.id} aria-labelledby={`sec-${sec.id}`} className="overflow-hidden rounded-card border border-cream/8 bg-navy-2/60">
+                  <h2 id={`sec-${sec.id}`} className="px-6 pb-1 pt-5 text-[14px] font-medium text-cream">
+                    {sec.title}
+                  </h2>
+                  {shown.length > 0 && <ul className="divide-y divide-cream/6">{shown.map(row)}</ul>}
+                  {addable.length > 0 && (
+                    <div className="flex flex-wrap gap-x-4 gap-y-2 px-6 pb-5 pt-3">
+                      {addable.map((d) => (
+                        <button
+                          key={d.path}
+                          type="button"
+                          disabled={!!editingPath}
+                          onClick={() => startEdit(d.path)}
+                          className={`flex items-center gap-1 text-[13px] transition-colors disabled:opacity-40 ${hardMissing.has(d.path) ? "text-amber" : "text-cream-3 hover:text-cream"}`}
+                        >
+                          <Plus size={13} /> {d.label.replace(/^Or (your |the |a )?/i, "")}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </section>
               );
             })}
-          </ul>
+          </div>
 
           {sharpen.length > 0 && (
             <div className="mt-10">
@@ -508,7 +529,8 @@ export function CheckFlow() {
                   <button
                     key={x.path}
                     type="button"
-                    onClick={() => setEditing({ title: defFor(x.path).label, fields: [defFor(x.path)] })}
+                    onClick={() => startEdit(defFor(x.path).path)}
+                    disabled={!!editingPath}
                     className="rounded-card border border-cream/10 bg-navy-2/50 p-4 text-left transition-colors hover:border-neon/50"
                   >
                     <span className="block text-[11px] text-cream/45">{MODULE_LABELS[x.moduleId].label}</span>
@@ -569,7 +591,7 @@ export function CheckFlow() {
     );
   }
 
-  function summary(d: Def): string {
+  function value(d: Def): string {
     const v = getPath(profile, d.path) as never;
     const money = (x: { amount: number; currency: string; unit: string }) => `${x.amount.toLocaleString("en")} ${x.currency}${x.unit ? ` ${x.unit}` : ""}`;
     const val = (() => {
@@ -590,7 +612,7 @@ export function CheckFlow() {
           return String(v);
       }
     })();
-    return `${d.label}: ${val}`;
+    return val;
   }
 }
 
