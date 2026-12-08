@@ -14,7 +14,7 @@ const Orbis3DScene = dynamic(() => import("./Orbis3DScene"), { ssr: false });
 export function Orbis({ className = "", mode = "video" }: { className?: string; mode?: "video" | "3d" }) {
   const { plan } = usePlan();
   const deep = plan === "deep";
-  const [canAlphaVideo, setCanAlphaVideo] = useState(true);
+  const [canAlphaVideo, setCanAlphaVideo] = useState(false);
   useEffect(() => {
     const ua = navigator.userAgent;
     setCanAlphaVideo(!(/Safari\//.test(ua) && !/Chrome\/|Chromium\/|Edg\//.test(ua)));

@@ -204,7 +204,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
               ) : (
                 <motion.p key="talk" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="liquid-glass rounded-card rounded-bl-[4px] p-4 text-[15px] leading-relaxed text-cream-2">
                   {source.kind === "demo"
-                    ? "I am judging this with only what was knowable in 2000. Watch the sources come in on the right."
+                    ? "I am judging this with only what was knowable at the time. Watch the findings come in on the right."
                     : "I am reading real sources about your market. Each finding shows where it came from."}
                 </motion.p>
               )}
@@ -219,7 +219,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
               What Orbis is finding
             </h2>
             <span className="text-[13px] text-cream-3">
-              {m.findings.length} {m.findings.length === 1 ? "source" : "sources"} so far
+              {m.findings.length} {m.findings.length === 1 ? "finding" : "findings"} so far
             </span>
           </div>
           {markets.length > 1 && (
@@ -239,7 +239,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
           )}
           <div className="relative mt-3 h-[560px] lg:h-[640px]">
             <div className="absolute inset-0 overflow-y-auto pr-2">
-              {m.findings.length === 0 && !error && <p className="border-t border-cream/8 pt-4 text-[15px] text-cream-3">Sources will appear here as Orbis reads them.</p>}
+              {m.findings.length === 0 && !error && <p className="border-t border-cream/8 pt-4 text-[15px] text-cream-3">Findings will appear here as Orbis reads the sources.</p>}
               <ul className="divide-y divide-cream/8 border-t border-cream/8">
                 <AnimatePresence initial={false}>
                   {m.findings.map((f) => (
