@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import { Orbis } from "../mascot/Orbis";
 import { usePlan } from "../plan";
+import { setPendingFiles } from "@/lib/client/session";
 
 const EXAMPLES = [
   "Bubble tea chain from Taiwan, 6 stores, testing Lithuania",
@@ -34,6 +35,7 @@ export function StartHero() {
     e.preventDefault();
     if (!ready) return;
     sessionStorage.setItem("launchlab:pitch", pitch.trim());
+    setPendingFiles(files);
     router.push("/check");
   }
 
