@@ -14,11 +14,11 @@ export function Nav() {
       <Link href="/" className="font-display text-xl tracking-wide">
         Launch<span className="text-neon">Lab</span>
       </Link>
-      <nav className="liquid-glass absolute left-1/2 hidden -translate-x-1/2 rounded-[28px] px-10 py-4 xl:block">
-        <ul className="flex items-center gap-9">
+      <nav className="absolute left-1/2 hidden -translate-x-1/2 xl:block">
+        <ul className="flex items-center gap-8">
           {LINKS.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="font-display text-[13px] tracking-wider text-cream/85 transition-colors hover:text-neon">
+              <Link href={l.href} className="text-[14px] text-cream-2 transition-colors hover:text-cream">
                 {l.label}
               </Link>
             </li>

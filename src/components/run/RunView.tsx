@@ -18,8 +18,18 @@ type Lens =
   | { state: "locked"; missing: string[] };
 type MarketState = { lenses: Partial<Record<ModuleId, Lens>>; findings: Finding[]; verdict?: { verdict: Verdict; oneLiner: string }; failed?: string; stage?: string };
 
-const RISK_TONE: Record<Risk, string> = { none: "text-neon", low: "text-neon", medium: "text-sky", high: "text-amber", critical: "text-coral" };
+const RISK_TONE: Record<Risk, string> = { none: "text-cream-2", low: "text-cream-2", medium: "text-sky/80", high: "text-amber/90", critical: "text-coral" };
 const VERDICT_TONE: Record<Verdict, string> = { go: "bg-neon", adapt: "bg-sky", test_first: "bg-amber", kill: "bg-coral" };
+
+const SEVERITY: Record<Risk, number> = { critical: 0, high: 1, medium: 2, low: 3, none: 4 };
+/** Finished lenses first, worst risk first, so the top risk leads. */
+function sortLenses(ids: ModuleId[], lenses: Partial<Record<ModuleId, Lens>>) {
+  const rank = (id: ModuleId) => {
+    const l = lenses[id];
+    return l?.state === "done" ? SEVERITY[l.risk] : l?.state === "working" ? 5 : 6;
+  };
+  return [...ids].sort((a, b) => rank(a) - rank(b));
+}
 
 /** Parse a fetch body as Server-Sent Events. */
 async function* sse(res: Response): AsyncGenerator<RunEvent> {
@@ -54,6 +64,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
   const [attempt, setAttempt] = useState(0);
   const queue = useRef<Finding[]>([]);
   const keyRef = useRef(0);
+  const seen = useRef(new Set<string>());
 
   const patch = (market: string, f: (m: MarketState) => MarketState) =>
     setPer((p) => ({ ...p, [market]: f(p[market] ?? { lenses: {}, findings: [] }) }));
@@ -73,6 +84,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
     setError(null);
     setDone(false);
     queue.current = [];
+    seen.current = new Set();
     (async () => {
       let res: Response;
       if (source.kind === "demo") {
@@ -101,8 +113,13 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
           case "progress":
             setPercent(e.percent);
             break;
-          case "finding":
+          case "finding": {
+            const norm = e.claim.toLowerCase().replace(/\W+/g, " ").trim();
+            if (seen.current.has(norm)) break;
+            seen.current.add(norm);
             queue.current.push({ ...e, key: keyRef.current++ });
+            break;
+          }
             break;
           case "module_start":
             patch(e.market, (m) => ({ ...m, lenses: { ...m.lenses, [e.moduleId]: { state: "working" } } }));
@@ -150,7 +167,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
     <div className="mx-auto w-full max-w-[1500px] px-5 pb-24 pt-4 sm:px-8 lg:px-12">
       {source.kind === "demo" && (
         <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <span className="rounded-full border border-sky/40 px-3 py-1 text-xs text-sky">Replay of a real recorded run</span>
+          <span className="rounded-btn border border-sky/40 px-3 py-1 text-xs text-sky">Replay of a real recorded run</span>
           <span className="text-xs text-cream/45">{source.note}</span>
         </div>
       )}
@@ -186,34 +203,36 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
             )}
           </div>
 
-          <div className="relative mt-4 h-[380px] sm:h-[460px]">
-            <Orbis className="absolute inset-0" />
-            <AnimatePresence>
-              {verdict && (
+          <div className="mt-8 grid items-center gap-6 sm:grid-cols-[200px_1fr]">
+            <div className="relative mx-auto h-[240px] w-[200px]">
+              <Orbis className="absolute inset-0" />
+            </div>
+            <AnimatePresence mode="wait">
+              {verdict ? (
                 <motion.div
-                  initial={{ opacity: 0, y: 30, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.9, ease }}
-                  className="absolute inset-x-0 bottom-0 rounded-panel border border-cream/12 bg-navy-2/95 p-6 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] backdrop-blur"
+                  key="verdict"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.24, ease }}
+                  className="rounded-card border border-cream/8 bg-navy-2 p-6"
                 >
-                  <div className="flex flex-wrap items-center gap-4">
-                    <motion.span
-                      initial={{ scale: 0.6, rotate: -6 }}
-                      animate={{ scale: 1, rotate: 0 }}
-                      transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.25 }}
-                      className={`rounded-full px-5 py-2 font-display text-3xl text-navy ${VERDICT_TONE[verdict.verdict]}`}
-                    >
-                      {VERDICT_LABELS[verdict.verdict].label}
-                    </motion.span>
-                    <span className="text-[12px] text-cream/50">Draft verdict, before your local checks</span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className={`rounded-btn px-4 py-1.5 font-display text-2xl text-navy ${VERDICT_TONE[verdict.verdict]}`}>{VERDICT_LABELS[verdict.verdict].label}</span>
+                    <span className="text-[12px] text-cream-3">Draft, until you check it locally</span>
                   </div>
                   <p className="mt-4 text-[15px] leading-relaxed">{verdict.oneLiner}</p>
                   {reportHref && done && (
-                    <Link href={reportHref} className="group mt-5 inline-flex items-center gap-2 rounded-full bg-neon px-6 py-3 text-sm font-semibold text-navy shadow-[0_0_30px_rgba(111,255,0,0.35)]">
-                      See the plan <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                    <Link href={reportHref} className="group mt-5 inline-flex items-center gap-2 rounded-btn btn-primary px-5 py-3 text-sm font-semibold">
+                      See the plan <ArrowRight size={16} />
                     </Link>
                   )}
                 </motion.div>
+              ) : (
+                <motion.p key="talk" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="liquid-glass rounded-card rounded-bl-[4px] p-4 text-[14px] leading-relaxed text-cream-2">
+                  {source.kind === "demo"
+                    ? "I am judging this with only what was knowable in 2000. Watch the sources come in on the right."
+                    : "I am reading real sources about your market. Each finding shows where it came from."}
+                </motion.p>
               )}
             </AnimatePresence>
           </div>
@@ -230,7 +249,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
           {markets.length > 1 && (
             <div role="tablist" className="mt-4 flex gap-2">
               {markets.map((mk, i) => (
-                <button key={mk} role="tab" aria-selected={tab === i} onClick={() => setTab(i)} className={`rounded-full px-4 py-1.5 text-[13px] ${tab === i ? "bg-cream text-navy" : "border border-cream/15 text-cream/60"}`}>
+                <button key={mk} role="tab" aria-selected={tab === i} onClick={() => setTab(i)} className={`rounded-btn px-4 py-1.5 text-[13px] ${tab === i ? "bg-cream text-navy" : "border border-cream/15 text-cream/60"}`}>
                   {mk}
                 </button>
               ))}
@@ -280,7 +299,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
           <CircleAlert size={18} className="text-coral" />
           <span className="flex-1">{error.message}</span>
           {error.retryable && (
-            <button onClick={() => setAttempt((a) => a + 1)} className="flex items-center gap-2 rounded-full border border-cream/20 px-4 py-2 hover:border-cream/50">
+            <button onClick={() => setAttempt((a) => a + 1)} className="flex items-center gap-2 rounded-btn border border-cream/20 px-4 py-2 hover:border-cream/50">
               <RotateCcw size={14} /> Try again
             </button>
           )}
@@ -297,28 +316,29 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
       <section aria-labelledby="lenses" className="mt-14">
         <div className="flex items-baseline justify-between">
           <h2 id="lenses" className="font-display text-2xl">
-            Six ways it could fail
+            Where it could break
           </h2>
           <span className="text-[12px] text-cream/45">
             {doneCount} of {planned.length || 6} done
           </span>
         </div>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {(planned.length ? planned : (Object.keys(MODULE_LABELS) as ModuleId[])).map((id, i) => {
+          {sortLenses(planned.length ? planned : (Object.keys(MODULE_LABELS) as ModuleId[]), m.lenses).map((id, i) => {
             const l = m.lenses[id] ?? { state: "waiting" };
+            const lead = i === 0 && l.state === "done" && (l.risk === "critical" || l.risk === "high");
             return (
               <motion.article
                 key={id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.06, duration: 0.6, ease }}
-                className={`relative min-h-[190px] overflow-hidden rounded-panel border p-6 transition-colors duration-700 ${
+                className={`relative min-h-[180px] overflow-hidden rounded-card border p-6 ${lead ? "sm:col-span-2 xl:col-span-3" : ""} transition-colors duration-700 ${
                   l.state === "done" ? "border-cream/14 bg-navy-2/80" : l.state === "working" ? "border-neon/40 bg-navy-2/60" : "border-cream/8 bg-navy-2/30"
                 }`}
               >
                 {l.state === "working" && <motion.div className="absolute inset-x-0 top-0 h-0.5 bg-neon" animate={{ x: ["-100%", "100%"] }} transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }} />}
                 <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-display text-lg">{MODULE_LABELS[id].label}</h3>
+                  <h3 className={`font-display ${lead ? "text-[28px]" : "text-xl"}`}>{MODULE_LABELS[id].label}</h3>
                   {l.state === "done" && (
                     <span className={`shrink-0 text-[12px] ${RISK_TONE[l.risk]}`}>
                       {l.risk === "none" ? "No risk found" : `${RISK_LABELS[l.risk].label} risk`}
@@ -330,7 +350,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
                 {l.state === "working" && <p className="mt-3 text-[13px] text-cream/60">Looking at {MODULE_LABELS[id].label.toLowerCase()}…</p>}
                 {l.state === "done" && (
                   <>
-                    <p className="mt-3 text-[14px] leading-snug">{l.headline}</p>
+                    <p className={`mt-3 leading-snug ${lead ? "max-w-[820px] text-[17px]" : "text-[14px]"}`}>{l.headline}</p>
                     {l.top && <p className="mt-3 border-l-2 border-amber/50 pl-3 text-[12px] leading-snug text-cream/55">Assumes: {l.top}</p>}
                   </>
                 )}

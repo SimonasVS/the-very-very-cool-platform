@@ -138,7 +138,7 @@ function followUpDef(f: FollowUp): Def {
     case "number":
       return { ...base, kind: "number" };
     default:
-      return { ...base, kind: "area" };
+      return { ...base, kind: "area", placeholder: "A sentence is enough" };
   }
 }
 
@@ -302,12 +302,12 @@ export function CheckFlow() {
                     setAttempt((a) => a + 1);
                   }}
                 >
-                  <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Access code" className="flex-1 rounded-full border border-cream/15 bg-navy/60 px-4 py-2.5 text-sm focus:border-neon/60 focus:outline-none" />
-                  <button className="rounded-full bg-neon px-5 text-sm font-semibold text-navy">Continue</button>
+                  <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Access code" className="flex-1 rounded-btn border border-cream/15 bg-navy/60 px-4 py-2.5 text-sm focus:border-neon/60 focus:outline-none" />
+                  <button className="rounded-btn btn-primary px-5 text-sm font-semibold text-navy">Continue</button>
                 </form>
               )}
               <div className="mt-8 flex flex-wrap gap-3 text-sm">
-                <Link href="/" className="flex items-center gap-2 rounded-full border border-cream/20 px-4 py-2.5 transition-colors hover:border-cream/50">
+                <Link href="/" className="flex items-center gap-2 rounded-btn border border-cream/20 px-4 py-2.5 transition-colors hover:border-cream/50">
                   <ArrowLeft size={15} /> Back to the start
                 </Link>
                 <Link href="/check?sample=1" className="rounded-full px-4 py-2.5 text-cream/70 transition-colors hover:text-neon">
@@ -337,7 +337,7 @@ export function CheckFlow() {
 
   return (
     <div className="mx-auto w-full max-w-[1200px] px-5 pb-28 pt-2 sm:px-8 lg:px-12">
-      {load.sample && <p className="mb-4 inline-flex rounded-full border border-sky/40 px-3 py-1 text-xs text-sky">Sample business, nothing was sent to the AI</p>}
+      {load.sample && <p className="mb-4 inline-flex rounded-btn border border-sky/40 px-3 py-1 text-xs text-sky">Sample business, nothing was sent to the AI</p>}
 
       {/* Step rail */}
       {steps.length > 0 && (
@@ -350,7 +350,7 @@ export function CheckFlow() {
               onClick={() => go(i)}
               aria-current={i === at ? "step" : undefined}
               aria-label={`Question ${i + 1}`}
-              className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i < at ? "bg-neon" : i === at ? "bg-cream" : "bg-cream/12"}`}
+              className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i < at ? "bg-cream/60" : i === at ? "bg-neon" : "bg-cream/10"}`}
             />
           ))}
           <button
@@ -358,7 +358,7 @@ export function CheckFlow() {
             disabled={at < steps.length && steps.slice(at).some((st) => st.required && !stepDone(st))}
             onClick={() => go(steps.length)}
             aria-current={!inStep ? "step" : undefined}
-            className={`ml-2 shrink-0 text-[12px] transition-colors disabled:cursor-default ${!inStep ? "text-neon" : "text-cream/45 hover:text-cream"}`}
+            className={`ml-2 shrink-0 text-[12px] transition-colors disabled:cursor-default ${!inStep ? "text-cream" : "text-cream-3 hover:text-cream"}`}
           >
             Review
           </button>
@@ -378,9 +378,9 @@ export function CheckFlow() {
               e.preventDefault();
               if (!step.required || step.fields.some((d) => !isEmpty(getPath(profile, d.path)))) next();
             }}
-            className="mx-auto grid max-w-[1000px] items-center gap-10 lg:grid-cols-[260px_1fr]"
+            className="mx-auto grid min-h-[calc(100dvh-260px)] max-w-[1000px] items-center gap-10 lg:grid-cols-[280px_1fr]"
           >
-            <div className="relative mx-auto h-[220px] w-[200px] lg:h-[340px] lg:w-[260px]">
+            <div className="relative mx-auto h-[220px] w-[200px] lg:h-[340px] lg:w-[280px]">
               <Orbis className="absolute inset-0" />
             </div>
             <div>
@@ -388,7 +388,7 @@ export function CheckFlow() {
                 Question {at + 1} of {steps.length}
                 {step.required ? <span className="text-amber"> · needed to run</span> : <span> · optional, makes the answer sharper</span>}
               </p>
-              <h1 className="mt-3 font-display text-[36px] leading-[1.05] sm:text-[48px]">{step.question}</h1>
+              <h1 className="mt-3 max-w-[640px] font-display text-[32px] leading-[1.08] sm:text-[40px]">{step.question}</h1>
               {step.why && <p className="mt-3 max-w-[520px] text-[14px] leading-relaxed text-cream/55">{step.why}</p>}
               {step.fields.some((d) => sourceOf(d.path) === "inferred") && (
                 <p className="mt-4 text-[13px] text-amber">Orbis filled in a guess below. Change it, or continue if it is right.</p>
@@ -401,11 +401,16 @@ export function CheckFlow() {
                   </div>
                 ))}
               </div>
-              <div className="mt-9 flex items-center gap-5">
+              <div className="mt-9 flex items-center gap-4">
+                {at > 0 && (
+                  <button type="button" onClick={() => go(at - 1)} className="flex rounded-btn border border-cream/12 px-4 py-3.5 items-center gap-1.5 text-[14px] text-cream/45 transition-colors hover:text-cream">
+                    <ArrowLeft size={15} /> Back
+                  </button>
+                )}
                 <button
                   type="submit"
                   disabled={step.required && !step.fields.some((d) => !isEmpty(getPath(profile, d.path)))}
-                  className="group flex items-center gap-2 rounded-full bg-neon px-7 py-3.5 text-[15px] font-semibold text-navy shadow-[0_0_30px_rgba(111,255,0,0.3)] transition-all hover:shadow-[0_0_44px_rgba(111,255,0,0.55)] disabled:cursor-not-allowed disabled:bg-cream/12 disabled:text-cream/40 disabled:shadow-none"
+                  className="group flex items-center gap-2 rounded-btn btn-primary px-7 py-3.5 text-[15px] font-semibold text-navy transition-colors hover: disabled:cursor-not-allowed disabled:bg-cream/12 disabled:text-cream/40"
                 >
                   {step.fields.some((d) => sourceOf(d.path) === "inferred") ? "Yes, continue" : "Continue"}
                   <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
@@ -413,11 +418,6 @@ export function CheckFlow() {
                 {!step.required && (
                   <button type="button" onClick={() => go(at + 1)} className="text-[14px] text-cream/55 transition-colors hover:text-cream">
                     Skip
-                  </button>
-                )}
-                {at > 0 && (
-                  <button type="button" onClick={() => go(at - 1)} className="ml-auto flex items-center gap-1.5 text-[14px] text-cream/45 transition-colors hover:text-cream">
-                    <ArrowLeft size={15} /> Back
                   </button>
                 )}
               </div>
@@ -447,7 +447,7 @@ export function CheckFlow() {
             >
               <div className="flex items-center justify-between border-b border-cream/10 px-7 py-5">
                 <h2 className="font-display text-2xl">{editing.title}</h2>
-                <button type="button" onClick={() => setEditing(null)} className="rounded-full bg-neon px-5 py-2 text-sm font-semibold text-navy">
+                <button type="button" onClick={() => setEditing(null)} className="rounded-btn btn-primary px-5 py-2 text-sm font-semibold text-navy">
                   Done
                 </button>
               </div>
@@ -485,14 +485,13 @@ export function CheckFlow() {
               return (
                 <li key={s.id}>
                   <button type="button" onClick={() => setEditing({ title: s.title, fields: s.fields })} className="group grid w-full gap-1 px-6 py-5 text-left transition-colors hover:bg-white/[0.03] sm:grid-cols-[200px_1fr_auto] sm:gap-6">
-                    <span className="font-display text-lg leading-tight">{s.title}</span>
+                    <span className="text-[14px] font-medium text-cream">{s.title}</span>
                     <span className="min-w-0 text-[14px] leading-relaxed text-cream/75">
-                      {filled.length === 0 ? <span className="text-cream/35">Not added</span> : filled.slice(0, 3).map((d) => <span key={d.path} className="block truncate">{summary(d)}</span>)}
-                      {filled.length > 3 && <span className="text-[12px] text-cream/40">and {filled.length - 3} more</span>}
+                      {filled.length === 0 ? <span className="text-cream/35">Not added</span> : filled.map((d) => <span key={d.path} className="block">{summary(d)}</span>)}
                     </span>
                     <span className="flex items-center gap-3 text-[12px]">
                       {needs ? <span className="text-amber">Needed</span> : guess ? <span className="text-amber">Check our guess</span> : null}
-                      <span className="text-cream/45 transition-colors group-hover:text-neon">Edit</span>
+                      <span className="text-cream-3 transition-colors group-hover:text-cream">Edit</span>
                     </span>
                   </button>
                 </li>
@@ -545,7 +544,7 @@ export function CheckFlow() {
               type="button"
               onClick={run}
               disabled={!gate.canRun}
-              className="group mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-neon px-6 py-4 text-[15px] font-semibold text-navy shadow-[0_0_30px_rgba(111,255,0,0.3)] transition-all hover:shadow-[0_0_44px_rgba(111,255,0,0.55)] disabled:cursor-not-allowed disabled:bg-cream/12 disabled:text-cream/40 disabled:shadow-none"
+              className="group mt-6 flex w-full items-center justify-center gap-2 rounded-btn btn-primary px-6 py-4 text-[15px] font-semibold text-navy transition-colors hover: disabled:cursor-not-allowed disabled:bg-cream/12 disabled:text-cream/40"
             >
               Run the {PLANS[plan].name.toLowerCase()}
               <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
@@ -559,6 +558,11 @@ export function CheckFlow() {
                 "About 2 to 4 minutes per country. You can watch Orbis work."
               )}
             </p>
+            {gate.modules.some((m) => m.status !== "full") && (
+              <p className="mt-4 border-t border-cream/8 pt-4 text-[12px] leading-relaxed text-cream-3">
+                Limited means Orbis can judge that part, with less to go on. Locked parts are skipped. Answers under &ldquo;Make the answer sharper&rdquo; raise them.
+              </p>
+            )}
           </div>
         </aside>
       </div>

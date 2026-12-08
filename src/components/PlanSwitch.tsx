@@ -26,8 +26,8 @@ export function PlanSwitch({ size = "md" }: { size?: "md" | "lg" }) {
             {active && (
               <motion.span
                 layoutId="plan-pill"
-                className="absolute inset-0 rounded-full bg-neon shadow-[0_0_24px_rgba(111,255,0,0.45)]"
-                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                className="absolute inset-0 rounded-full bg-neon"
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               />
             )}
             <span className="relative z-10 flex items-baseline gap-2 font-medium">

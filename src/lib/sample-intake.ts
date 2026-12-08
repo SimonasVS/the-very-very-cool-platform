@@ -53,7 +53,7 @@ export const SAMPLE_INTAKE: IntakeResult = {
       question: "When and how do people drink it in Taiwan?",
       inputType: "text",
       options: [],
-      why: "Lets Orbis compare the habit at home with how Lithuanians drink tea and coffee.",
+      why: "Orbis compares the habit at home with how Lithuanians drink tea and coffee.",
     },
     {
       fieldPath: "decision.maxAffordableLoss",

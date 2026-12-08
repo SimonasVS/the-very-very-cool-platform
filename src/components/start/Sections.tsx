@@ -26,7 +26,7 @@ export function DemoTeaser() {
           <p className="mt-5 max-w-[460px] text-sm leading-relaxed text-cream/65">
             Starbucks opened in Australia in 2000 and closed 61 of its 84 stores in 2008. Watch Orbis judge the entry using only what was knowable at the time.
           </p>
-          <Link href="/demo" className="group mt-8 inline-flex items-center gap-2 rounded-full bg-cream px-5 py-3 text-sm font-semibold text-navy transition-colors hover:bg-neon">
+          <Link href="/demo" className="group mt-8 inline-flex items-center gap-2 rounded-btn bg-cream px-5 py-3 text-sm font-semibold text-navy transition-colors hover:bg-neon">
             Watch the replay <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </div>
@@ -64,7 +64,7 @@ export function Pricing() {
               onClick={() => setPlan(p)}
               {...reveal}
               transition={{ ...reveal.transition, delay: i * 0.12 }}
-              className={`relative rounded-panel border border-cream/10 bg-navy-2/70 p-8 text-left transition-all duration-500 sm:p-10 ${active ? "bg-navy-2 shadow-[0_0_0_1px_rgba(111,255,0,0.5),0_30px_90px_-30px_rgba(111,255,0,0.45)]" : "hover:bg-white/4"}`}
+              className={`relative rounded-panel border bg-navy-2/70 p-8 text-left transition-colors duration-500 sm:p-10 ${active ? "border-neon bg-navy-2" : "border-cream/10 hover:bg-white/4"}`}
             >
               <div className="flex items-start justify-between">
                 <h3 className="font-display text-[36px] leading-none sm:text-[44px]">{PLANS[p].name}</h3>

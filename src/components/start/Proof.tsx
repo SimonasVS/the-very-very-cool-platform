@@ -26,9 +26,9 @@ export function Proof({ data }: { data: DemoPreview }) {
           </Link>
         </div>
 
-        <div className="rounded-[28px] border border-cream/10 bg-navy-2/70 p-6 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.8)] sm:p-10">
+        <div className="rounded-panel border border-cream/10 bg-navy-2/70 p-6 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.8)] sm:p-10">
           <div className="flex flex-wrap items-center gap-4 border-b border-cream/10 pb-8">
-            <span className="rounded-full bg-amber px-5 py-2 font-display text-2xl text-navy">{VERDICT_TEXT[data.verdict]}</span>
+            <span className="rounded-btn bg-amber px-5 py-2 font-display text-2xl text-navy">{VERDICT_TEXT[data.verdict]}</span>
             <p className="max-w-[560px] text-[15px] leading-relaxed text-cream/90">{data.oneLiner}</p>
           </div>
 

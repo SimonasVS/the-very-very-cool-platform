@@ -23,7 +23,7 @@ export function Orbis({ className = "" }: { className?: string }) {
     <div className={`relative ${className}`}>
       {/* Launch plan aura */}
       <div
-        className={`absolute left-1/2 top-[38%] h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl transition-opacity duration-1000 ${deep ? "opacity-100" : "opacity-0"}`}
+        className="hidden"
         style={{ background: "radial-gradient(circle, rgba(111,255,0,0.28), rgba(90,184,255,0.18) 45%, transparent 70%)" }}
       />
       <DeepRig half="back" on={deep} className="absolute inset-0" />

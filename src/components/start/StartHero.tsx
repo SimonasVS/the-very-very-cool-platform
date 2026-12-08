@@ -8,9 +8,9 @@ import { usePlan } from "../plan";
 import { setPendingFiles } from "@/lib/client/session";
 
 const EXAMPLES = [
-  "Bubble tea chain from Taiwan, 6 stores, testing Lithuania",
-  "Swedish oat-milk ice cream, sold in supermarkets, entering Japan",
-  "US meal-kit subscription, 40€ a box, launching in Germany",
+  { label: "bubble tea in Lithuania", text: "Bubble tea chain from Taiwan, 6 stores, testing Lithuania" },
+  { label: "oat ice cream in Japan", text: "Swedish oat-milk ice cream, sold in supermarkets, entering Japan" },
+  { label: "meal kits in Germany", text: "US meal-kit subscription, 40€ a box, launching in Germany" },
 ];
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -53,14 +53,7 @@ export function StartHero() {
             <br />
             fit <span className="underline decoration-neon decoration-[0.09em] underline-offset-[0.12em]">there</span>?
           </motion.h1>
-          <motion.span
-            initial={{ opacity: 0, rotate: -12, scale: 0.8 }}
-            animate={{ opacity: 0.95, rotate: -6, scale: 1 }}
-            transition={{ duration: 0.9, ease, delay: 0.5 }}
-            className="pointer-events-none absolute left-full top-[38%] ml-3 hidden whitespace-nowrap font-script text-[48px] text-neon sm:block lg:text-[60px]"
-          >
-            ask Orbis
-          </motion.span>
+
         </div>
         <motion.p
           initial={{ opacity: 0 }}
@@ -76,7 +69,7 @@ export function StartHero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease, delay: 0.45 }}
-          className={`liquid-glass mt-8 max-w-[640px] rounded-[28px] p-3 transition-shadow duration-500 ${focused ? "shadow-[0_0_0_1px_rgba(111,255,0,0.35),0_20px_80px_-20px_rgba(111,255,0,0.35)]" : ""}`}
+          className={`liquid-glass mt-8 max-w-[640px] rounded-panel p-3 transition-colors duration-300 ${focused ? "border-cream/25" : ""}`}
         >
           <label htmlFor="pitch" className="sr-only">
             Describe your business and where you want to launch
@@ -125,7 +118,7 @@ export function StartHero() {
             <button
               type="submit"
               disabled={!ready}
-              className="group flex items-center gap-2 rounded-full bg-neon px-5 py-3 text-sm font-semibold text-navy shadow-[0_0_30px_rgba(111,255,0,0.35)] transition-all duration-300 hover:shadow-[0_0_44px_rgba(111,255,0,0.6)] disabled:cursor-not-allowed disabled:bg-cream/15 disabled:text-cream/40 disabled:shadow-none"
+              className="group flex items-center gap-2 rounded-btn btn-primary px-5 py-3 text-sm font-semibold text-navy transition-colors duration-300 hover: disabled:cursor-not-allowed disabled:bg-cream/15 disabled:text-cream/40"
             >
               Start the check
               <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -133,23 +126,29 @@ export function StartHero() {
           </div>
         </motion.form>
 
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.8 }} className="mt-5 flex max-w-[640px] flex-wrap gap-2">
-          {EXAMPLES.map((ex) => (
-            <button
-              key={ex}
-              type="button"
-              onClick={() => setPitch(ex)}
-              className="rounded-full border border-cream/12 px-3 py-1.5 text-left text-xs text-cream/55 transition-colors hover:border-neon/50 hover:text-cream"
-            >
-              {ex}
-            </button>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.8 }} className="mt-5 max-w-[640px] text-[13px] leading-relaxed text-cream-3">
+          Try:{" "}
+          {EXAMPLES.map((ex, i) => (
+            <span key={ex.label}>
+              {i > 0 && " · "}
+              <button type="button" onClick={() => setPitch(ex.text)} className="underline decoration-cream/20 underline-offset-4 transition-colors hover:text-cream hover:decoration-neon">
+                {ex.label}
+              </button>
+            </span>
           ))}
-        </motion.div>
+        </motion.p>
       </div>
 
       <div className="relative h-[460px] sm:h-[560px] lg:h-[720px]">
-        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_55%_45%,rgba(42,76,255,0.35),transparent_62%)]" />
         <Orbis className="absolute inset-x-0 bottom-0 top-[6%]" />
+          <motion.span
+          initial={{ opacity: 0, rotate: -12, scale: 0.8 }}
+          animate={{ opacity: 0.95, rotate: -6, scale: 1 }}
+          transition={{ duration: 0.9, ease, delay: 0.5 }}
+          className="pointer-events-none absolute bottom-[30%] -left-[2%] z-10 hidden whitespace-nowrap font-script text-[48px] text-neon sm:block lg:text-[56px]"
+        >
+          ask Orbis
+        </motion.span>
         <AnimatePresence mode="wait">
           <motion.div
             key={line}
@@ -157,7 +156,7 @@ export function StartHero() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.35, ease }}
-            className="liquid-glass absolute left-[2%] top-[9%] max-w-[250px] rounded-[20px] rounded-bl-md px-4 py-3 text-sm leading-snug text-cream"
+            className="liquid-glass absolute left-0 top-[4%] z-10 max-w-[280px] rounded-card rounded-bl-[4px] p-4 text-sm leading-snug text-cream"
             aria-live="polite"
           >
             {line}

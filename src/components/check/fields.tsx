@@ -41,7 +41,7 @@ export function Field({
           <span className={`flex items-center gap-2 text-[11px] ${TAG[source].cls}`}>
             {TAG[source].text}
             {source === "inferred" && onConfirm && (
-              <button type="button" onClick={onConfirm} className="flex items-center gap-1 rounded-full border border-amber/40 px-2 py-0.5 text-amber transition-colors hover:bg-amber hover:text-navy">
+              <button type="button" onClick={onConfirm} className="flex items-center gap-1 rounded-btn border border-amber/40 px-2 py-0.5 text-amber transition-colors hover:bg-amber hover:text-navy">
                 <Check size={11} /> Correct
               </button>
             )}
@@ -116,7 +116,7 @@ export function Chips<T extends string>({ options, value, onChange, labels }: { 
           role="radio"
           aria-checked={value === o}
           onClick={() => onChange(o)}
-          className={`rounded-full border px-3.5 py-1.5 text-[13px] transition-all ${value === o ? "border-neon bg-neon text-navy" : "border-cream/15 text-cream/70 hover:border-cream/40 hover:text-cream"}`}
+          className={`rounded-btn border px-3.5 py-1.5 text-[13px] transition-colors ${value === o ? "border-neon bg-neon text-navy" : "border-cream/15 text-cream/70 hover:border-cream/40 hover:text-cream"}`}
         >
           {labels[o] ?? o}
         </button>
@@ -136,7 +136,7 @@ export function MultiChips<T extends string>({ options, value, onChange, labels 
             type="button"
             aria-pressed={on}
             onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])}
-            className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] transition-all ${on ? "border-neon/70 bg-neon/12 text-cream" : "border-cream/15 text-cream/60 hover:border-cream/40 hover:text-cream"}`}
+            className={`flex items-center gap-1.5 rounded-btn border px-3.5 py-1.5 text-[13px] transition-colors ${on ? "border-neon/70 bg-neon/12 text-cream" : "border-cream/15 text-cream/60 hover:border-cream/40 hover:text-cream"}`}
           >
             {on && <Check size={12} className="text-neon" />}
             {labels[o] ?? o}
