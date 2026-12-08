@@ -1,7 +1,6 @@
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Nav } from "@/components/Nav";
-import { ReportView } from "@/components/report/ReportView";
+import { CachedReportView } from "@/components/report/CachedReport";
 import { VERDICTS, type Verdict } from "@/lib/domain/schema";
 import { loadReport } from "@/lib/store";
 
@@ -10,9 +9,8 @@ export const metadata = { title: "Your plan · Pre-Game" };
 async function Body({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ from?: string; market?: string }> }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   const report = await loadReport(id);
-  if (!report) notFound();
   const from = VERDICTS.includes(sp.from as Verdict) ? (sp.from as Verdict) : undefined;
-  return <ReportView report={report} changedFrom={from} initialMarket={sp.market} />;
+  return <CachedReportView runId={id} server={report} changedFrom={from} initialMarket={sp.market} />;
 }
 
 export default function RunReportPage(props: { params: Promise<{ id: string }>; searchParams: Promise<{ from?: string; market?: string }> }) {

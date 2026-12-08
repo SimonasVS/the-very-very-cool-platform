@@ -3,6 +3,7 @@ import { ArrowRight, CircleAlert, ExternalLink, Lock, RotateCcw } from "lucide-r
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { cacheReport } from "@/lib/client/report-cache";
 import { apiFetch, loadRunInput } from "@/lib/client/session";
 import { readSse } from "@/lib/client/sse";
 import { MODULE_LABELS, RISK_LABELS, VERDICT_LABELS } from "@/lib/domain/labels";
@@ -124,6 +125,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
             setCost(e.usd);
             break;
           case "done":
+            cacheReport(e.report);
             setRunId(e.runId);
             setPercent(100);
             setDone(true);

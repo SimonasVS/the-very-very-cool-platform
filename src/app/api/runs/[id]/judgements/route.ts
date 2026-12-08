@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { DEMO_JUDGEMENTS, demoCaseForProfile, loadCassette } from "@/lib/demo";
-import { HumanJudgement } from "@/lib/domain/schema";
+import { HumanJudgement, Report } from "@/lib/domain/schema";
 import { jsonError, sseResponse } from "@/lib/http/sse";
 import { accessDenied, checkTotalBudget, hasLiveCredentials, liveLLM, recordSpend } from "@/lib/llm";
 import { CostTracker } from "@/lib/llm/cost";
@@ -23,10 +23,13 @@ const inFlight = new Set<string>();
  */
 export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
-  const report = await loadReport(id);
+  const body = await req.json().catch(() => null);
+  // On Vercel another instance may have written the report, so the browser sends its copy too.
+  const sent = Report.safeParse(body?.report);
+  const report = (await loadReport(id)) ?? (sent.success && sent.data.runId === id ? sent.data : null);
   if (!report) return jsonError(404, "No report with that id.");
 
-  const parsed = Body.safeParse(await req.json().catch(() => null));
+  const parsed = Body.safeParse(body);
   if (!parsed.success) return jsonError(400, "Answer all three local checks (agree, disagree or unsure).", { issues: parsed.error.issues });
   const { market } = parsed.data;
   let judgements = parsed.data.judgements;
