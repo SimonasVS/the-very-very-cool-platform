@@ -4,12 +4,15 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 import { INNOVATION_LABELS, MODULE_LABELS, PROTOTYPE_LABELS, RISK_LABELS, ROGERS_LABELS, VERDICT_LABELS } from "@/lib/domain/labels";
-import type { MarketReport, Report, Risk, Verdict } from "@/lib/domain/schema";
+import type { MarketReport, ModuleId, Report, Risk, Verdict } from "@/lib/domain/schema";
+import { GatePath, Meter, Radar, RISK_COLOR, RISK_SCORE, SourceRing, TestTimeline, VerdictScale, WeekStrip } from "./viz";
+import { saveEditInput } from "@/lib/client/session";
 import { Orbis } from "../mascot/Orbis";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const VERDICT_TONE: Record<Verdict, string> = { go: "bg-neon", adapt: "bg-sky", test_first: "bg-amber", kill: "bg-coral" };
-const SEV_TONE: Record<string, string> = { critical: "text-coral", high: "text-amber/90", medium: "text-sky/80", low: "text-cream-2", none: "text-cream-2" };
+const VERDICT_HEX: Record<Verdict, string> = { go: "#6fff00", adapt: "#5ab8ff", test_first: "#ffb547", kill: "#ff5d73" };
+const LENS_ORDER: ModuleId[] = ["habit_fit", "price_wtp", "local_competition_entry", "regulation", "operations", "genz_signal"];
+const SHORT: Record<ModuleId, string> = { habit_fit: "Habits", price_wtp: "Price", local_competition_entry: "Rivals", regulation: "Rules", operations: "Logistics", genz_signal: "Gen Z" };
 const money = (c: { min: number; max: number; currency: string }) => `${c.currency} ${c.min.toLocaleString("en")}–${c.max.toLocaleString("en")}`;
 const domain = (u: string) => {
   try {
@@ -41,9 +44,12 @@ function Disclosure({ title, sub, children, defaultOpen = false }: { title: stri
   );
 }
 
-export function ReportView({ report, changedFrom }: { report: Report; changedFrom?: Verdict }) {
-  const [tab, setTab] = useState(0);
+export function ReportView({ report, changedFrom, initialMarket }: { report: Report; changedFrom?: Verdict; initialMarket?: string }) {
+  const [tab, setTab] = useState(() => Math.max(0, report.markets.findIndex((m) => m.market === initialMarket)));
+  const [testIdx, setTestIdx] = useState(0);
   const mr: MarketReport | undefined = report.markets[tab];
+  const worst = mr ? [...mr.modules].sort((x, y) => RISK_SCORE[y.riskLevel] - RISK_SCORE[x.riskLevel])[0] : undefined;
+  const [lens, setLens] = useState<ModuleId | null>(worst?.moduleId ?? null);
   if (!mr) {
     return (
       <div className="mx-auto max-w-[720px] px-5 py-24 text-center">
@@ -62,6 +68,16 @@ export function ReportView({ report, changedFrom }: { report: Report; changedFro
   const evById = new Map(mr.evidence.map((e) => [e.id, e]));
   const testTotal = v.riskyAssumptions.reduce((a, r) => ({ min: a.min + r.test.costEstimate.min, max: a.max + r.test.costEstimate.max, currency: r.test.costEstimate.currency }), { min: 0, max: 0, currency: v.riskyAssumptions[0]?.test.costEstimate.currency ?? "" });
   const topics = [...new Set(mr.evidence.map((e) => e.topic))];
+  const maxDays = Math.max(0, ...v.riskyAssumptions.map((r) => r.test.durationDays));
+  const lensData = mr.modules.find((x) => x.moduleId === lens) ?? null;
+  const sel = v.riskyAssumptions[testIdx];
+  const domains = Object.entries(
+    mr.evidence.flatMap((e) => e.sources.map((x) => domain(x.url))).reduce<Record<string, number>>((acc, d) => ((acc[d] = (acc[d] ?? 0) + 1), acc), {}),
+  )
+    .map(([d, count]) => ({ domain: d, count }))
+    .sort((x, y) => y.count - x.count);
+  const spendTotal = v.mondayPlan.map((a) => a.spend.match(/[\d,.]+/)?.[0]).filter(Boolean).map((x) => Number(x!.replace(/,/g, ""))).reduce((x, y) => x + y, 0);
+  const weekSpend = spendTotal > 0 ? `About ${testTotal.currency} ${spendTotal.toLocaleString("en")} to spend this week` : "No spend this week";
 
   return (
     <div className="mx-auto w-full max-w-[1200px] px-5 pb-28 pt-4 sm:px-8 lg:px-12">
@@ -78,27 +94,25 @@ export function ReportView({ report, changedFrom }: { report: Report; changedFro
       )}
 
       {/* Layer 1: the answer */}
-      <header className="grid items-center gap-8 lg:grid-cols-[1fr_260px]">
+      <header className="grid items-center gap-8 lg:grid-cols-[1fr_280px]">
         <div>
           <p className="text-[13px] text-cream-3">
-            {report.profile.company.name || "Your business"} in {mr.market}
+            {report.profile.company.name || "Your business"} in {mr.market} · {final ? "final verdict" : "draft verdict"} · {v.confidence} confidence
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-4">
-            <motion.span initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease }} className={`rounded-btn px-5 py-2 font-display text-[40px] leading-none text-navy ${VERDICT_TONE[v.verdict]}`}>
-              {VERDICT_LABELS[v.verdict].label}
-            </motion.span>
-            <span className="text-[13px] text-cream-2">
-              {final ? "Final verdict" : "Draft verdict"} · {v.confidence} confidence
-            </span>
+          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }} className="mt-3 font-display text-[64px] leading-[0.95] sm:text-[96px]" style={{ color: VERDICT_HEX[v.verdict] }}>
+            {VERDICT_LABELS[v.verdict].label}
+          </motion.p>
+          <h1 className="mt-4 max-w-[680px] text-[20px] leading-snug text-cream sm:text-[22px]">{v.oneLiner}</h1>
+          <div className="mt-7">
+            <VerdictScale verdict={v.verdict} />
           </div>
-          <h1 className="mt-5 max-w-[760px] text-[22px] leading-snug sm:text-[26px]">{v.oneLiner}</h1>
-          {changedFrom && changedFrom !== v.verdict && (
-            <p className="mt-4 text-[14px] text-amber">
-              Your local answers changed the verdict from {VERDICT_LABELS[changedFrom].label} to {VERDICT_LABELS[v.verdict].label}.
+          {changedFrom && changedFrom !== v.verdict && (!initialMarket || initialMarket === mr.market) && (
+            <p className="mt-5 text-[14px] text-amber">
+              Your local answers moved it from {VERDICT_LABELS[changedFrom].label} to {VERDICT_LABELS[v.verdict].label}.
             </p>
           )}
         </div>
-        <div className="relative mx-auto hidden h-[280px] w-[240px] lg:block">
+        <div className="relative mx-auto hidden h-[300px] w-[260px] lg:block">
           <Orbis className="absolute inset-0" />
         </div>
       </header>
@@ -106,11 +120,15 @@ export function ReportView({ report, changedFrom }: { report: Report; changedFro
       {!final && (
         <Link
           href={`/runs/${report.runId}/checks?market=${encodeURIComponent(mr.market)}`}
-          className="group mt-8 flex items-center justify-between gap-4 rounded-card border border-amber/40 bg-amber/[0.06] px-6 py-5 transition-colors hover:border-amber"
+          className="group mt-10 flex flex-wrap items-center justify-between gap-4 rounded-card border border-amber/40 bg-amber/[0.06] px-6 py-5 transition-colors hover:border-amber"
         >
-          <span>
-            <span className="block text-[15px]">This is a draft. Three questions need someone who knows {mr.market}.</span>
-            <span className="text-[13px] text-cream-3">Their answers can change the verdict. It takes about two minutes.</span>
+          <span className="flex items-center gap-4">
+            <span className="flex gap-1">
+              {[0, 1, 2].map((k) => (
+                <span key={k} className="h-2.5 w-2.5 rounded-full border border-amber" />
+              ))}
+            </span>
+            <span className="text-[15px]">3 questions for someone who knows {mr.market} turn this draft into a final verdict</span>
           </span>
           <span className="flex shrink-0 items-center gap-2 rounded-btn btn-primary px-5 py-3 text-sm font-semibold">
             Answer them <ArrowRight size={16} />
@@ -118,23 +136,123 @@ export function ReportView({ report, changedFrom }: { report: Report; changedFro
         </Link>
       )}
 
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
-        <div className="rounded-card border border-cream/8 bg-navy-2 p-6">
-          <p className="text-[12px] text-cream-3">Commit no more than this now</p>
-          <p className="mt-2 text-[15px] leading-relaxed">{v.maxCommitmentNow}</p>
+      {/* Risk map */}
+      <section className="mt-16">
+        <h2 className="font-display text-[28px] sm:text-[40px]">Where it could break</h2>
+        <div className="mt-6 grid items-center gap-8 rounded-panel border border-cream/8 bg-navy-2/50 p-6 lg:grid-cols-[420px_1fr] lg:p-8">
+          <Radar
+            axes={LENS_ORDER.map((id) => {
+              const m = mr.modules.find((x) => x.moduleId === id);
+              return { id, label: SHORT[id], value: m ? RISK_SCORE[m.riskLevel] : null, color: m ? RISK_COLOR[m.riskLevel] : undefined };
+            })}
+            selected={lens}
+            onSelect={(id) => setLens(id as ModuleId)}
+          />
+          <div>
+            <ul className="grid gap-1 sm:grid-cols-2">
+              {LENS_ORDER.map((id) => {
+                const m = mr.modules.find((x) => x.moduleId === id);
+                const b = mr.blocked.find((x) => x.moduleId === id);
+                return (
+                  <li key={id}>
+                    <button
+                      type="button"
+                      onClick={() => setLens(id)}
+                      aria-pressed={lens === id}
+                      className={`flex w-full items-center justify-between gap-3 rounded-btn px-3 py-2.5 text-left text-[13px] transition-colors ${lens === id ? "bg-white/[0.06] text-cream" : "text-cream-2 hover:bg-white/[0.03]"}`}
+                    >
+                      {MODULE_LABELS[id].label}
+                      {m ? <Meter value={RISK_SCORE[m.riskLevel]} max={4} color={RISK_COLOR[m.riskLevel]} /> : <span className="text-[11px] text-cream-3">{b ? "skipped" : "n/a"}</span>}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <AnimatePresence mode="wait">
+              {lensData && (
+                <motion.div key={lensData.moduleId} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="mt-5 border-t border-cream/8 pt-5">
+                  <p className="text-[12px]" style={{ color: RISK_COLOR[lensData.riskLevel] }}>
+                    {lensData.riskLevel === "none" ? "No risk found" : `${RISK_LABELS[lensData.riskLevel as Risk].label} risk`}
+                    {lensData.status === "limited" && <span className="text-cream-3"> · limited input</span>}
+                  </p>
+                  <p className="mt-2 text-[17px] leading-snug">{lensData.headline}</p>
+                  {lensData.fixes[0] && (
+                    <p className="mt-3 text-[13px] leading-relaxed text-cream-2">
+                      <span className="text-neon">Fix </span>
+                      {lensData.fixes[0].action}
+                    </p>
+                  )}
+                  <p className="mt-2 text-[13px] leading-relaxed text-cream-2">
+                    <span className="text-amber">Watch for </span>
+                    {lensData.earlyWarningSignal}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
-        <div className="rounded-card border border-cream/8 bg-navy-2 p-6">
-          <p className="text-[12px] text-cream-3">Before you commit more</p>
-          <p className="mt-2 text-[15px] leading-relaxed">{v.nextGate}</p>
+      </section>
+
+      {/* The path */}
+      <section className="mt-16">
+        <h2 className="font-display text-[28px] sm:text-[40px]">How far to go, and when</h2>
+        <div className="mt-8">
+          <GatePath now={v.maxCommitmentNow} tests={`${v.riskyAssumptions.length} cheap tests, about ${maxDays} days, ${money(testTotal)} in total`} gate={v.nextGate} />
         </div>
-      </div>
+      </section>
+
+      {/* Tests */}
+      {v.riskyAssumptions.length > 0 && (
+        <section className="mt-16">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-display text-[28px] sm:text-[40px]">Test these first</h2>
+            <span className="text-[13px] text-cream-3">Click a test for the details</span>
+          </div>
+          <div className="mt-6 rounded-panel border border-cream/8 bg-navy-2/50 p-4 sm:p-6">
+            <TestTimeline
+              tests={v.riskyAssumptions.map((r) => ({ id: r.test.name, name: r.test.name, days: r.test.durationDays, cost: money(r.test.costEstimate), color: RISK_COLOR[r.severity], type: `${PROTOTYPE_LABELS[r.test.prototypeType].label} · ${r.severity} risk` }))}
+              selected={testIdx}
+              onSelect={setTestIdx}
+            />
+            <AnimatePresence mode="wait">
+              {sel && (
+                <motion.div key={sel.test.name} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="mt-4 border-t border-cream/8 px-3 pt-6">
+                  <p className="text-[12px] text-cream-3">The assumption it tests · {sel.evidenceState === "confirmed_risk" ? "evidence says no" : "unproven"}</p>
+                  <p className="mt-1.5 max-w-[860px] text-[16px] leading-snug">{sel.assumption}</p>
+                  <div className="mt-6 grid gap-x-10 gap-y-5 md:grid-cols-3">
+                    <Item label="What to do">
+                      <span className="line-clamp-6" title={sel.test.description}>{sel.test.description}</span>
+                    </Item>
+                    <Item label="Success looks like" tone="text-neon">
+                      {sel.test.successMetric}
+                    </Item>
+                    <Item label="Stop if" tone="text-coral">
+                      {sel.test.killCriterion}
+                    </Item>
+                  </div>
+                  <details className="group mt-5">
+                    <summary className="cursor-pointer list-none text-[13px] text-cream-3 hover:text-cream">More: where, yardstick, young customers, adoption score</summary>
+                    <div className="mt-4 grid gap-x-10 gap-y-5 md:grid-cols-3">
+                      <Item label="Where and with whom">{sel.test.sampleAndLocation}</Item>
+                      {sel.test.localBenchmark && <Item label="Local yardstick">{sel.test.localBenchmark}</Item>}
+                      {sel.test.genZSignal && <Item label="Read young customers online">{sel.test.genZSignal}</Item>}
+                      <Item label="It decides">{sel.test.decisionItInforms}</Item>
+                      {rogers[sel.rogersAttribute] && <Item label={`${ROGERS_LABELS[sel.rogersAttribute].label}: ${rogers[sel.rogersAttribute].score} of 5`}>{rogers[sel.rogersAttribute].rationale}</Item>}
+                    </div>
+                  </details>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </section>
+      )}
 
       {v.verdict === "kill" && v.killReasons.length > 0 && (
-        <section className="mt-12">
-          <h2 className="font-display text-[28px]">{v.killScope === "this_market" ? "Why not this market" : "Why not this plan"}</h2>
-          <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-cream-2">
+        <section className="mt-16">
+          <h2 className="font-display text-[28px] sm:text-[40px]">{v.killScope === "this_market" ? "Why not this market" : "Why not this plan"}</h2>
+          <ul className="mt-6 grid gap-3 md:grid-cols-2">
             {v.killReasons.map((k) => (
-              <li key={k} className="border-l-2 border-coral/60 pl-4">
+              <li key={k} className="rounded-card border border-coral/25 bg-coral/[0.04] p-5 text-[14px] leading-relaxed text-cream-2">
                 {k}
               </li>
             ))}
@@ -142,50 +260,28 @@ export function ReportView({ report, changedFrom }: { report: Report; changedFro
         </section>
       )}
 
-      {/* Risks and tests */}
-      <section className="mt-14">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-[28px] sm:text-[40px]">Test these first</h2>
-          {v.riskyAssumptions.length > 0 && (
-            <span className="text-[13px] text-cream-3">
-              {v.riskyAssumptions.length} tests, {money(testTotal)} in total
-            </span>
-          )}
-        </div>
-        <div className="mt-6 space-y-4">
-          {v.riskyAssumptions.map((r, i) => (
-            <RiskCard key={r.test.name} i={i} r={r} rogers={rogers[r.rogersAttribute]} />
-          ))}
-        </div>
-      </section>
-
       {/* This week */}
       {v.mondayPlan.length > 0 && (
-        <section className="mt-14">
-          <h2 className="font-display text-[28px] sm:text-[40px]">This week</h2>
-          <ol className="mt-6 divide-y divide-cream/8 rounded-card border border-cream/8 bg-navy-2/60">
-            {v.mondayPlan.map((a, i) => (
-              <li key={a.action} className="grid gap-2 px-6 py-5 sm:grid-cols-[48px_1fr_200px] sm:gap-6">
-                <span className="font-display text-[20px] text-cream-3">{i + 1}</span>
-                <span className="text-[15px] leading-relaxed">{a.action}</span>
-                <span className="text-[13px] text-cream-3 sm:text-right">
-                  {a.owner}, day {a.dueInDays}
-                  <br />
-                  {a.spend === "none" ? "No spend" : a.spend}
-                </span>
-              </li>
-            ))}
-          </ol>
+        <section className="mt-16">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-display text-[28px] sm:text-[40px]">Your first week</h2>
+            <span className="text-[13px] text-cream-3">{weekSpend}</span>
+          </div>
+          <div className="mt-6 overflow-x-auto">
+            <div className="min-w-[820px]">
+              <WeekStrip items={v.mondayPlan.map((a) => ({ action: a.action, owner: a.owner, day: a.dueInDays, spend: a.spend }))} />
+            </div>
+          </div>
         </section>
       )}
 
       {v.adaptations.length > 0 && (
-        <section className="mt-14">
+        <section className="mt-16">
           <h2 className="font-display text-[28px] sm:text-[40px]">What to change</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {v.adaptations.map((a) => (
               <li key={a.change} className="rounded-card border border-cream/8 bg-navy-2/60 p-6">
-                <span className="text-[12px] text-cream-3">{INNOVATION_LABELS[a.innovationType].label}</span>
+                <span className="text-[12px] text-sky">{INNOVATION_LABELS[a.innovationType].label}</span>
                 <p className="mt-1.5 text-[15px] leading-snug">{a.change}</p>
                 <p className="mt-2 text-[13px] leading-relaxed text-cream-2">{a.why}</p>
               </li>
@@ -194,9 +290,37 @@ export function ReportView({ report, changedFrom }: { report: Report; changedFro
         </section>
       )}
 
+      {/* Adoption and evidence */}
+      <section className="mt-16 grid gap-4 lg:grid-cols-2">
+        <div className="rounded-panel border border-cream/8 bg-navy-2/50 p-6 lg:p-8">
+          <h2 className="font-display text-[28px]">Will people here adopt it?</h2>
+          <ul className="mt-6 space-y-4">
+            {Object.entries(ROGERS_LABELS).map(([k, l]) => {
+              const sc = rogers[k];
+              if (!sc) return null;
+              return (
+                <li key={k} title={sc.rationale} className="grid grid-cols-[1fr_auto] items-center gap-4">
+                  <span>
+                    <span className="block text-[14px]">{l.label}</span>
+                    <span className="block text-[12px] text-cream-3">{l.explainer}</span>
+                  </span>
+                  <Meter value={sc.score} color={sc.score <= 2 ? "#ff5d73" : sc.score === 3 ? "#ffb547" : "#6fff00"} />
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className="rounded-panel border border-cream/8 bg-navy-2/50 p-6 lg:p-8">
+          <h2 className="font-display text-[28px]">What it rests on</h2>
+          <div className="mt-6">
+            <SourceRing sourced={mr.evidence.filter((e) => e.sources.length > 0).length} total={mr.evidence.length} domains={domains} />
+          </div>
+        </div>
+      </section>
+
       {/* Layer 2 and 3 */}
       <div className="mt-16 space-y-4">
-        <Disclosure title="Why Orbis thinks so" sub="The six lenses, and what the critic challenged">
+        <Disclosure title="What the critic challenged" sub="A second pass that argues against the first">
           <div className="space-y-6">
             {v.critique.founderBeliefChallenge && (
               <div className="rounded-card bg-navy p-5">
@@ -226,60 +350,11 @@ export function ReportView({ report, changedFrom }: { report: Report; changedFro
                 </div>
               )}
             </div>
-            <ul className="divide-y divide-cream/8 border-t border-cream/8">
-              {mr.modules.map((m) => (
-                <li key={m.moduleId} className="py-5">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-xl">{MODULE_LABELS[m.moduleId].label}</h3>
-                    <span className={`text-[12px] ${SEV_TONE[m.riskLevel]}`}>
-                      {m.riskLevel === "none" ? "No risk found" : `${RISK_LABELS[m.riskLevel as Risk].label} risk`}
-                      {m.status === "limited" && <span className="text-cream-3"> · limited</span>}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-[15px] leading-relaxed">{m.headline}</p>
-                  {m.limitations.length > 0 && <p className="mt-2 text-[12px] text-cream-3">{m.limitations[0]}</p>}
-                  {m.fixes[0] && (
-                    <p className="mt-3 text-[14px] text-cream-2">
-                      <span className="text-cream-3">Fix: </span>
-                      {m.fixes[0].action}
-                      {m.fixes[0].conflictsWithMustStaySame && <span className="text-amber"> (changes {m.fixes[0].conflictsWithMustStaySame.toLowerCase()})</span>}
-                    </p>
-                  )}
-                  <p className="mt-2 text-[14px] text-cream-2">
-                    <span className="text-cream-3">Watch for: </span>
-                    {m.earlyWarningSignal}
-                  </p>
-                </li>
-              ))}
-              {mr.blocked.map((b) => (
-                <li key={b.moduleId} className="py-5 text-cream-3">
-                  {MODULE_LABELS[b.moduleId].label}: skipped, needs {b.missing.join(" and ").toLowerCase()}.
-                </li>
-              ))}
-            </ul>
           </div>
         </Disclosure>
 
-        <Disclosure title="Evidence and scores" sub={`${mr.evidence.length} findings, and how locals are likely to adopt it`}>
-          <h3 className="text-[14px] font-medium">How easily people here would adopt it</h3>
-          <ul className="mt-4 space-y-4">
-            {Object.entries(ROGERS_LABELS).map(([k, l]) => {
-              const s = rogers[k];
-              if (!s) return null;
-              return (
-                <li key={k} className="grid gap-2 sm:grid-cols-[180px_120px_1fr] sm:items-start sm:gap-6">
-                  <span className="text-[14px]">{l.label}</span>
-                  <span className="flex gap-1 pt-1.5" aria-label={`${s.score} of 5`}>
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <span key={n} className={`h-1.5 flex-1 rounded-full ${n <= s.score ? (s.score <= 2 ? "bg-coral" : s.score === 3 ? "bg-amber" : "bg-neon") : "bg-cream/10"}`} />
-                    ))}
-                  </span>
-                  <span className="text-[13px] leading-relaxed text-cream-2">{s.rationale}</span>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-10 space-y-8">
+        <Disclosure title="All the evidence" sub={`${mr.evidence.length} findings, grouped by topic`}>
+          <div className="space-y-8">
             {topics.map((t) => (
               <div key={t}>
                 <h3 className="text-[14px] font-medium">{t}</h3>
@@ -312,7 +387,11 @@ export function ReportView({ report, changedFrom }: { report: Report; changedFro
         <button type="button" onClick={() => window.print()} className="flex items-center gap-2 rounded-btn border border-cream/15 px-5 py-3 text-sm transition-colors hover:border-cream/40">
           <Printer size={16} /> Print or save as PDF
         </button>
-        <Link href="/check" className="rounded-btn px-5 py-3 text-sm text-cream-2 transition-colors hover:text-cream">
+        <Link
+          href="/check?edit=1"
+          onClick={() => saveEditInput({ profile: report.profile, provenance: report.provenance })}
+          className="rounded-btn px-5 py-3 text-sm text-cream-2 transition-colors hover:text-cream"
+        >
           Edit and re-run
         </Link>
         <span className="ml-auto text-[12px] text-cream-3">
@@ -321,55 +400,6 @@ export function ReportView({ report, changedFrom }: { report: Report; changedFro
         </span>
       </div>
     </div>
-  );
-}
-
-function RiskCard({ r, i, rogers }: { r: MarketReport["draftVerdict"]["riskyAssumptions"][number]; i: number; rogers?: { score: number; rationale: string } }) {
-  const [open, setOpen] = useState(i === 0);
-  const t = r.test;
-  return (
-    <article className={`rounded-card border bg-navy-2/70 ${i === 0 ? "border-cream/15" : "border-cream/8"}`}>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="grid w-full gap-4 p-6 text-left md:grid-cols-[1fr_auto] md:items-start">
-        <span>
-          <span className={`text-[12px] ${SEV_TONE[r.severity]}`}>
-            {RISK_LABELS[r.severity].label} risk · {r.evidenceState === "confirmed_risk" ? "evidence says no" : "unproven"}
-          </span>
-          <span className="mt-1.5 block text-[15px] leading-snug text-cream-2">{r.assumption}</span>
-          <span className="mt-4 block font-display text-[24px] leading-tight">{t.name}</span>
-        </span>
-        <span className="flex items-start gap-6 text-[13px] md:pt-6">
-          <span>
-            <span className="block text-cream-3">Costs</span>
-            {money(t.costEstimate)}
-          </span>
-          <span>
-            <span className="block text-cream-3">Takes</span>
-            {t.durationDays} days
-          </span>
-          <ChevronDown size={18} className={`mt-1 text-cream-3 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
-        </span>
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease }} className="overflow-hidden">
-            <div className="grid gap-x-10 gap-y-5 border-t border-cream/8 px-6 pb-7 pt-6 md:grid-cols-2">
-              <Item label={PROTOTYPE_LABELS[t.prototypeType].label}>{t.description}</Item>
-              <Item label="Where and with whom">{t.sampleAndLocation}</Item>
-              <Item label="Success looks like">{t.successMetric}</Item>
-              <Item label="Stop if" tone="text-coral">
-                {t.killCriterion}
-              </Item>
-              <Item label="It decides">{t.decisionItInforms}</Item>
-              {t.localBenchmark && <Item label="Local yardstick">{t.localBenchmark}</Item>}
-              {t.genZSignal && <Item label="Read young customers online">{t.genZSignal}</Item>}
-              {rogers && (
-                <Item label={`${ROGERS_LABELS[r.rogersAttribute].label} ${rogers.score} of 5`}>{rogers.rationale}</Item>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </article>
   );
 }
 

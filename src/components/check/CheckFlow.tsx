@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { apiFetch, saveRunInput, setAccessCode, takePendingFiles } from "@/lib/client/session";
+import { apiFetch, clearPendingFiles, loadEditInput, peekPendingFiles, saveRunInput, setAccessCode } from "@/lib/client/session";
 import { MODULE_LABELS, OPTION_LABELS } from "@/lib/domain/labels";
 import { CompanyProfile, ENTRY_MODES, MUST_STAY_SAME, PRODUCT_FORMS, type Provenance, type ProvenanceMap } from "@/lib/domain/schema";
 import { evaluateGate } from "@/lib/domain/sufficiency";
@@ -190,6 +190,10 @@ export function CheckFlow() {
       setLoad({ state: "ready", sample });
     };
     if (params.get("sample") === "1") return apply(SAMPLE_INTAKE, true);
+    if (params.get("edit") === "1") {
+      const saved = loadEditInput();
+      if (saved) return apply({ profile: CompanyProfile.parse(saved.profile), provenance: saved.provenance, followUps: [], skippedFiles: [] }, false);
+    }
     const pitch = sessionStorage.getItem("launchlab:pitch");
     if (!pitch) {
       queueMicrotask(() => setLoad({ state: "error", message: "Start by describing your business." }));
@@ -197,7 +201,7 @@ export function CheckFlow() {
     }
     const body = new FormData();
     body.set("pitch", pitch);
-    takePendingFiles().forEach((f) => body.append("files", f));
+    peekPendingFiles().forEach((f) => body.append("files", f));
     let cancelled = false;
     setLoad({ state: "loading" });
     apiFetch("/api/intake", { method: "POST", body })
@@ -205,6 +209,7 @@ export function CheckFlow() {
         const json = await res.json().catch(() => ({}));
         if (cancelled) return;
         if (!res.ok) return setLoad({ state: "error", message: json.error ?? "Orbis could not read that.", status: res.status });
+        clearPendingFiles();
         apply(json as IntakeResult, false);
       })
       .catch(() => !cancelled && setLoad({ state: "error", message: "Could not reach the server. Check your connection and try again." }));

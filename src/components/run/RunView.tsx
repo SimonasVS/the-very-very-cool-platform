@@ -4,9 +4,11 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { apiFetch, loadRunInput } from "@/lib/client/session";
+import { readSse } from "@/lib/client/sse";
 import { MODULE_LABELS, RISK_LABELS, VERDICT_LABELS } from "@/lib/domain/labels";
 import type { ModuleId, Risk, RunEvent, Verdict } from "@/lib/domain/schema";
 import { Orbis } from "../mascot/Orbis";
+import { Radar, RISK_COLOR, RISK_SCORE } from "../report/viz";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 type Finding = Extract<RunEvent, { type: "finding" }> & { key: number };
@@ -21,6 +23,7 @@ type MarketState = { lenses: Partial<Record<ModuleId, Lens>>; findings: Finding[
 const RISK_TONE: Record<Risk, string> = { none: "text-cream-2", low: "text-cream-2", medium: "text-sky/80", high: "text-amber/90", critical: "text-coral" };
 const VERDICT_TONE: Record<Verdict, string> = { go: "bg-neon", adapt: "bg-sky", test_first: "bg-amber", kill: "bg-coral" };
 
+const SHORT: Record<ModuleId, string> = { habit_fit: "Habits", price_wtp: "Price", local_competition_entry: "Rivals", regulation: "Rules", operations: "Logistics", genz_signal: "Gen Z" };
 const SEVERITY: Record<Risk, number> = { critical: 0, high: 1, medium: 2, low: 3, none: 4 };
 /** Finished lenses first, worst risk first, so the top risk leads. */
 function sortLenses(ids: ModuleId[], lenses: Partial<Record<ModuleId, Lens>>) {
@@ -29,25 +32,6 @@ function sortLenses(ids: ModuleId[], lenses: Partial<Record<ModuleId, Lens>>) {
     return l?.state === "done" ? SEVERITY[l.risk] : l?.state === "working" ? 5 : 6;
   };
   return [...ids].sort((a, b) => rank(a) - rank(b));
-}
-
-/** Parse a fetch body as Server-Sent Events. */
-async function* sse(res: Response): AsyncGenerator<RunEvent> {
-  const reader = res.body!.getReader();
-  const dec = new TextDecoder();
-  let buf = "";
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buf += dec.decode(value, { stream: true });
-    let i;
-    while ((i = buf.indexOf("\n\n")) >= 0) {
-      const chunk = buf.slice(0, i);
-      buf = buf.slice(i + 2);
-      const data = chunk.split("\n").filter((l) => l.startsWith("data: ")).map((l) => l.slice(6)).join("\n");
-      if (data) yield JSON.parse(data) as RunEvent;
-    }
-  }
 }
 
 export function RunView({ source }: { source: { kind: "live" } | { kind: "demo"; caseId: string; title: string; note: string } }) {
@@ -98,7 +82,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
         const j = await res.json().catch(() => ({}));
         return setError({ message: j.error ?? "The run could not start.", retryable: res.status >= 500 });
       }
-      for await (const e of sse(res)) {
+      for await (const e of readSse(res)) {
         if (cancelled) return;
         switch (e.type) {
           case "run_started":
@@ -322,7 +306,16 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
             {doneCount} of {planned.length || 6} done
           </span>
         </div>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-6 grid items-start gap-8 lg:grid-cols-[380px_1fr]">
+          <div className="rounded-card border border-cream/8 bg-navy-2/50 p-4 lg:sticky lg:top-6">
+            <Radar
+              axes={(Object.keys(SHORT) as ModuleId[]).map((id) => {
+                const l = m.lenses[id];
+                return { id, label: SHORT[id], value: l?.state === "done" ? RISK_SCORE[l.risk] : null, color: l?.state === "done" ? RISK_COLOR[l.risk] : undefined };
+              })}
+            />
+          </div>
+        <div className="grid gap-4 sm:grid-cols-2">
           {sortLenses(planned.length ? planned : (Object.keys(MODULE_LABELS) as ModuleId[]), m.lenses).map((id, i) => {
             const l = m.lenses[id] ?? { state: "waiting" };
             const lead = i === 0 && l.state === "done" && (l.risk === "critical" || l.risk === "high");
@@ -332,7 +325,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.06, duration: 0.6, ease }}
-                className={`relative min-h-[180px] overflow-hidden rounded-card border p-6 ${lead ? "sm:col-span-2 xl:col-span-3" : ""} transition-colors duration-700 ${
+                className={`relative min-h-[180px] overflow-hidden rounded-card border p-6 ${lead ? "sm:col-span-2" : ""} transition-colors duration-700 ${
                   l.state === "done" ? "border-cream/14 bg-navy-2/80" : l.state === "working" ? "border-neon/40 bg-navy-2/60" : "border-cream/8 bg-navy-2/30"
                 }`}
               >
@@ -363,6 +356,7 @@ export function RunView({ source }: { source: { kind: "live" } | { kind: "demo";
               </motion.article>
             );
           })}
+        </div>
         </div>
       </section>
     </div>

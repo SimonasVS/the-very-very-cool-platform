@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { apiFetch } from "@/lib/client/session";
+import { readSse } from "@/lib/client/sse";
 import type { HumanJudgement, MarketReport, Report } from "@/lib/domain/schema";
 import { Orbis } from "../mascot/Orbis";
 
@@ -44,24 +45,13 @@ export function ChecksFlow({ report, market }: { report: Report; market: MarketR
         const j = await res.json().catch(() => ({}));
         throw new Error(j.error ?? "Could not update the verdict.");
       }
-      const reader = res.body.getReader();
-      const dec = new TextDecoder();
-      let buf = "";
-      for (;;) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        buf += dec.decode(value, { stream: true });
-        for (const line of buf.split("\n")) {
-          if (!line.startsWith("data: ")) continue;
-          const e = JSON.parse(line.slice(6));
-          if (e.type === "stage") setBusy(e.message);
-          if (e.type === "error") throw new Error(e.message);
-          if (e.type === "done") {
-            router.push(`/runs/${report.runId}?from=${market.draftVerdict.verdict}`);
-            return;
-          }
+      for await (const e of readSse(res)) {
+        if (e.type === "stage") setBusy(e.message);
+        if (e.type === "error") throw new Error(e.message);
+        if (e.type === "done") {
+          router.push(`/runs/${report.runId}?market=${encodeURIComponent(market.market)}&from=${market.draftVerdict.verdict}`);
+          return;
         }
-        buf = buf.slice(buf.lastIndexOf("\n") + 1);
       }
       throw new Error("The connection closed before the verdict was ready.");
     } catch (err) {

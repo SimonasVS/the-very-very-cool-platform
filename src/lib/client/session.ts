@@ -7,10 +7,19 @@ import type { CompanyProfile, ProvenanceMap } from "@/lib/domain/schema";
 
 let pendingFiles: File[] = [];
 export const setPendingFiles = (f: File[]) => void (pendingFiles = f);
-export const takePendingFiles = () => {
-  const f = pendingFiles;
-  pendingFiles = [];
-  return f;
+/** Files stay parked until the intake succeeds, so a retry still sends them. */
+export const peekPendingFiles = () => pendingFiles;
+export const clearPendingFiles = () => void (pendingFiles = []);
+
+const EDIT_KEY = "launchlab:edit";
+/** A saved report's inputs, for "Edit and re-run". */
+export const saveEditInput = (r: RunInput) => sessionStorage.setItem(EDIT_KEY, JSON.stringify(r));
+export const loadEditInput = (): RunInput | null => {
+  try {
+    return JSON.parse(sessionStorage.getItem(EDIT_KEY) ?? "null");
+  } catch {
+    return null;
+  }
 };
 
 export type RunInput = { profile: CompanyProfile; provenance: ProvenanceMap };

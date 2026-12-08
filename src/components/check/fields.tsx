@@ -1,6 +1,6 @@
 "use client";
 import { Check, Plus, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import type { Provenance } from "@/lib/domain/schema";
 
 type Money = { amount: number; currency: string; unit: string } | null;
@@ -63,45 +63,56 @@ export function TextInput({ value, onChange, placeholder, area }: { value: strin
   );
 }
 
+/** Keeps what the user typed ("5.", "0,") while the parsed number goes up. */
+function DecimalInput({ value, onChange, placeholder, label, className }: { value: number | null; onChange: (v: number | null) => void; placeholder?: string; label?: string; className?: string }) {
+  const [text, setText] = useState(value === null || !Number.isFinite(value) ? "" : String(value));
+  const [prev, setPrev] = useState(value);
+  if (value !== prev) {
+    setPrev(value);
+    const parsed = Number(text.replace(",", "."));
+    if (!(text !== "" && parsed === value)) setText(value === null || !Number.isFinite(value) ? "" : String(value));
+  }
+  return (
+    <input
+      inputMode="decimal"
+      aria-label={label}
+      value={text}
+      onChange={(e) => {
+        const t = e.target.value;
+        if (!/^\d*[.,]?\d*$/.test(t.replace(/\s/g, ""))) return;
+        setText(t);
+        const n = Number(t.replace(/\s/g, "").replace(",", "."));
+        onChange(t.trim() === "" || Number.isNaN(n) ? null : n);
+      }}
+      placeholder={placeholder}
+      className={className ?? inputCls}
+    />
+  );
+}
+
 export function NumberInput({ value, onChange, placeholder, suffix }: { value: number | null; onChange: (v: number | null) => void; placeholder?: string; suffix?: string }) {
   return (
     <div className="relative">
-      <input
-        inputMode="decimal"
-        value={value ?? ""}
-        onChange={(e) => {
-          const v = e.target.value.replace(",", ".").trim();
-          onChange(v === "" || Number.isNaN(Number(v)) ? null : Number(v));
-        }}
-        placeholder={placeholder}
-        className={inputCls}
-      />
+      <DecimalInput value={value} onChange={onChange} placeholder={placeholder} />
       {suffix && <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[13px] text-cream/40">{suffix}</span>}
     </div>
   );
 }
 
 export function MoneyInput({ value, onChange, unitPlaceholder = "per unit" }: { value: Money; onChange: (v: Money) => void; unitPlaceholder?: string }) {
-  const v = value ?? { amount: NaN, currency: "EUR", unit: "" };
-  const set = (patch: Partial<{ amount: number; currency: string; unit: string }>) => {
-    const next = { ...v, ...patch };
-    onChange(Number.isFinite(next.amount) ? next : null);
+  const [draft, setDraft] = useState({ currency: value?.currency ?? "EUR", unit: value?.unit ?? "" });
+  const amount = value?.amount ?? null;
+  const emit = (a: number | null, d = draft) => onChange(a === null ? null : { amount: a, currency: d.currency, unit: d.unit });
+  const setD = (patch: Partial<typeof draft>) => {
+    const d = { ...draft, ...patch };
+    setDraft(d);
+    emit(amount, d);
   };
   return (
     <div className="grid grid-cols-[1fr_84px_1.2fr] gap-2">
-      <input
-        inputMode="decimal"
-        aria-label="Amount"
-        value={Number.isFinite(v.amount) ? v.amount : ""}
-        onChange={(e) => {
-          const t = e.target.value.replace(",", ".").trim();
-          set({ amount: t === "" ? NaN : Number(t) });
-        }}
-        placeholder="Amount"
-        className={inputCls}
-      />
-      <input aria-label="Currency" value={v.currency} maxLength={3} onChange={(e) => set({ currency: e.target.value.toUpperCase() })} className={`${inputCls} text-center`} />
-      <input aria-label="Per what" value={v.unit} onChange={(e) => set({ unit: e.target.value })} placeholder={unitPlaceholder} className={inputCls} />
+      <DecimalInput label="Amount" value={amount} onChange={(a) => emit(a)} placeholder="Amount" />
+      <input aria-label="Currency" value={value?.currency ?? draft.currency} maxLength={3} onChange={(e) => setD({ currency: e.target.value.toUpperCase() })} className={`${inputCls} text-center`} />
+      <input aria-label="Per what" value={value?.unit ?? draft.unit} onChange={(e) => setD({ unit: e.target.value })} placeholder={unitPlaceholder} className={inputCls} />
     </div>
   );
 }
