@@ -8,6 +8,7 @@ import type { MarketReport, ModuleId, Report, Risk, Verdict } from "@/lib/domain
 import { Clamp, GatePath, Meter, Radar, RISK_COLOR, RISK_SCORE, SourceRing, TestTimeline, VerdictScale, WeekStrip } from "./viz";
 import { saveEditInput } from "@/lib/client/session";
 import { Orbis } from "../mascot/Orbis";
+import { MistakeCost } from "./MistakeCost";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const VERDICT_HEX: Record<Verdict, string> = { go: "#6fff00", adapt: "#5ab8ff", test_first: "#ffb547", kill: "#ff5d73" };
@@ -235,6 +236,16 @@ export function ReportView({ report, changedFrom, initialMarket }: { report: Rep
                       <Clamp text={lensData.earlyWarningSignal} lines={4} />
                     </Labelled>
                   </div>
+                  {lensData.riskLevel !== "none" && (
+                    <MistakeCost
+                      runId={report.runId}
+                      market={mr.market}
+                      moduleId={lensData.moduleId}
+                      riskLevel={lensData.riskLevel}
+                      currency={report.profile.scale.launchBudget?.currency ?? testTotal.currency}
+                      budget={report.profile.scale.launchBudget?.amount ?? null}
+                    />
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>
