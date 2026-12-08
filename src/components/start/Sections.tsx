@@ -13,36 +13,11 @@ const reveal = {
   transition: { duration: 0.9, ease },
 };
 
-const STEPS = [
-  { n: "01", title: "Tell Orbis about it", body: "A few sentences or a pitch deck. Orbis shows what it understood and asks only for what is missing." },
-  { n: "02", title: "Watch the research", body: "Real sources appear live. Six lenses check habits, price, rivals, rules, operations and young customers." },
-  { n: "03", title: "Get the verdict", body: "Go, adapt, test first or kill. Each risk comes with a cheap test, its cost and the result that means stop." },
-];
-
-export function HowItWorks() {
-  return (
-    <section id="how" className="mx-auto w-full max-w-[1600px] px-5 py-24 sm:px-8 lg:px-12">
-      <motion.h2 {...reveal} className="font-display text-[40px] leading-none sm:text-[56px] lg:text-[72px]">
-        Three steps, <span className="font-script text-neon">one</span> honest answer
-      </motion.h2>
-      <div className="mt-14 grid gap-5 md:grid-cols-3">
-        {STEPS.map((s, i) => (
-          <motion.article key={s.n} {...reveal} transition={{ ...reveal.transition, delay: i * 0.12 }} className="liquid-glass group rounded-panel p-8 transition-colors hover:bg-white/5">
-            <span className="font-display text-[72px] leading-none text-cream/10 transition-colors duration-500 group-hover:text-neon/80">{s.n}</span>
-            <h3 className="mt-6 font-display text-2xl tracking-wide">{s.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-cream/65">{s.body}</p>
-          </motion.article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 export function DemoTeaser() {
   const dots = Array.from({ length: 84 }, (_, i) => i);
   return (
     <section className="mx-auto w-full max-w-[1600px] px-5 py-10 sm:px-8 lg:px-12">
-      <motion.div {...reveal} className="liquid-glass grid gap-10 rounded-panel p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+      <motion.div {...reveal} className="grid gap-10 rounded-panel border border-cream/10 bg-navy-2/70 p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <div>
           <p className="text-xs text-cream/55">Case replay · Australia, 2000</p>
           <h2 className="mt-4 font-display text-[36px] leading-[1.02] sm:text-[52px]">
@@ -77,7 +52,7 @@ export function Pricing() {
   return (
     <section id="pricing" className="mx-auto w-full max-w-[1600px] px-5 py-24 sm:px-8 lg:px-12">
       <motion.h2 {...reveal} className="font-display text-[40px] leading-none sm:text-[56px] lg:text-[72px]">
-        Pick how far <span className="font-script text-neon">Orbis</span> goes
+        Pick how far Orbis goes
       </motion.h2>
       <div className="mt-14 grid gap-5 md:grid-cols-2">
         {(Object.keys(PLANS) as Plan[]).map((p, i) => {
@@ -89,7 +64,7 @@ export function Pricing() {
               onClick={() => setPlan(p)}
               {...reveal}
               transition={{ ...reveal.transition, delay: i * 0.12 }}
-              className={`liquid-glass relative rounded-panel p-8 text-left transition-all duration-500 sm:p-10 ${active ? "bg-white/6 shadow-[0_0_0_1px_rgba(111,255,0,0.5),0_30px_90px_-30px_rgba(111,255,0,0.45)]" : "hover:bg-white/4"}`}
+              className={`relative rounded-panel border border-cream/10 bg-navy-2/70 p-8 text-left transition-all duration-500 sm:p-10 ${active ? "bg-navy-2 shadow-[0_0_0_1px_rgba(111,255,0,0.5),0_30px_90px_-30px_rgba(111,255,0,0.45)]" : "hover:bg-white/4"}`}
             >
               <div className="flex items-start justify-between">
                 <h3 className="font-display text-[36px] leading-none sm:text-[44px]">{PLANS[p].name}</h3>
@@ -102,7 +77,7 @@ export function Pricing() {
                 <span className="font-display text-[64px] leading-none">{PLANS[p].price}</span>
                 <span className="text-sm text-cream/50">+ VAT, per report</span>
               </p>
-              {p === "deep" && <p className="mt-4 font-script text-2xl text-neon">Orbis puts on its reading glasses</p>}
+              
             </motion.button>
           );
         })}

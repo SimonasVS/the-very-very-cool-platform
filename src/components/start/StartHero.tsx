@@ -3,8 +3,7 @@ import { ArrowRight, FileText, Paperclip, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
-import { Mascot } from "../mascot/Mascot";
-import type { Mood } from "../mascot/Analyst";
+import { Orbis } from "../mascot/Orbis";
 import { usePlan } from "../plan";
 
 const EXAMPLES = [
@@ -24,11 +23,10 @@ export function StartHero() {
   const fileInput = useRef<HTMLInputElement>(null);
 
   const ready = pitch.trim().length >= 20;
-  const mood: Mood = ready ? "happy" : focused || pitch ? "thinking" : "idle";
   const line = useMemo(() => {
     if (ready) return "Got it. I can start from that.";
     if (pitch) return "Keep going. What do you sell, and where?";
-    if (plan === "deep") return "Launch plan mode. I brought my reading glasses.";
+    if (plan === "deep") return "Launch plan mode. I bring the full toolkit.";
     return "Hi, I'm Orbis. Tell me what you sell and where.";
   }, [ready, pitch, plan]);
 
@@ -41,22 +39,13 @@ export function StartHero() {
 
   return (
     <section className="relative mx-auto grid min-h-[calc(100dvh-88px)] w-full max-w-[1600px] grid-cols-1 items-center gap-6 px-5 pb-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:px-12">
-      <div className="relative z-10 pt-10 lg:pt-0">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease }}
-          className="mb-5 inline-flex items-center gap-2 rounded-full border border-cream/15 px-3 py-1.5 text-xs text-cream/70"
-        >
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-neon" />
-          Test a new country before you open there
-        </motion.p>
-        <div className="relative">
+      <div className="relative z-10 pt-10 lg:pt-14">
+        <div className="relative inline-block">
           <motion.h1
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease, delay: 0.08 }}
-            className="font-display text-[54px] leading-[0.98] sm:text-[76px] lg:text-[96px] xl:text-[112px]"
+            className="font-display text-[54px] leading-[0.98] sm:text-[76px] lg:text-[96px] xl:text-[104px]"
           >
             Will your product
             <br />
@@ -66,7 +55,7 @@ export function StartHero() {
             initial={{ opacity: 0, rotate: -12, scale: 0.8 }}
             animate={{ opacity: 0.95, rotate: -6, scale: 1 }}
             transition={{ duration: 0.9, ease, delay: 0.5 }}
-            className="pointer-events-none absolute -top-6 right-4 font-script text-[34px] text-neon mix-blend-exclusion sm:right-10 sm:text-[48px] lg:-top-8 lg:right-0 lg:text-[60px]"
+            className="pointer-events-none absolute left-full top-[38%] ml-3 hidden whitespace-nowrap font-script text-[48px] text-neon sm:block lg:text-[60px]"
           >
             ask Orbis
           </motion.span>
@@ -158,7 +147,7 @@ export function StartHero() {
 
       <div className="relative h-[460px] sm:h-[560px] lg:h-[720px]">
         <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_55%_45%,rgba(42,76,255,0.35),transparent_62%)]" />
-        <Mascot className="absolute inset-0" mood={mood} wave={!pitch && !focused} />
+        <Orbis className="absolute inset-x-0 bottom-0 top-[6%]" />
         <AnimatePresence mode="wait">
           <motion.div
             key={line}
