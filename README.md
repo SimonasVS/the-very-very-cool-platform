@@ -41,7 +41,7 @@ Pre-Game is that check. It is the warm-up before the real game: you find out whe
 
 ## 📸 See it in action
 
-Real screenshots from the recorded Starbucks Australia 2000 demo run. The UI still carries its working name, LaunchLab.
+Real screenshots of the app. The check step uses the built-in sample business; the rest comes from the recorded Starbucks Australia 2000 demo, which runs on illustrative inputs written as the plan might have looked in 2000, not company figures. The UI still carries its working name, LaunchLab.
 
 <table>
   <tr>
@@ -49,7 +49,7 @@ Real screenshots from the recorded Starbucks Australia 2000 demo run. The UI sti
     <td width="50%"><img src="docs/readme/check-question.webp" alt="Check wizard: Orbis guessed the entry mode is a franchise in Vilnius and asks if that is right, with choice chips"><br><sub>💬 <b>Check</b>: Orbis guesses, you confirm, one question at a time.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/readme/run-verdict.webp" alt="Run screen: a Test first draft verdict next to a live feed of cited findings from Australian government sources"><br><sub>🔎 <b>Run</b>: cited findings stream in live.</sub></td>
+    <td width="50%"><img src="docs/readme/run-verdict.webp" alt="Run screen: a Test first draft verdict next to cited findings from Australian government sites and Wikipedia"><br><sub>🔎 <b>Run</b>: cited findings stream in live.</sub></td>
     <td width="50%"><img src="docs/readme/report.webp" alt="Report: Test first verdict on a Go, Adapt, Test first, Kill scale, and a risk breakdown by lens"><br><sub>📊 <b>Report</b>: verdict scale and where it could break.</sub></td>
   </tr>
   <tr>
@@ -59,9 +59,9 @@ Real screenshots from the recorded Starbucks Australia 2000 demo run. The UI sti
 </table>
 
 > [!TIP]
-> The Starbucks Australia demo replays a real recorded run, so it costs nothing to watch. Open `/demo` once the app is running.
+> The Starbucks Australia demo replays a real recorded run (with illustrative inputs), so it costs nothing to watch. Open `/demo` once the app is running.
 
-## ⚙️ How it works
+## 🔧 How it works
 
 ```mermaid
 flowchart LR
@@ -120,7 +120,6 @@ npm run dev                  # http://localhost:3000
 | Variable | What it does |
 |---|---|
 | `ANALYSIS_MODEL` | Claude model for the analysis (defaults to `claude-opus-5-5`) |
-| `RUN_SPEND_LIMIT_USD` | A run stops itself once it has spent this much |
 | `MAX_SEARCHES_PER_MARKET` | Web searches per target market |
 | `RECORD_RUNS` | Set to `1` to save every live run as a replayable recording in `.data/cassettes` |
 
@@ -143,7 +142,7 @@ npm run dev                  # http://localhost:3000
 
 </details>
 
-## 🗂️ Project structure
+## 📂 Project structure
 
 ```
 src/
