@@ -45,7 +45,7 @@ Planned entry: ${p.entry.mode ?? "not stated"}${cities.length ? `; cities: ${cit
 Write your answer as exactly these sections, each a markdown heading "## <name>":
 ${RESEARCH_SECTIONS.map((s) => `- ${s}`).join("\n")}
 
-Under each heading, write 2 to 5 findings. Each finding is ONE standalone sentence that makes sense on its own, with a number or a name where possible, on its own line starting with "- ". Only state what your sources support. If you could not find evidence for something, write one line saying what is unknown. In "Evidence against our concerns", list anything suggesting the product could do well here. No introduction and no conclusion.`;
+Under each heading, write 2 to 5 findings. Each finding is ONE standalone sentence that makes sense on its own, with a number or a name where possible, on its own line starting with "- ". End every finding with the page it came from as a markdown link, like this: "- Claim sentence. [Publisher or page title](https://full.url/page)". A finding without a link is shown to the user as unverified. Only state what your sources support. If you could not find evidence for something, write one line saying what is unknown. In "Evidence against our concerns", list anything suggesting the product could do well here. No introduction and no conclusion.`;
 }
 
 function fmtMoney(m: CompanyProfile["pricing"]["homePrice"]) {
@@ -135,7 +135,7 @@ export function hindsightTerms(p: CompanyProfile): string[] {
   const words = [p.company.name, p.product.name]
     .join(" ")
     .split(/[^\p{L}\p{N}]+/u)
-    .filter((w) => w.length > 3 && !/^(inc|corp|corporation|company|limited|ltd|group|coffee|coffeehouse|holdings)$/i.test(w));
+    .filter((w) => w.length > 3 && !/^(inc|corp|corporation|company|limited|ltd|group|coffee|coffeehouse|holdings|home|store|stores|shop|shops|market|retail|supercenter|superstore|warehouse|improvement|discount)$/i.test(w));
   return [...new Set(words)];
 }
 

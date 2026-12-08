@@ -92,7 +92,7 @@ export async function runAnalysis(opts: {
     markets.map(async (market, mi): Promise<MarketReport> => {
       emit({ type: "stage", market, stage: "research", message: `Researching ${market}` });
       const evidence = await researchMarket(llm, profile, market, `m${mi + 1}`, labels.research(mi));
-      for (const e of evidence.filter((x) => x.verified).slice(0, 16)) {
+      for (const e of [...evidence.filter((x) => x.verified), ...evidence.filter((x) => !x.verified)].slice(0, 16)) {
         const s = e.sources[0];
         emit({ type: "finding", market, claim: e.claim, topic: e.topic, verified: e.verified, source: s ? { url: s.url, title: s.title, domain: domainOf(s.url) } : undefined });
       }

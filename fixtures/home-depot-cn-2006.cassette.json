@@ -1,0 +1,1212 @@
+{
+  "recordedAt": "2026-12-08T09:21:21.175Z",
+  "model": "claude-opus-5-5",
+  "calls": {
+    "m1:research": [
+      {
+        "text": "## Cultural fit and habits\n- B&Q entered China in 1999, when do-it-yourself had not caught on there, and had to change its stores to a \"buy-it-yourself\" model instead (The Case Centre, B&Q's Strategies in China).\n- A 2006 McKinsey source (Desvaux & Ramsay) found that Chinese customers mostly pay contractors to do the fix-up work, so B&Q's China managers rarely talked about do-it-yourself (cited in Kennesaw State, Culture Determines Business Models).\n- Labour in China is cheap, and there are many small building firms, so hiring someone to do home improvement is easier and cheaper than doing it yourself (ruanyf, Home Depot's Failure in China; CNBC, Sept 2013, on the cheap-handyman habit).\n- About 70% of home improvement spending in China goes on fitting out the interiors of new homes, so the main job is finishing a whole new apartment, not a weekend repair (Home Depot press release, Dec 2006, via FloorDaily).\n- Urban home ownership rose from about 20% in the early 1990s to 80% by 2002, after the 1998 reform ended state-allocated housing (Chen & Yang, AEA paper; The World of Chinese).\n\n## Prices and willingness to pay\n- Estimates of China's home improvement market in 2006 ranged from 15 to 50 billion USD a year, and Home Depot forecast 20% annual growth (AP/Washington Post, Dec 2006).\n- B&Q described China as \"high sales, low margins,\" and an analyst at Access Asia said it had seen only \"a dribble of profits\" since early 2006 (China Briefing).\n- I found no 2006 source for Chinese paint prices, so the planned 200 CNY per 4 litres of premium paint has not been checked against local brands or against what contractors pay.\n\n## Local competitors and attitude to foreign brands\n- In 2006, B&Q (UK) led the market, and Home Mart, Home Way and Orient Home each had a strong position (The Case Centre, Home Depot vs B&Q, 2007).\n- Orient Home is a local Chinese warehouse chain that, by late 2006, was a serious competitor to B&Q (The Case Centre, B&Q's Strategies in China).\n- Small local building-materials stores compete hard on price, even against the big warehouse chains (China Briefing).\n- Easyhome (Juran Zhijia), a Beijing home-furnishing mall operator founded in 1999, is another local player in the same city we are targeting (Wikiwand/Crunchbase).\n- I found no 2006 evidence on whether Chinese shoppers favour or distrust foreign home improvement brands.\n\n## Foreign brands that entered before\n- B&Q entered in 1999 through a joint venture with a Shanghai property developer, Home Decorative Building Materials Ltd (The Case Centre).\n- In February 2006, B&Q announced it would grow to 100 China stores by the end of 2010, even though China was only 4% of B&Q's sales (ICMR case study).\n- B&Q built a design service for new homeowners: its decorator hires contractors to install everything, as long as at least 80% of the goods are bought at B&Q (China Briefing).\n- IKEA and B&Q were already operating in China when Home Depot arrived, and AP called Home Depot a \"latecomer\" (AP/Washington Post, Dec 2006).\n- Home Depot first tried and failed to buy Orient Home, a bigger chain, before buying Home Way (Reuters via China Daily, Dec 2006).\n\n## Rules and regulation\n- Under China's WTO commitments, the rules for wholly foreign-owned retail and trading companies took effect on 1 June 2004 (China Briefing, FICE vs WFOE).\n- Ownership caps on foreign retailers were only lifted in December 2004, so wholly owned big-box retail had been legal for about two years in 2006 (Mondaq).\n- The Home Way deal had received Chinese government regulatory approval, and it was announced together with Vice Minister of Commerce Yi Xiaozhun (Reuters via China Daily; FloorDaily, Dec 2006).\n- I found no evidence on city-level rules for building, store zoning or apartment renovation permits in Beijing, Tianjin or Shanghai.\n\n## Operations and logistics\n- Home Way's 12 stores were in Tianjin (5), Beijing (2), Xi'an (2), Qingdao (1), Shenyang (1) and Zhengzhou (1), so the deal gives us no store in Shanghai, one of our three target cities (Kennesaw State).\n- Home Way's owner, Du Sha, had cash-flow problems and was late paying suppliers, and part of the sale money was meant to pay off those supplier debts (Globe and Mail, Feb 2007; Reuters via China Daily).\n- The deal, estimated at about 100 million USD, comes with roughly 3,000 Home Way staff whose local knowledge was a main reason for buying the chain (Globe and Mail; AP/Washington Post).\n- Home Way is based in Tianjin, about 85 miles from Beijing, which makes a cluster of stores in the north workable in the short term (FloorDaily; Globe and Mail).\n- Home Way stores were in the suburbs rather than city centres, copying the US big-box layout, so customers without cars may find them hard to reach (Kennesaw State; ruanyf; whether this matters to our customers is my own reasoning).\n\n## Young customers and online sentiment\n- In 2006, B&Q China's president, David Wei, said he wanted to build a do-it-yourself culture, starting with youth clubs in Beijing and Shanghai, which suggests that culture did not yet exist (China Briefing).\n- Li Xiaomin, a 40-year-old woman in Beijing, said she shopped at Home Way only occasionally and was unimpressed by its range (Globe and Mail, Feb 2007).\n- I found no 2006 evidence on how young Chinese homeowners talked about home improvement stores in online forums, so this is unknown.\n\n## Evidence against our concerns\n- About 80% of urban households owned their homes by 2002, and most spending goes on fitting out new apartments, so the demand for materials is large and real (AEA paper; FloorDaily).\n- B&Q grew to more than 60 stores and planned 100 by 2010, which shows the big-box format can sell in China once it changes from do-it-yourself to do-it-for-me (China Briefing; ICMR).\n- Home Way was modelled on Home Depot, wore orange aprons, and had shared ideas and staff training with Home Depot since 1996, so the stores we are buying are already close to our way of working (AP/Washington Post; Globe and Mail).\n- Access Asia said Home Depot's product range in China \"may now be well-timed\" (Globe and Mail, Feb 2007).\n- Copying B&Q's design-plus-contractor service is a cheap position change that fits the fit-out habit, and it could be tested in one Tianjin store before any wider rollout (my own reasoning, based on China Briefing).\n\nI hit the search limit before I could check 2006 paint prices, household income in the three cities, or online forums, so those gaps are marked as unknown above. Several sources were written after 2006, but I only used what they say about 2006 or earlier.",
+        "citations": []
+      },
+      {
+        "text": "␞",
+        "citations": []
+      }
+    ],
+    "m1:module:habit_fit": {
+      "headline": "Chinese new homeowners hire contractors, not weekends; the DIY promise behind Home Depot has no habit to land on.",
+      "riskLevel": "critical",
+      "cageDistance": "high",
+      "findings": [
+        {
+          "statement": "The habit Home Depot is built on, weekend DIY, barely exists here. New urban owners pay contractors to fit out their apartments, and B&Q's China managers rarely even mentioned DIY.",
+          "evidenceIds": [
+            "m1-2",
+            "m1-1",
+            "m1-28"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "The real occasion is a one-time fit-out of a bare new apartment, made possible by the 1998 housing reform. Demand for materials is large, but it is bought once, through or with a contractor, not across many weekends.",
+          "evidenceIds": [
+            "m1-5",
+            "m1-31"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "The proven local answer is 'do it for me'. B&Q switched to 'buy it yourself' and added a design service whose decorator hires the installers, as long as 80% of goods come from B&Q. That is how it reached 60+ stores.",
+          "evidenceIds": [
+            "m1-1",
+            "m1-16",
+            "m1-32"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Shoppers already have loyal alternatives: B&Q, Orient Home warehouses, Easyhome malls in Beijing, and small building-materials shops that undercut on price. Contractors likely steer where materials are bought, so the contractor, not the homeowner, may be the customer to win.",
+          "evidenceIds": [
+            "m1-10",
+            "m1-11",
+            "m1-12"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Home Way's own suburban big-box format already underwhelms some shoppers. Converting its stores to a US DIY format, with workshops and teaching staff, adds cost aimed at a behaviour customers do not have.",
+          "evidenceIds": [
+            "m1-27",
+            "m1-29"
+          ],
+          "basis": "evidence",
+          "confidence": "low"
+        }
+      ],
+      "assumptionsAtRisk": [
+        {
+          "assumption": "New Chinese homeowners will want to do the improvement work themselves, like US weekend DIYers.",
+          "whyRisky": "Evidence says they pay contractors. Even B&Q, after seven years, was still trying to create a DIY culture through youth clubs.",
+          "severity": "critical",
+          "evidenceIds": [
+            "m1-2",
+            "m1-28",
+            "m1-1"
+          ]
+        },
+        {
+          "assumption": "Millions of new homes means millions of repeat DIY shoppers.",
+          "whyRisky": "New homes mean one large fit-out, often controlled by a contractor or decorator, and not a steady weekend habit. Traffic and basket patterns will differ from the US.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-31",
+            "m1-16"
+          ]
+        },
+        {
+          "assumption": "The US customer experience (how-to workshops, staff who teach) is the reason people will choose us.",
+          "whyRisky": "Teaching is worthless to someone who will never pick up the tool. Locals compete on price and range, where small shops and Orient Home are strong.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-11",
+            "m1-10",
+            "m1-29"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "action": "Reposition the stores from 'do it yourself' to 'we fit out your new apartment': offer a design consultation, a bundled materials list, and vetted installers, as B&Q does. Test it in one Tianjin Home Way store for 3 to 6 months before converting the other 11.",
+          "innovationType": "position",
+          "effort": "medium",
+          "expectedImpact": "Fits the existing fit-out habit and captures the whole renovation basket instead of single DIY items.",
+          "conflictsWithMustStaySame": "customer_experience"
+        },
+        {
+          "action": "Build a contractor programme in Tianjin and Beijing stores: trade accounts, volume pricing, early opening hours and delivery to site, so the people who actually choose materials shop with us.",
+          "innovationType": "process",
+          "effort": "medium",
+          "expectedImpact": "Wins the decision-maker the evidence points to, and defends against small price-led shops.",
+          "conflictsWithMustStaySame": ""
+        },
+        {
+          "action": "Keep the Home Way stores trading as they are for the first year, and spend before converting any of them. Run a role test first: offer a fit-out package with a deposit in two stores, and track sign-ups against DIY workshop attendance.",
+          "innovationType": "paradigm",
+          "effort": "low",
+          "expectedImpact": "Commitment follows evidence. Most of the conversion budget stays unspent until we know which model locals actually buy.",
+          "conflictsWithMustStaySame": "store_or_channel_format"
+        }
+      ],
+      "earlyWarningSignal": "In the first converted stores: workshops and tool aisles are quiet while bulk materials leave on contractors' vans, or average baskets are small one-off items. Watch weekly workshop attendance, the share of sales to trade buyers, and sales per square metre in the converted Tianjin stores against stores left unconverted.",
+      "humanCheck": {
+        "question": "When a Beijing or Tianjin couple fits out a new apartment, who actually chooses the brands and the store: the couple, the decorator or the contractor? And would they trust a foreign store's installer?",
+        "whoToAsk": "Retained Home Way store managers and a handful of local renovation contractors and decorators in Tianjin and Beijing"
+      }
+    },
+    "m1:module:regulation": {
+      "headline": "The rules now allow a wholly owned chain and the deal is approved; the real admin risks are inherited debts and unchecked local rules.",
+      "riskLevel": "medium",
+      "cageDistance": "medium",
+      "findings": [
+        {
+          "statement": "Foreign ownership is no longer a blocker. Wholly foreign-owned retail rules took effect in June 2004, and ownership caps were lifted in December 2004. That means wholly owned big-box retail had only been legal for about two years by 2006, so the rules are new and untested in practice.",
+          "evidenceIds": [
+            "m1-19",
+            "m1-20"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "The Home Way purchase already has Chinese government approval, and it was announced alongside the Vice Minister of Commerce. Investment screening is cleared, and the deal has visible political goodwill.",
+          "evidenceIds": [
+            "m1-21"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Buying Home Way means inheriting its legal and supplier obligations. The owner was late paying suppliers, and part of the sale money was meant to clear those debts. Unpaid suppliers can become disputes, and disputes slow down converting the stores to the new brand.",
+          "evidenceIds": [
+            "m1-24"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "We have no evidence on the city-level rules that matter for this business: store zoning, rebranding and signage permits in Tianjin and Beijing, and apartment renovation permits. A Shanghai store would need a separate new site, because Home Way owns none there.",
+          "evidenceIds": [
+            "m1-22",
+            "m1-23"
+          ],
+          "basis": "evidence",
+          "confidence": "high"
+        },
+        {
+          "statement": "Imported tools and fittings face Chinese product standards, certification and labelling rules, plus import duties. None of these were researched, so prices and launch dates for imported lines are unverified.",
+          "evidenceIds": [],
+          "basis": "reasoning",
+          "confidence": "low"
+        }
+      ],
+      "assumptionsAtRisk": [
+        {
+          "assumption": "Buying Home Way gives us a clean, ready-to-convert legal platform in 12 cities.",
+          "whyRisky": "The seller had cash-flow problems and owed suppliers money. Leases, licences and debts may not transfer cleanly. Six of the 12 stores are also outside our three target cities.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-24",
+            "m1-23"
+          ]
+        },
+        {
+          "assumption": "Imported US tools and fittings can go on shelves at planned prices without changes.",
+          "whyRisky": "Certification, Chinese labelling and duty costs were never checked. Any of them could delay shelf dates or push prices above local alternatives.",
+          "severity": "medium",
+          "evidenceIds": [
+            "m1-36"
+          ]
+        },
+        {
+          "assumption": "Approval of the acquisition means approval for everything that follows.",
+          "whyRisky": "National approval does not cover city-level permits. Rebranding, store refits and any new Shanghai store each need local permits that we have not researched.",
+          "severity": "medium",
+          "evidenceIds": [
+            "m1-21",
+            "m1-22"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "action": "Hold back part of the purchase price in escrow until Home Way's supplier debts are settled and every store lease and business licence is confirmed transferable.",
+          "innovationType": "process",
+          "effort": "low",
+          "expectedImpact": "Keeps inherited disputes off our balance sheet and protects relationships with local suppliers.",
+          "conflictsWithMustStaySame": ""
+        },
+        {
+          "action": "Run a certification, duty and labelling check on the top 50 imported SKUs before converting any store, and drop or source locally any SKU that fails on cost or timing.",
+          "innovationType": "process",
+          "effort": "medium",
+          "expectedImpact": "Avoids empty shelves and price shocks at the reopening of converted stores.",
+          "conflictsWithMustStaySame": ""
+        },
+        {
+          "action": "Rebrand and refit one Tianjin store first, logging every permit, inspection and delay, before scheduling the other 11 conversions.",
+          "innovationType": "process",
+          "effort": "low",
+          "expectedImpact": "Turns unknown city-level rules into a known timeline and cost before we commit the full budget.",
+          "conflictsWithMustStaySame": ""
+        }
+      ],
+      "earlyWarningSignal": "Watch three places in the first months after closing: supplier refusals to deliver or legal claims tied to old Home Way debts, store refits held up waiting for city permits, and imported tool lines stuck at customs. Track all three weekly through the Tianjin head office's purchasing and legal teams.",
+      "humanCheck": {
+        "question": "Will the Tianjin and Beijing authorities and Home Way's former suppliers treat us as a fresh start, or hold us responsible for the old owner's debts and informal arrangements, and how long will local permits for rebranding really take?",
+        "whoToAsk": "A Tianjin-based commercial lawyer who handles retail acquisitions, plus two or three of Home Way's largest local suppliers."
+      }
+    },
+    "m1:module:operations": {
+      "headline": "Home Way's stores sit in the wrong places for car-less fit-out buyers, and the chain misses Shanghai entirely.",
+      "riskLevel": "high",
+      "cageDistance": "high",
+      "findings": [
+        {
+          "statement": "The acquisition does not deliver the planned footprint. Home Way's 12 stores are in Tianjin (5), Beijing (2) and five other northern and inland cities, with none in Shanghai. One of the three target cities would need a new build or a second deal, and half the stores are outside the target cities.",
+          "evidenceIds": [
+            "m1-23"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Home Way stores copy the US suburban big-box layout. In 2006, many new urban homeowners in Beijing and Tianjin are unlikely to own cars. Carrying bulky materials home by bus or taxi is impractical, so the format depends on delivery, or on contractors doing the buying, more than at home.",
+          "evidenceIds": [
+            "m1-27"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "The Tianjin–Beijing cluster, about 85 miles apart, can share one northern distribution setup. The outlying stores in Xi'an, Shenyang, Zhengzhou and Qingdao add logistics cost without serving the target segment.",
+          "evidenceIds": [
+            "m1-26",
+            "m1-23"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Supplier relationships may be damaged. Home Way's owner was late paying suppliers, and part of the sale money was meant to clear those debts. Expect stock gaps and tougher terms in the first months, on top of an inherited range a shopper called unimpressive.",
+          "evidenceIds": [
+            "m1-24",
+            "m1-29"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Importing tools and fittings while local warehouse chains and small building-materials shops compete hard on price risks a landed-cost gap on the high-visibility lines. With no unit cost or margin given, the size of that gap cannot be checked, and 200 CNY per 4 litres of paint is unverified.",
+          "evidenceIds": [
+            "m1-11",
+            "m1-8",
+            "m1-7"
+          ],
+          "basis": "reasoning",
+          "confidence": "low"
+        }
+      ],
+      "assumptionsAtRisk": [
+        {
+          "assumption": "Buying Home Way gives us a ready-made store network in our three target cities.",
+          "whyRisky": "It covers Beijing and Tianjin only. Shanghai has no store, and five stores are in non-target cities.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-23"
+          ]
+        },
+        {
+          "assumption": "Customers will drive to suburban big-box stores and haul materials home themselves, as US weekend DIYers do.",
+          "whyRisky": "The stores are suburban, and Chinese buyers mostly pay contractors. The trip, the carrying and the work all fall on someone other than the homeowner.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-27",
+            "m1-2"
+          ]
+        },
+        {
+          "assumption": "Home Way's supply base and 3,000 staff can be converted to Home Depot standards quickly.",
+          "whyRisky": "Supplier trust is strained by late payments. Converting both staff and suppliers at once in 36 months is a heavy operational load.",
+          "severity": "medium",
+          "evidenceIds": [
+            "m1-24",
+            "m1-25"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "action": "Pilot a design, delivery and contractor-install service in one Tianjin store for 6 months, modelled on B&Q's 80%-of-goods rule, before converting the other stores.",
+          "innovationType": "position",
+          "effort": "medium",
+          "expectedImpact": "Removes the car and haul-home barrier and matches the fit-out habit. Tests whether the store can earn margin on full apartment packages.",
+          "conflictsWithMustStaySame": "customer_experience"
+        },
+        {
+          "action": "Run a landed-cost and supplier-terms review on the top 200 SKUs, rebuilding Home Way supplier ties first, and source tools locally wherever imports lose to local shop prices.",
+          "innovationType": "process",
+          "effort": "medium",
+          "expectedImpact": "Shows actual margin per line and avoids stock-outs from angry suppliers. Fills the missing unit-cost data.",
+          "conflictsWithMustStaySame": ""
+        },
+        {
+          "action": "Hold the 100M USD commitment to the Beijing–Tianjin cluster. Delay any Shanghai build until the Tianjin pilot proves traffic and margin, and review whether to keep or sell the outlying stores.",
+          "innovationType": "paradigm",
+          "effort": "low",
+          "expectedImpact": "Staged entry. Limits capital at risk until the format is proven in the densest cluster.",
+          "conflictsWithMustStaySame": "store_or_channel_format"
+        }
+      ],
+      "earlyWarningSignal": "Within 3 months of rebranding, in the Tianjin and Beijing stores, watch for low weekday and weekend footfall per store, a high share of transactions from contractors rather than homeowners, and frequent requests for delivery. Also watch supplier refusals or stock-outs on core lines.",
+      "humanCheck": {
+        "question": "How do new apartment owners in Tianjin and Beijing actually get materials to their flat today: do they shop with their contractor, have the contractor buy, or rely on store delivery, and would they travel to a suburban store at all?",
+        "whoToAsk": "Home Way store managers and two or three Tianjin renovation contractors who fit out new apartments."
+      }
+    },
+    "m1:module:price_wtp": {
+      "headline": "The planned paint price is untested against local rivals, and B&Q's thin China margins suggest prices here are squeezed.",
+      "riskLevel": "high",
+      "cageDistance": "high",
+      "findings": [
+        {
+          "statement": "We have no local price ladder. Nobody has checked 200 CNY per 4 litres against local paint brands, against what contractors pay, or against the small building-materials shops. The core pricing question cannot be answered yet.",
+          "evidenceIds": [
+            "m1-8",
+            "m1-36"
+          ],
+          "basis": "evidence",
+          "confidence": "high"
+        },
+        {
+          "statement": "The closest comparable big-box entrant, B&Q, described China as 'high sales, low margins', and an analyst said it had made only 'a dribble of profits'. Volume is available. Margin is the problem.",
+          "evidenceIds": [
+            "m1-7",
+            "m1-32"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Price pressure comes from below as well as from peers. Small local building-materials stores undercut even the warehouse chains, and Orient Home and Easyhome are already in our northern cities.",
+          "evidenceIds": [
+            "m1-11",
+            "m1-10",
+            "m1-12"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "The buyer is often a contractor, not the homeowner, because most Chinese fit-outs are paid-for labour. Contractors buy on price and their own supplier ties, so they are less likely to pay a premium for a foreign brand's advice.",
+          "evidenceIds": [
+            "m1-2",
+            "m1-16"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "At about 8 CNY to the dollar, which is our own assumption and not from the evidence, 200 CNY for 4 litres is roughly the US price for a slightly larger can. Urban incomes were far below US levels, so this price likely sits at the premium end locally. Margin and break-even cannot be calculated because unit cost and gross margin were not provided.",
+          "evidenceIds": [],
+          "basis": "reasoning",
+          "confidence": "low"
+        }
+      ],
+      "assumptionsAtRisk": [
+        {
+          "assumption": "New urban homeowners will pay near-US prices for 'low prices plus expert advice', because they are rising middle class.",
+          "whyRisky": "Nothing checks this price against local brands. B&Q's thin margins and the small shops' price fights point the other way. 'Low prices' in the US positioning may read as expensive in China.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-8",
+            "m1-7",
+            "m1-11"
+          ]
+        },
+        {
+          "assumption": "Buying Home Way's 12 stores for about 100 million USD is a reversible, staged way in.",
+          "whyRisky": "Part of the money clears the owner's supplier debts. The deal also brings about 3,000 staff and suburban sites built for car owners. Most of this is sunk on day one, before anyone has seen local demand at our prices.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-24",
+            "m1-25",
+            "m1-27"
+          ]
+        },
+        {
+          "assumption": "Large demand for fit-out materials will turn into profit for a US-style margin structure.",
+          "whyRisky": "Demand is real, but B&Q shows that capturing it in China came with low margins.",
+          "severity": "medium",
+          "evidenceIds": [
+            "m1-31",
+            "m1-7"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "action": "Run a two-week price ladder check in Tianjin and Beijing before closing the deal. Record shelf and contractor prices for premium and mid-range paint and the top 20 fit-out items at Orient Home, Easyhome, small material shops and Home Way itself. Then set our price as a ratio to each.",
+          "innovationType": "process",
+          "effort": "low",
+          "expectedImpact": "Shows whether 200 CNY is premium, everyday or overpriced. Gives the first real input for margin and break-even.",
+          "conflictsWithMustStaySame": ""
+        },
+        {
+          "action": "Test a design-plus-installation package in one Tianjin store, priced per apartment fit-out and modelled on B&Q's decorator service. Contractors install, as long as most goods are bought in-store. Measure basket size and margin per package against plain DIY sales.",
+          "innovationType": "position",
+          "effort": "medium",
+          "expectedImpact": "Moves the price comparison from single cans of paint to whole-flat packages, where advice and convenience can justify a premium. It also captures the contractor spend.",
+          "conflictsWithMustStaySame": "customer_experience (shifts from teaching DIY to do-it-for-me)"
+        },
+        {
+          "action": "Restructure the acquisition into stages. Pay part up front and tie the rest to price and margin results from a one-store pilot. Do not commit to Shanghai expansion until the pilot hits a set gross margin.",
+          "innovationType": "paradigm",
+          "effort": "medium",
+          "expectedImpact": "Caps the sunk loss if local willingness to pay turns out lower than planned, in line with committing more only as market knowledge grows.",
+          "conflictsWithMustStaySame": ""
+        }
+      ],
+      "earlyWarningSignal": "Within the first three months, in converted Tianjin stores: high footfall and contractor traffic, but falling average price per item and pressure to match small-shop prices. Watch weekly gross margin by category, especially paint and tiles, against the plan.",
+      "humanCheck": {
+        "question": "When a Tianjin or Beijing family fits out a new flat, who actually chooses and pays for the paint and materials? Is the household or the contractor, and would either pay around 200 CNY for a premium 4-litre can from a foreign store?",
+        "whoToAsk": "Experienced Home Way store managers and two or three independent fit-out contractors in Tianjin"
+      }
+    },
+    "m1:module:genz_signal": {
+      "headline": "Young Chinese homeowners hire contractors rather than do it themselves, so a do-it-yourself pitch risks a quick 'not for us' verdict.",
+      "riskLevel": "high",
+      "cageDistance": "high",
+      "findings": [
+        {
+          "statement": "We have no evidence on what young Chinese homeowners say online about home improvement stores in 2006. Their early verdict is a blind spot, not a known positive.",
+          "evidenceIds": [
+            "m1-30",
+            "m1-36",
+            "m1-13"
+          ],
+          "basis": "evidence",
+          "confidence": "high"
+        },
+        {
+          "statement": "The core habit we sell, weekend do-it-yourself, does not exist yet, even among the young. B&Q's China president was still trying to create it through youth clubs in Beijing and Shanghai in 2006. Customers mostly pay contractors.",
+          "evidenceIds": [
+            "m1-28",
+            "m1-2",
+            "m1-1"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Early adopters will judge us on how well we help them fit out a new apartment through contractors, not on how-to workshops. B&Q only scaled after it switched to design plus contractor installation.",
+          "evidenceIds": [
+            "m1-31",
+            "m1-16",
+            "m1-32"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "We inherit Home Way's reputation. The one shopper voice we found shopped there only occasionally and was unimpressed by the range. If converted stores look the same, word of mouth starts from 'nothing new'.",
+          "evidenceIds": [
+            "m1-29",
+            "m1-24"
+          ],
+          "basis": "evidence",
+          "confidence": "low"
+        },
+        {
+          "statement": "Young urban buyers without cars may judge suburban stores as hard to reach before they judge the range. That verdict would likely spread through renovation forums and peers who are fitting out flats at the same time. The speed of spread is my own reasoning, not evidence.",
+          "evidenceIds": [
+            "m1-27"
+          ],
+          "basis": "reasoning",
+          "confidence": "low"
+        }
+      ],
+      "assumptionsAtRisk": [
+        {
+          "assumption": "Young new homeowners in Beijing and Tianjin want to learn to do the work themselves and will come to workshops.",
+          "whyRisky": "Contractors do the work. Even B&Q's push to build a DIY culture through youth clubs shows the habit was missing.",
+          "severity": "critical",
+          "evidenceIds": [
+            "m1-2",
+            "m1-28",
+            "m1-1"
+          ]
+        },
+        {
+          "assumption": "The Home Depot brand and US-style experience will excite young urban buyers more than local rivals.",
+          "whyRisky": "We found no evidence on attitudes to foreign home improvement brands. Local rivals such as Orient Home, Easyhome and small price-cutting shops already serve these buyers.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-13",
+            "m1-10",
+            "m1-12",
+            "m1-11"
+          ]
+        },
+        {
+          "assumption": "Rebranding Home Way stores will reset shoppers' view of them.",
+          "whyRisky": "Home Way had supplier payment problems and a weak range. Shoppers may carry over a poor impression if shelves and service do not visibly change.",
+          "severity": "medium",
+          "evidenceIds": [
+            "m1-24",
+            "m1-29"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "action": "Pilot a design-plus-contractor fit-out service for new apartment owners in one Tianjin store, with how-to workshops kept as a side offer, and track sign-ups for 3 months before converting other stores.",
+          "innovationType": "position",
+          "effort": "medium",
+          "expectedImpact": "Matches the real fit-out habit and gives young buyers something worth recommending. B&Q's version is evidence the model sells.",
+          "conflictsWithMustStaySame": "customer_experience (shifts from teaching customers to do it themselves to doing it for them)"
+        },
+        {
+          "action": "Recruit a panel of 30 to 50 young new homeowners in Beijing and Tianjin who are mid-renovation. Have them visit a converted store and report their verdict in a diary study before the rebrand goes chain-wide.",
+          "innovationType": "process",
+          "effort": "low",
+          "expectedImpact": "Captures the first-week verdict privately, before it forms in public, and fills the sentiment gap our desk research could not close.",
+          "conflictsWithMustStaySame": ""
+        },
+        {
+          "action": "Hold the 12-store conversion and the Shanghai expansion until the Tianjin pilot shows repeat visits and fit-out bookings. Commit only the acquisition and one pilot store now.",
+          "innovationType": "paradigm",
+          "effort": "low",
+          "expectedImpact": "Keeps most of the conversion spend at risk only after the local habit fit is proven, in line with staged entry.",
+          "conflictsWithMustStaySame": "store_or_channel_format (delays the uniform big-box rollout)"
+        }
+      ],
+      "earlyWarningSignal": "Within the first weeks, watch for empty workshop sessions alongside shoppers asking staff for contractor referrals. Also watch for posts on Beijing and Tianjin home-renovation forums that call the store far away, overpriced or 'the same as Home Way'. Check store-level workshop sign-ups and the main local renovation forums weekly.",
+      "humanCheck": {
+        "question": "Would a young Beijing or Tianjin couple fitting out their first apartment ever do the work themselves? Or do they see DIY as something only people who cannot afford a contractor do?",
+        "whoToAsk": "Home Way store managers and floor staff in Tianjin, plus two or three independent renovation contractors who work for young first-time buyers."
+      }
+    },
+    "m1:module:local_competition_entry": {
+      "headline": "Buying Home Way is the right kind of entry, but the US do-it-yourself format gives no right to win.",
+      "riskLevel": "high",
+      "cageDistance": "high",
+      "findings": [
+        {
+          "statement": "The category is already crowded. B&Q has adapted and scaled to over 60 stores. Orient Home was a serious local rival by late 2006. Easyhome runs home-furnishing malls in Beijing, and small building-materials shops undercut the big chains on price. We would enter fourth or fifth, not first.",
+          "evidenceIds": [
+            "m1-32",
+            "m1-10",
+            "m1-12",
+            "m1-11"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "The only foreign brand that got scale here did it by dropping do-it-yourself. B&Q entered through a joint venture with a Shanghai developer, then moved to buy-it-yourself and a decorator service that hires contractors, on condition that 80% of goods are bought in store. Chinese buyers mostly pay contractors to do the work.",
+          "evidenceIds": [
+            "m1-1",
+            "m1-2",
+            "m1-14",
+            "m1-16"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Acquiring a local chain beats a greenfield rollout. It brings regulatory approval, about 3,000 staff with local know-how, and a northern store cluster around Tianjin. But the target is weak: the owner was late paying suppliers, at least one shopper found the range unimpressive, and none of the 12 stores is in Shanghai.",
+          "evidenceIds": [
+            "m1-21",
+            "m1-25",
+            "m1-26",
+            "m1-24",
+            "m1-29",
+            "m1-23"
+          ],
+          "basis": "evidence",
+          "confidence": "medium"
+        },
+        {
+          "statement": "Our right to win rests on teaching people to do the work themselves, through workshops and expert advice. Locals cannot easily copy that, but this market does not value it. Even B&Q's president spoke in 2006 of having to build a do-it-yourself culture from youth clubs, which suggests that culture did not yet exist. Scale buying and US supplier relationships are a real edge, but they do not reach the bulky materials we must source locally.",
+          "evidenceIds": [
+            "m1-28",
+            "m1-7"
+          ],
+          "basis": "reasoning",
+          "confidence": "medium"
+        },
+        {
+          "statement": "We do not know whether Chinese shoppers trust or distrust foreign home improvement brands. We also do not know if the planned 200 CNY paint price is competitive. B&Q's thin profits (\"high sales, low margins\") suggest price pressure is intense.",
+          "evidenceIds": [
+            "m1-13",
+            "m1-8",
+            "m1-7"
+          ],
+          "basis": "evidence",
+          "confidence": "low"
+        }
+      ],
+      "assumptionsAtRisk": [
+        {
+          "assumption": "New urban homeowners will do their own fit-out work if we give them tools, workshops and advice.",
+          "whyRisky": "They hire contractors, and the one scaled foreign rival abandoned do-it-yourself to survive.",
+          "severity": "critical",
+          "evidenceIds": [
+            "m1-2",
+            "m1-1",
+            "m1-32"
+          ]
+        },
+        {
+          "assumption": "Home Way's stores, staff and supplier ties will carry over intact once rebranded as The Home Depot.",
+          "whyRisky": "Suppliers were owed money. Shoppers rated the range poorly. Converting to a US format and brand may throw away the local knowledge we are paying for.",
+          "severity": "high",
+          "evidenceIds": [
+            "m1-24",
+            "m1-25",
+            "m1-29"
+          ]
+        },
+        {
+          "assumption": "Buying Home Way gives us a footprint across our three target cities.",
+          "whyRisky": "It gives five stores in Tianjin and two in Beijing, none in Shanghai, plus six stores in cities outside the plan. These sit in suburbs that buyers without cars may struggle to reach.",
+          "severity": "medium",
+          "evidenceIds": [
+            "m1-23",
+            "m1-27"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "action": "Pilot a design-plus-installation service in one Tianjin store for new-apartment owners: our designer plans the fit-out and coordinates vetted contractors, priced on buying most materials from us.",
+          "innovationType": "position",
+          "effort": "medium",
+          "expectedImpact": "Matches the contractor-led fit-out habit and competes on trust and convenience, not just on price against small local shops.",
+          "conflictsWithMustStaySame": "customer_experience (shifts from do-it-yourself teaching to do-it-for-me service)"
+        },
+        {
+          "action": "Stage the deal. Close the acquisition and settle supplier debts, but keep the other 11 stores running as Home Way for 12 months. Convert one store to The Home Depot brand and format first, and release conversion capital only if it beats the unconverted stores on sales per visit and margin. Set kill lines once you add your maximum affordable loss and year-1 success target, which are currently missing.",
+          "innovationType": "paradigm",
+          "effort": "low",
+          "expectedImpact": "Caps exposure while we learn. It protects the local staff and supplier base that justify paying about 100 million USD.",
+          "conflictsWithMustStaySame": "brand_name and store_or_channel_format (most stores stay Home Way during the test)"
+        },
+        {
+          "action": "Run a price and range check before rebranding. Have Home Way buyers compare 50 core items, including premium paint, against B&Q, Orient Home and nearby small shops, and against what contractors pay. Then fix the gaps in local brands.",
+          "innovationType": "process",
+          "effort": "low",
+          "expectedImpact": "Shows whether the low-price promise holds locally and addresses the range complaints that already exist.",
+          "conflictsWithMustStaySame": ""
+        }
+      ],
+      "earlyWarningSignal": "Within the first three months after conversion, watch the converted store for two things: contractors and foremen buying less, and customers asking staff for installation instead of advice. Track this in till data split by trade versus walk-in customers and in store-manager weekly reports. Supplier delays or stock gaps in bulky materials signal that the Home Way supplier ties are breaking.",
+      "humanCheck": {
+        "question": "When a Tianjin or Beijing family fits out a new apartment, who decides where materials are bought: the family or their contractor? Would either trust a foreign-run store to recommend and manage the contractor?",
+        "whoToAsk": "Home Way store managers in Tianjin, and three or four independent renovation foremen who fit out new apartments there"
+      }
+    },
+    "m1:verdict": {
+      "critique": {
+        "missed": [
+          "Even the adapted winner barely profits. B&Q switched to do-it-for-me and reached 60+ stores, yet it called China 'high sales, low margins' and earned 'a dribble of profits' (m1-7, m1-32). The modules treat the B&Q fix as the answer. It proves the fix can sell, not that it pays. Our fallback model has a margin problem before we start.",
+          "We would arrive late to the fix itself. B&Q has run its decorator-plus-installer service for years (m1-16). Copying it makes us a second, smaller version of B&Q in Beijing, with weaker stores and no Shanghai presence (m1-23). No module asks why a new homeowner would pick our package over B&Q's.",
+          "Installer risk lands on our brand. In a do-it-for-me model, a contractor's bad tiling or leaking pipe becomes a Home Depot failure. Vetting, guarantees and dispute handling are a new operation that none of the modules costed (my own reasoning).",
+          "Demand is one-off. Each new apartment is fitted out once (m1-31). After that the household rarely returns, so the US model of repeat weekend visits does not apply. Store economics depend on capturing many new fit-outs every year, which ties traffic to the pace of new-home handovers near each store (reasoning).",
+          "The local knowledge we are paying for may walk out. The roughly 3,000 Home Way staff are a main reason for the deal (m1-25). But they work for a cash-strapped owner (m1-24), and converting to a US format can drive out the people who know local suppliers and contractors. No module plans how to retain key managers and buyers.",
+          "The deal is not staged at all. About 100 million USD is mostly sunk at signing (m1-25) for a chain with five stores in Tianjin and six outside the target cities (m1-23). Every module proposes a staged pilot after the purchase, but the biggest commitment happens before any test.",
+          "The decision has no guardrails. The profile gives no maximum affordable loss, no year-1 success target and no decision date. Without them there is no point at which anyone is obliged to stop."
+        ],
+        "overstated": [
+          "'Acquisition beats greenfield' assumes Home Way's know-how is worth having. The evidence describes a late-paying owner (m1-24) and a range a shopper called unimpressive (m1-29). We may be buying expertise in running a struggling store.",
+          "One shopper (m1-29), Li Xiaomin, is cited in four modules as evidence of Home Way's reputation. That is a sample of one, and it is from February 2007.",
+          "The car-ownership barrier is presented as a finding. The source itself (m1-27) flags it as reasoning. It is plausible but unproven.",
+          "Regulation's 'visible political goodwill' (m1-21) is one ceremony at signing. It says nothing about city-level permits (m1-22) or how future disputes would be treated.",
+          "B&Q's plan for 100 stores by 2010 (m1-15, m1-32) is an announcement, not a result. China was only 4% of B&Q's sales, so it is weak proof that the format pays.",
+          "Every evidence item is marked unverified. Three of the six modules ran with missing data (price, unit cost, sentiment). The direction of the findings is consistent, but no single claim should be read as settled fact."
+        ],
+        "founderBeliefChallenge": "'China is building millions of new homes and a rising middle class will want to improve them' is true, but it does not support your plan. The evidence says those owners want their flats improved by someone else: they pay contractors (m1-2, m1-31). Even B&Q's president was still trying to invent a do-it-yourself culture through youth clubs in 2006 (m1-28). Look at what you say must stay the same. 'Customer experience' means workshops and staff who teach, which is exactly what this market does not buy. 'Store format' means suburban big boxes that car-less flat owners may struggle to reach (m1-27). Only the brand name is safe to keep, and even that is unproven: we have no evidence on how Chinese shoppers view foreign brands (m1-13). If you keep all three, you are betting 100 million USD that you can create a habit B&Q failed to create in seven years. Drop 'teach them to do it' and keep 'everything for your home, one trusted place'. Then test whether that can earn a margin B&Q could not."
+      },
+      "rogers": [
+        {
+          "attribute": "relativeAdvantage",
+          "score": 2,
+          "rationale": "Our edge is low prices plus teaching, but teaching is irrelevant to buyers who hire contractors. Small shops undercut even the big chains on price. B&Q and Orient Home already offer range at scale, and the inherited Home Way range is weak.",
+          "evidenceIds": [
+            "m1-2",
+            "m1-11",
+            "m1-10",
+            "m1-7",
+            "m1-29"
+          ]
+        },
+        {
+          "attribute": "compatibility",
+          "score": 1,
+          "rationale": "The product asks people to replace a contractor-led fit-out with doing the work themselves. That is a change to an established ritual. B&Q had to abandon DIY, and its managers rarely mentioned it.",
+          "evidenceIds": [
+            "m1-2",
+            "m1-1",
+            "m1-28",
+            "m1-16"
+          ]
+        },
+        {
+          "attribute": "complexity",
+          "score": 2,
+          "rationale": "DIY means learning skills, travelling to suburban stores and hauling bulky goods home. For a fit-out buyer it is simpler to hand a contractor the job. The access problem is partly reasoning.",
+          "evidenceIds": [
+            "m1-27",
+            "m1-2"
+          ]
+        },
+        {
+          "attribute": "trialability",
+          "score": 3,
+          "rationale": "Walking into a store or a workshop costs nothing. But the real purchase is a one-time apartment fit-out, which is high-stakes and cannot be tried in small pieces.",
+          "evidenceIds": [
+            "m1-31",
+            "m1-16"
+          ]
+        },
+        {
+          "attribute": "observability",
+          "score": 2,
+          "rationale": "Renovation results stay inside private flats. We have no evidence on how young owners talk online about these stores. Home Way's existing image starts from 'nothing special'.",
+          "evidenceIds": [
+            "m1-30",
+            "m1-13",
+            "m1-29"
+          ]
+        }
+      ],
+      "riskyAssumptions": [
+        {
+          "assumption": "New urban homeowners in Beijing and Tianjin will do the work themselves and choose a store for its workshops and teaching staff.",
+          "sourceModule": "habit_fit",
+          "severity": "critical",
+          "evidenceState": "confirmed_risk",
+          "evidenceIds": [
+            "m1-2",
+            "m1-1",
+            "m1-28",
+            "m1-32"
+          ],
+          "rogersAttribute": "compatibility"
+        },
+        {
+          "assumption": "Whoever actually chooses fit-out materials, the household or the contractor, will buy from a foreign big box at planned prices (for example 200 CNY per 4 litres of premium paint). The assumption is also that this yields margins B&Q did not get.",
+          "sourceModule": "price_wtp",
+          "severity": "high",
+          "evidenceState": "unverified",
+          "evidenceIds": [
+            "m1-8",
+            "m1-7",
+            "m1-11",
+            "m1-2",
+            "m1-16"
+          ],
+          "rogersAttribute": "relativeAdvantage"
+        },
+        {
+          "assumption": "Home Way's suburban stores, 3,000 staff and strained supplier base will carry over intact, and car-less target buyers will reach them, making a sound platform in the target cities.",
+          "sourceModule": "operations",
+          "severity": "high",
+          "evidenceState": "unverified",
+          "evidenceIds": [
+            "m1-23",
+            "m1-24",
+            "m1-25",
+            "m1-27",
+            "m1-29"
+          ],
+          "rogersAttribute": "complexity"
+        }
+      ],
+      "adaptations": [
+        {
+          "change": "Reposition from 'do it yourself' to 'we fit out your new apartment'. Offer a design consultation, a bundled materials list and vetted installers who are tied to buying most goods in store. Keep how-to workshops only as a side offer.",
+          "innovationType": "position",
+          "why": "Matches the contractor-led, one-time fit-out habit that the evidence shows, and the model B&Q used to reach scale (m1-2, m1-16, m1-32)."
+        },
+        {
+          "change": "Launch a contractor trade programme in the Tianjin and Beijing stores: trade accounts, volume pricing, early opening hours and delivery to site.",
+          "innovationType": "process",
+          "why": "Contractors likely choose where materials are bought, and they compare against the small price-led shops (m1-2, m1-11). This needs confirming with contractors."
+        },
+        {
+          "change": "Add delivery to the flat as a standard service from the suburban stores.",
+          "innovationType": "process",
+          "why": "Removes the problem of hauling bulky goods home for buyers who may not own cars (m1-27, reasoning)."
+        },
+        {
+          "change": "Stage the acquisition. Hold back part of the price in escrow until supplier debts are cleared and leases and licences are confirmed transferable. Tie further payment and conversion capital to pilot results. Keep 11 stores trading as Home Way during the test. Review selling the six stores outside the target cities.",
+          "innovationType": "paradigm",
+          "why": "Most of the 100 million USD is otherwise sunk before any local evidence exists. The seller is distressed and half the stores miss the plan (m1-23, m1-24, m1-25)."
+        },
+        {
+          "change": "Source locally any imported tool or fitting line that loses on landed cost against local shop prices.",
+          "innovationType": "process",
+          "why": "Price pressure from small shops and the warehouse chains, plus unchecked duties and certification, can make imports uncompetitive (m1-11, m1-36)."
+        }
+      ],
+      "killReasons": [],
+      "cleanModules": [],
+      "maxCommitmentNow": "Before signing, run a two-week price ladder in Tianjin and Beijing and interview 8 to 10 Home Way managers and local fit-out contractors. These are near-zero cost. If you then buy Home Way, do it only with a large escrow holdback for supplier debts and lease and licence transfer, plus an earn-out or staged payment. Rebrand and convert no stores to the US DIY format. Spend only on one Tianjin store pilot (fit-out package, contractor accounts, delivery) and keep all other stores trading as Home Way. No Shanghai site, no new leases, no chain-wide refit.",
+      "nextGate": "Run the Tianjin pilot for 6 months. All of the following must hold before converting the two Beijing stores. Fit-out package deposits must clearly outnumber DIY workshop sign-ups. Package gross margin must beat the unconverted Home Way stores, at a threshold set once you add a maximum affordable loss and a year-1 target. Contractor trade accounts must show repeat purchases. The price ladder must place core items, including premium paint, within an agreed band of Orient Home and the small shops. Suppliers must be back on normal terms with no stock gaps, and the rebrand permit timeline must be logged. Shanghai is considered only after Beijing passes the same tests. If package margin cannot beat Home Way's own, stop conversion and treat the chain as a local business to fix or sell.",
+      "verdict": "test_first",
+      "killScope": "none",
+      "oneLiner": "Chinese new owners pay contractors instead of doing DIY. Don't convert 12 stores to US format; pilot do-it-for-me in Tianjin and prove margin first.",
+      "confidence": "medium"
+    },
+    "m1:verdict:plan": {
+      "tests": [
+        {
+          "name": "Workshop versus fit-out package: which do Tianjin shoppers pay a deposit for?",
+          "prototypeType": "role",
+          "whyThisType": "The question is whether do-it-yourself fits the lives of new Tianjin and Beijing homeowners at all. It is not yet about store look, cost or rollout. Evidence already leans hard against do-it-yourself: B&Q had to switch to buy-it-yourself [m1-1], customers pay contractors [m1-2], and B&Q's president admitted the culture did not exist yet [m1-28]. A cheap side-by-side offer settles it with our own customers before we pay to convert anything.",
+          "decisionItInforms": "Whether any Home Way store gets US-style workshops and teaching staff, or whether the pilot store is built around a do-it-for-me fit-out package instead.",
+          "description": "With Home Way's consent during due diligence, set up two tables near the entrance of 2 Tianjin Home Way stores and 1 Beijing store. Table A sells a 3-session do-it-yourself workshop (painting, tiling, fitting a tap) for a small paid fee. Table B offers a fit-out package: a design visit plus contractor-installed materials bought in store, secured with a small refundable deposit. Copy the shape of B&Q's decorator service as described in [m1-16]; that link is our reasoning. Hand out the same flyer at the handover days of 2 to 3 new apartment compounds near each store. Record every paid sign-up and every deposit, and whether workshop buyers actually turn up.",
+          "sampleAndLocation": "Walk-in shoppers at 2 Tianjin Home Way stores and 1 Beijing Home Way store, plus new-apartment handover days nearby. Aim for at least 400 people approached per site.",
+          "durationDays": 21,
+          "costEstimate": {
+            "min": 30000,
+            "max": 80000,
+            "currency": "CNY"
+          },
+          "successMetric": "For the do-it-yourself assumption to survive, paid workshop sign-ups must at least equal fit-out deposits, and at least 60% of workshop buyers must attend session one. The do-it-for-me pilot proceeds if at least 40 fit-out deposits are taken across the 3 stores.",
+          "localBenchmark": "No local number exists. The qualitative yardstick is B&Q: after 7 years it still runs on buy-it-yourself and decorator services [m1-1][m1-16], and it was only starting do-it-yourself youth clubs in 2006 [m1-28].",
+          "killCriterion": "If paid workshop sign-ups are fewer than one third of fit-out deposits, drop the do-it-yourself format from all Home Way stores. If fewer than 15 fit-out deposits come in across 3 stores in 21 days, the package needs redesigning before any store is converted.",
+          "genZSignal": "Young couples buying first apartments are the closest group to do-it-yourself. For 14 days, count posts in home-decoration boards on Baidu Tieba, Tianya and local property forums that mention Home Way, workshops or the package. Report the positive-to-negative ratio, and separately count posts asking how to find a contractor versus how to do it yourself."
+        },
+        {
+          "name": "Price ladder plus a contractor trade-account trial",
+          "prototypeType": "implementation",
+          "whyThisType": "The question is whether we can sell at our planned prices to the person who really chooses materials, and still make a margin that B&Q did not [m1-7]. That is a question of cost and price delivery, not taste. The 200 CNY paint price has never been checked [m1-8], and small shops compete hard on price [m1-11].",
+          "decisionItInforms": "Whether to sign the Home Way deal at the current price and structure, and what price band the Tianjin pilot store uses for paint and core materials.",
+          "description": "Part 1 (week 1): local mystery shoppers price the same 30 core items, including premium paint per 4 litres, at Home Way, Orient Home [m1-10], B&Q, Easyhome tenants [m1-12] and 5 small building-materials shops in Tianjin and Beijing. They also ask each seller what contractor discount is offered. Part 2 (weeks 2 to 4): at one Tianjin Home Way store, offer 30 local fit-out contractors a trade account with a fixed trade price list and free delivery to site. Paint is listed at a trade price set from the 200 CNY retail plan. Track first and second purchases and basket gross margin, and compare them with the store's normal sales of the same items.",
+          "sampleAndLocation": "About 10 competitor outlets across Tianjin and Beijing for the price ladder, then 30 fit-out contractors recruited around one Tianjin Home Way store.",
+          "durationDays": 28,
+          "costEstimate": {
+            "min": 20000,
+            "max": 60000,
+            "currency": "CNY"
+          },
+          "successMetric": "At least 15 of the 30 contractors make 2 or more purchases within 28 days. Paint at the planned price lands within 10% of the comparable product at Orient Home and the median small shop. Trade-account baskets earn a gross margin at least equal to the same store's normal baskets.",
+          "localBenchmark": "B&Q reports high sales but low margins in China [m1-7]. B&Q ties its decorator service to customers buying at least 80% of goods in store [m1-16]. No verified local paint price exists [m1-8], so Part 1 creates the benchmark.",
+          "killCriterion": "Stop and renegotiate the deal price, or walk away, in any of these cases: fewer than 8 of 30 contractors buy twice; planned paint is more than 20% above the median small-shop price for a comparable product; or trade-account gross margin falls below the store's existing margin.",
+          "genZSignal": ""
+        },
+        {
+          "name": "Platform health check: suppliers, staff and how shoppers get there",
+          "prototypeType": "implementation",
+          "whyThisType": "The question is whether Home Way can deliver at all after the sale. Its owner was late paying suppliers [m1-24], the 3,000 staff are the main asset [m1-25], and the stores sit in the suburbs [m1-27]. This is an operational, can-we-deliver question that must be answered in the field before money changes hands.",
+          "decisionItInforms": "How large the escrow holdback and earn-out must be, and whether the Tianjin store chosen for the pilot is reachable enough to be a fair test.",
+          "description": "Over 14 days, do three things. First, audit shelf availability on 200 core items in the 5 Tianjin and 2 Beijing stores, and call the top 20 suppliers to record their payment terms and whether they are still shipping. Second, interview the 7 store managers and the key buyers about whether they would stay under a foreign owner, and ask the 3 or 4 most critical to sign a conditional retention letter. Third, at 3 stores, count how shoppers actually arrive (car, taxi, bus, bike or other) on 2 weekdays and 1 weekend day. At the same time, offer free delivery on any order above a set threshold and count how many shoppers take it up.",
+          "sampleAndLocation": "All 7 Home Way stores in Tianjin and Beijing, the top 20 suppliers, 7 store managers plus key buyers, and arrival counts of at least 300 shoppers per store at 3 stores.",
+          "durationDays": 14,
+          "costEstimate": {
+            "min": 15000,
+            "max": 40000,
+            "currency": "CNY"
+          },
+          "successMetric": "Shelf fill on core items is at least 90%. At least 17 of the top 20 suppliers are shipping on normal terms. At least 5 of 7 managers sign retention letters. At least one Tianjin store draws a large share of shoppers who arrive without a car, or sees strong free-delivery take-up, making it a fair pilot site.",
+          "localBenchmark": "No local benchmark was found. Use the Tianjin stores' own past fill rates from Home Way's records as the yardstick.",
+          "killCriterion": "If shelf fill is below 80%, or more than 4 of the top 20 suppliers have stopped shipping, do not sign without an escrow at least equal to the overdue supplier debt. If fewer than 3 of 7 managers will commit to staying, the know-how case for buying [m1-25] fails: reprice the deal or walk away.",
+          "genZSignal": ""
+        }
+      ],
+      "humanChecks": [
+        {
+          "id": "h1",
+          "question": "Is there any real do-it-yourself niche among new homeowners in Tianjin and Beijing (for example young couples painting a room or assembling furniture) that is worth one shelf zone, or is fit-out entirely contractor work?",
+          "whyAICannotJudge": "The sources describe the general habit [m1-2] but say nothing about small niches or how young buyers actually behave in 2006 [m1-30]. That needs people who walk the aisles and visit new compounds.",
+          "whoToAsk": "Home Way store managers in Tianjin, two or three fit-out contractors working in new compounds, and B&Q Beijing floor staff if they can be reached informally.",
+          "relatedAssumption": "1"
+        },
+        {
+          "id": "h2",
+          "question": "Who really picks the paint and tiles in a fit-out, and do contractors expect commissions or rebates from stores? Would those norms make a trade price list work, or break it?",
+          "whyAICannotJudge": "Contractor payment customs, rebates and household trust in contractors are unwritten local practice. No source covers them, and the paint price itself is unchecked [m1-8].",
+          "whoToAsk": "Fit-out contractors and foremen in Tianjin, a buyer from an Orient Home or small building-materials shop, and a Chinese colleague who has recently fitted out a flat.",
+          "relatedAssumption": "2"
+        },
+        {
+          "id": "h3",
+          "question": "Will Home Way's suppliers and staff stay loyal once a US owner replaces Du Sha? Are there hidden debts, side agreements or local-government ties in the leases and licences that do not survive the sale?",
+          "whyAICannotJudge": "Relationship networks, informal supplier deals and how staff see a foreign takeover are invisible in desk sources. The sources only confirm cash-flow strain [m1-24] and approval at ministry level [m1-21].",
+          "whoToAsk": "A Tianjin-based PRC lawyer doing deal due diligence, a former Home Way buyer, and 2 or 3 of the largest suppliers, interviewed directly.",
+          "relatedAssumption": "3"
+        }
+      ],
+      "mondayPlan": [
+        {
+          "action": "Send local mystery shoppers to price 30 core items, including premium paint, at Home Way, Orient Home, B&Q, Easyhome and 5 small shops in Tianjin and Beijing.",
+          "owner": "local contact",
+          "dueInDays": 5,
+          "spend": "About 10,000 CNY for 4 shoppers, travel and a few sample purchases"
+        },
+        {
+          "action": "Interview 8 to 10 Home Way store managers and Tianjin fit-out contractors about do-it-yourself demand, who chooses materials, contractor discounts and staff loyalty.",
+          "owner": "founder with local contact as interpreter",
+          "dueInDays": 5,
+          "spend": "About 5,000 CNY for travel and interpreter time"
+        },
+        {
+          "action": "Agree with Home Way management to run the workshop-versus-package tables and the platform health check in their stores during due diligence, and print the flyers and deposit forms.",
+          "owner": "deal lead",
+          "dueInDays": 4,
+          "spend": "About 8,000 CNY for printing and table staff for the first week"
+        },
+        {
+          "action": "Call Home Way's top 20 suppliers and start the 200-item shelf audit in the 5 Tianjin stores.",
+          "owner": "operations lead",
+          "dueInDays": 7,
+          "spend": "About 5,000 CNY for 2 auditors"
+        },
+        {
+          "action": "Instruct deal lawyers to draft an escrow holdback covering supplier debts and lease and licence transfer, plus a staged payment tied to the Tianjin pilot gates. Freeze all rebrand, refit and Shanghai site work.",
+          "owner": "founder",
+          "dueInDays": 7,
+          "spend": "Legal fees only; no store or rebrand spend"
+        }
+      ]
+    },
+    "m1:verdict:final": {
+      "critique": {
+        "missed": [
+          "The contractor rebate problem. Local experts agree that contractors pick the paint and tiles and expect commissions or rebates from stores. My own reasoning: a US-listed retailer probably cannot quietly match the informal kickbacks a small building-materials shop pays. A trade programme needs a transparent, legal rebate structure that still beats the shops (m1-11). No module costed this.",
+          "Fit-out is a one-time purchase. A household buys once at move-in, not every weekend (m1-31). Each suburban store therefore needs a constant flow of new apartments being handed over in its catchment. No module asked where the new-build pipeline sits relative to Home Way's sites (m1-27).",
+          "The real target is two cities, not three. No store is in Shanghai, and six of the 12 stores sit in Xi'an, Qingdao, Shenyang and Zhengzhou (m1-23). The modules flagged this but never asked whether to sell or close the outlying stores. They stretch a weak supply base and add management load.",
+          "The 36-month timeline is unrealistic. B&Q has been here since 1999 and was still trying to create a DIY culture in 2006 (m1-28). Converting 12 stores and expanding in 36 months assumes Home Depot learns faster than a rival with seven years' head start.",
+          "The fit-out basket includes design and furnishing, which is where Easyhome-style malls compete (m1-12). If the pilot sells whole-apartment packages, our rivals are design and furnishing malls as well as warehouses. No module checked what those malls charge or offer.",
+          "The profile gives no maximum affordable loss, success target or decision date. Without them, kill lines are our proposal, not the founder's own.",
+          "Converting 3,000 staff to a US 'teach the customer' culture may push out the very local knowledge we are paying for (m1-25). If the experience shifts to do-it-for-me, their contractor and supplier networks become the asset to protect."
+        ],
+        "overstated": [
+          "Every module treats 'B&Q scaled to 60+ stores' as proof that do-it-for-me works (m1-32). B&Q's own words were 'high sales, low margins', and an analyst saw only 'a dribble of profits' (m1-7). Copying B&Q gives volume, not proven profit, and makes us the fourth or fifth version of the same offer.",
+          "The claim that Home Way's range is weak rests on one 40-year-old shopper quoted in a 2007 article (m1-29). That is a single voice, not evidence about the chain.",
+          "Reading regulatory approval and the Vice Minister's presence as 'political goodwill' (m1-21) is too generous. National approval says nothing about city permits (m1-22) or about the old owner's informal local arrangements. Local experts were unsure on exactly that point.",
+          "'Buying a local chain beats a greenfield rollout' is right in principle but oversold here. The target had cash-flow problems and owed suppliers money (m1-24), so the local know-how comes with damaged relationships.",
+          "The car-ownership and online-forum claims in operations and genz_signal are mostly reasoning (m1-27, m1-30). They are plausible but unproven, and they should not drive store decisions on their own.",
+          "All evidence items are marked unverified, and three of the six modules ran limited. The habit finding is the only one that local experts have now confirmed."
+        ],
+        "founderBeliefChallenge": "'Millions of new homes and a rising middle class' is true. It explains why the market is large, not why Home Depot wins it. The new owners will spend that money by paying a contractor (m1-2, confirmed by local experts), so the money flows through foremen who expect rebates. It does not flow through couples on weekend projects. Of what you said must stay the same, the customer experience (teaching people to do it themselves) is the one thing that must change. The brand name can stay. The big-box format can partly stay, if it serves contractors and delivers to the apartment. Insisting on the US experience means paying about USD 100 million to land a habit that B&Q, after seven years, is still trying to create through youth clubs (m1-28)."
+      },
+      "rogers": [
+        {
+          "attribute": "relativeAdvantage",
+          "score": 2,
+          "rationale": "Demand for fit-out materials is real. But the category is crowded with B&Q, Orient Home, Easyhome and small shops that undercut on price. Our distinctive edge, teaching people to do the work, has no value to buyers who hire contractors. Margins in the category are thin.",
+          "evidenceIds": [
+            "m1-31",
+            "m1-10",
+            "m1-11",
+            "m1-12",
+            "m1-7",
+            "m1-32"
+          ]
+        },
+        {
+          "attribute": "compatibility",
+          "score": 1,
+          "rationale": "The offer asks new homeowners to adopt a weekend DIY ritual they do not have. They pay contractors to do the work, and local experts confirm the fit-out is contractor-led apart from a small niche such as painting a room or assembling furniture.",
+          "evidenceIds": [
+            "m1-2",
+            "m1-1",
+            "m1-28"
+          ]
+        },
+        {
+          "attribute": "complexity",
+          "score": 2,
+          "rationale": "For a homeowner, the US model means travelling to a suburban store, choosing materials, hauling them home and doing skilled work. Calling a contractor is simpler. A design-plus-installer service would raise this score.",
+          "evidenceIds": [
+            "m1-27",
+            "m1-2",
+            "m1-16"
+          ]
+        },
+        {
+          "attribute": "trialability",
+          "score": 2,
+          "rationale": "Browsing is free, but the real purchase is a one-time, high-stakes fit-out of a new apartment. Nobody trials a whole renovation. Small DIY items like paint can be tried, but that niche is narrow.",
+          "evidenceIds": [
+            "m1-31",
+            "m1-16"
+          ]
+        },
+        {
+          "attribute": "observability",
+          "score": 2,
+          "rationale": "Finished apartments are visible to neighbours who are fitting out at the same time, but the store's role is hidden behind the contractor. Stores sit in the suburbs, and we have no evidence on online sentiment.",
+          "evidenceIds": [
+            "m1-27",
+            "m1-30",
+            "m1-29"
+          ]
+        }
+      ],
+      "riskyAssumptions": [
+        {
+          "assumption": "New urban homeowners in Beijing and Tianjin will do their own improvement work, so US-style workshops and teaching staff will draw them in.",
+          "sourceModule": "habit_fit",
+          "severity": "critical",
+          "evidenceState": "confirmed_risk",
+          "evidenceIds": [
+            "m1-2",
+            "m1-1",
+            "m1-28"
+          ],
+          "rogersAttribute": "compatibility"
+        },
+        {
+          "assumption": "Contractors, who actually choose the materials, will buy from us at our planned prices (for example 200 CNY per 4 litres of premium paint) under a transparent trade programme, without the informal rebates local shops pay, at a margin better than B&Q's.",
+          "sourceModule": "price_wtp",
+          "severity": "high",
+          "evidenceState": "unverified",
+          "evidenceIds": [
+            "m1-8",
+            "m1-7",
+            "m1-11",
+            "m1-2"
+          ],
+          "rogersAttribute": "relativeAdvantage"
+        },
+        {
+          "assumption": "Home Way's suppliers, 3,000 staff, leases and licences transfer cleanly to a US owner, with no hidden debts or side deals that break after Du Sha leaves.",
+          "sourceModule": "operations",
+          "severity": "high",
+          "evidenceState": "unverified",
+          "evidenceIds": [
+            "m1-24",
+            "m1-25",
+            "m1-22"
+          ],
+          "rogersAttribute": "relativeAdvantage"
+        }
+      ],
+      "adaptations": [
+        {
+          "change": "Reposition the stores from 'do it yourself' to 'we fit out your new apartment'. Offer a design consultation, a bundled materials list and vetted installers, with the service tied to most goods being bought in store. Keep one DIY shelf zone for paint, small fittings and furniture assembly.",
+          "innovationType": "position",
+          "why": "It matches the contractor-led fit-out habit, and local experts confirm a DIY niche worth only a single zone (m1-2, m1-16, m1-31)."
+        },
+        {
+          "change": "Build a contractor trade programme in the Tianjin and Beijing stores: trade accounts, a published rebate tied to volume, early opening and delivery to site.",
+          "innovationType": "process",
+          "why": "Contractors pick the materials and expect rebates, as local experts confirm. A transparent rebate is the only version a US owner can run, and it must beat the small shops (m1-11)."
+        },
+        {
+          "change": "Make delivery to the apartment standard on bulky orders from the suburban stores.",
+          "innovationType": "process",
+          "why": "Buyers without cars cannot haul materials home from a suburban big box (m1-27)."
+        },
+        {
+          "change": "Rebuild the range around local mid-price brands for paint, tiles and fittings. Import only the tools and fittings that survive a landed-cost and certification check.",
+          "innovationType": "product",
+          "why": "Price pressure from below is intense and the paint price is unchecked (m1-7, m1-8, m1-11)."
+        },
+        {
+          "change": "Stage the deal. Hold back part of the price in escrow until supplier debts, leases and licences are cleared. Keep 11 stores trading as Home Way while one Tianjin store pilots the new model. Review selling the six stores outside the target cities, and drop Shanghai from the plan until the pilot passes.",
+          "innovationType": "paradigm",
+          "why": "Commitment should follow evidence. Local experts are unsure about hidden debts and supplier loyalty, and the footprint misses Shanghai (m1-23, m1-24)."
+        }
+      ],
+      "killReasons": [],
+      "cleanModules": [],
+      "maxCommitmentNow": "Close the Home Way deal only with a holdback in escrow until supplier debts, store leases and licences are confirmed clean. Keep all 12 stores trading as Home Way. Refit one Tianjin store as a fit-out pilot: design service, contractor trade desk, delivery and a small DIY zone. No chain-wide rebrand, no Shanghai site, no new leases. The profile gives no maximum affordable loss, so the founder should set one before signing.",
+      "nextGate": "Before converting any second store or committing to Shanghai, four things must pass within 6 months. First, a 2-week price ladder in Tianjin and Beijing shows our paint and top 50 fit-out items are within reach of Orient Home, Easyhome and the small shops, at contractor prices as well as shelf prices. Second, the Tianjin pilot books a steady flow of whole-apartment fit-out packages, and package gross margin beats both the unconverted Home Way stores and plain item sales. Third, a meaningful number of contractor trade accounts buy repeatedly under the transparent rebate. Fourth, legal due diligence and talks with the largest suppliers show no hidden debts and supplier terms back to normal. The founder must replace these proposed targets with their own year-1 success target and loss limit.",
+      "verdict": "test_first",
+      "killScope": "none",
+      "oneLiner": "DIY doesn't exist here; contractors buy. Keep Home Way trading, pilot a fit-out service in one Tianjin store, convert nothing else until margin proves out.",
+      "confidence": "medium"
+    },
+    "m1:verdict:final:plan": {
+      "tests": [
+        {
+          "name": "Workshop versus fit-out booking desk in Tianjin",
+          "prototypeType": "role",
+          "whyThisType": "The question is whether DIY fits new homeowners' lives at all. Evidence says it does not: customers pay contractors [m1-2], and B&Q had to switch to buy-it-yourself [m1-1]. A role test pits the US offer against the local habit before we build anything.",
+          "decisionItInforms": "Whether to keep US-style workshops and teaching staff in converted stores, or rebuild the format around a design-plus-contractor fit-out service like B&Q's [m1-16].",
+          "description": "In one existing Tianjin Home Way store, set up two desks side by side for 3 weeks. Desk A takes sign-ups for free weekend DIY workshops in painting, tiling and fitting. Desk B books whole-apartment fit-out consultations and takes a refundable 500 CNY deposit. Hand matching flyers to buyers at 3 to 4 new apartment compounds nearby. Run 6 workshops. Count who actually turns up and who pays a deposit. Keep Home Way branding so nothing is rebranded yet.",
+          "sampleAndLocation": "About 600 shoppers and new-compound buyers at one Tianjin Home Way store and 3 to 4 nearby new compounds",
+          "durationDays": 21,
+          "costEstimate": {
+            "min": 40000,
+            "max": 80000,
+            "currency": "CNY"
+          },
+          "successMetric": "Proposed target, to be replaced by the founder's own: at least 30 paid fit-out deposits in 21 days. Paid fit-out deposits outnumber workshop attendees who buy materials afterwards by at least 3 to 1.",
+          "localBenchmark": "No numeric benchmark found. B&Q's design service, which requires 80% of goods bought in-store, is the local yardstick for format [m1-16]. B&Q's China president was still trying to create a DIY culture in 2006 [m1-28].",
+          "killCriterion": "Drop DIY as the core proposition (keep only a small DIY zone) if average workshop attendance is under 5 people per session. If fewer than 10 fit-out deposits are paid in 21 days, stop and rethink the store offer before any conversion.",
+          "genZSignal": "Over days 1 to 14, a local contact counts posts on Tianya, Baidu Tieba and property forums such as focus.cn and soufun that mention Home Way, the workshops or the fit-out service. Score each as positive, negative or neutral. Target: at least 20 posts with a positive-to-negative ratio of 2 to 1 or better. We have no baseline for this [m1-30]."
+        },
+        {
+          "name": "Contractor trade-card trial with a price ladder",
+          "prototypeType": "role",
+          "whyThisType": "In China, contractors choose and buy the materials [m1-2]. The question is whether our trade offer fits how they work: transparent rebates instead of informal ones, at our prices. Only their repeat buying answers that. The price ladder tells us why they stay or leave.",
+          "decisionItInforms": "Whether to build converted stores around a contractor trade desk at the planned price points, or cut prices and margin targets before committing more capital, given B&Q's 'high sales, low margins' [m1-7].",
+          "description": "Week 1: a mystery shopper prices our top 50 fit-out items, including premium paint at 200 CNY per 4 litres, at Orient Home [m1-10], Easyhome [m1-12] and 5 small building-materials shops [m1-11] in Tianjin and Beijing. Ask for both shelf and contractor prices. Weeks 2 to 6: recruit 60 foremen and small renovation firms. Give each a trade card with a printed, transparent 5% rebate paid monthly. Also offer free delivery to the job site. Track every purchase and the gross margin on each basket.",
+          "sampleAndLocation": "60 contractors recruited at 2 Tianjin and 1 Beijing Home Way stores and at new compounds; price checks at 7 or more competitor outlets in both cities",
+          "durationDays": 42,
+          "costEstimate": {
+            "min": 60000,
+            "max": 150000,
+            "currency": "CNY"
+          },
+          "successMetric": "Proposed target, to be replaced by the founder's own: at least 40% of recruited contractors make a second purchase within 6 weeks. Our top 50 basket is within 5% of the cheapest comparator at contractor prices. Trade gross margin is at or above the current Home Way store average.",
+          "localBenchmark": "No 2006 paint or contractor price data was found [m1-8]. The price ladder creates the benchmark. B&Q's thin China margins are the cautionary yardstick [m1-7].",
+          "killCriterion": "Stop and reprice before converting any store if under 20% of contractors buy again, or if our top 50 basket is more than 10% above the cheapest comparator at contractor prices.",
+          "genZSignal": ""
+        },
+        {
+          "name": "Pre-close supplier, lease and staff clean-check",
+          "prototypeType": "implementation",
+          "whyThisType": "The question is whether we can actually run Home Way after Du Sha leaves. That is a delivery question, not a taste question. Supplier debts [m1-24] and the value of 3,000 local staff [m1-25] must be tested before money moves.",
+          "decisionItInforms": "Whether to close the Home Way deal, and how large the escrow holdback must be.",
+          "description": "Hire a Tianjin law and accounting team. Send written balance confirmations directly to the top 30 suppliers by spend, bypassing Home Way management. Have a buyer who speaks the trade language visit the 10 largest suppliers and ask what terms they would give a new owner. Pull all 12 store leases and business licences and check transferability. Offer retention agreements to store managers and senior buyers, and count signatures.",
+          "sampleAndLocation": "Top 30 suppliers, all 12 stores (Tianjin, Beijing, Xi'an, Qingdao, Shenyang, Zhengzhou [m1-23]), and about 60 key managers and buyers",
+          "durationDays": 30,
+          "costEstimate": {
+            "min": 400000,
+            "max": 1200000,
+            "currency": "CNY"
+          },
+          "successMetric": "Proposed target: supplier-confirmed balances within 5% of Home Way's books. At least 25 of the top 30 suppliers agree in writing to normal credit terms after close. All 12 leases are transferable. At least 80% of key managers and buyers sign retention agreements.",
+          "localBenchmark": "No numeric benchmark. B&Q's alternative route, a joint venture with a Shanghai developer [m1-14], is the lower-risk yardstick if this check fails.",
+          "killCriterion": "Do not close at the current terms if undisclosed liabilities exceed the escrow holdback or 10% of the price. Also do not close if any Tianjin or Beijing lease cannot transfer, or if fewer than 60% of key staff sign. Instead, renegotiate the price or switch to a minority stake or joint venture.",
+          "genZSignal": ""
+        }
+      ],
+      "humanChecks": [
+        {
+          "id": "h1",
+          "question": "Do any young new homeowners in Tianjin and Beijing do small jobs themselves, such as painting or soft furnishing? And if workshops are empty, is that because DIY is unwanted, or because suburban stores are hard to reach without a car [m1-27]?",
+          "whyAICannotJudge": "No 2006 evidence exists on young owners' habits or forum talk [m1-30]. Telling 'not wanted' apart from 'not reachable' needs someone who knows how these families live and travel.",
+          "whoToAsk": "A Tianjin Home Way store manager and two or three renovation foremen who work in new compounds",
+          "relatedAssumption": "1. New urban homeowners will do their own improvement work"
+        },
+        {
+          "id": "h2",
+          "question": "What informal payments do contractors expect from building-materials shops today? Can a transparent rebate ever compete with them, or will contractors steer clients away from us?",
+          "whyAICannotJudge": "Informal rebates are not documented in any source we found. Only people inside the trade know the real amounts and how much loyalty they buy.",
+          "whoToAsk": "A veteran Home Way buyer or trade sales manager and an independent Tianjin renovation firm owner",
+          "relatedAssumption": "2. Contractors will buy at our planned prices under a transparent trade programme"
+        },
+        {
+          "id": "h3",
+          "question": "Which supplier deals, staff loyalties and local official relationships depend personally on Du Sha? Will they survive after he leaves?",
+          "whyAICannotJudge": "Personal ties and side agreements are not on paper. Regulatory approval at ministry level [m1-21] says nothing about city-level relationships or supplier goodwill after late payments [m1-24].",
+          "whoToAsk": "A Tianjin commercial lawyer, two former Home Way senior staff, and the three largest suppliers' sales heads",
+          "relatedAssumption": "3. Suppliers, staff, leases and licences transfer cleanly"
+        }
+      ],
+      "mondayPlan": [
+        {
+          "action": "Set a maximum affordable loss and a year-1 success target, then write them into the gate criteria and escrow terms",
+          "owner": "founder",
+          "dueInDays": 2,
+          "spend": "none"
+        },
+        {
+          "action": "Hire a Tianjin law and accounting firm and send direct balance confirmations to Home Way's top 30 suppliers",
+          "owner": "deal lead",
+          "dueInDays": 3,
+          "spend": "about 150,000 CNY retainer"
+        },
+        {
+          "action": "Start the mystery-shop price ladder of the top 50 fit-out items, paint included, at Orient Home, Easyhome and 5 small shops in Tianjin and Beijing",
+          "owner": "local contact",
+          "dueInDays": 5,
+          "spend": "about 10,000 CNY"
+        },
+        {
+          "action": "Open the workshop and fit-out booking desks in one Tianjin Home Way store and leaflet 3 to 4 new compounds",
+          "owner": "Home Way store manager with project lead",
+          "dueInDays": 6,
+          "spend": "about 20,000 CNY"
+        },
+        {
+          "action": "Recruit the first 20 contractors for trade cards and assign one person to log forum posts daily",
+          "owner": "trade sales lead",
+          "dueInDays": 7,
+          "spend": "about 5,000 CNY"
+        }
+      ]
+    }
+  }
+}
